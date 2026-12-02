@@ -1,6 +1,6 @@
 {
   "channel": "ai-drug-discovery",
-  "generated_at": "2026-12-01T08:59:33.358252",
+  "generated_at": "2026-12-02T15:33:57.768790",
   "count": 54,
   "papers": [
     {
@@ -26,12 +26,105 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/43106959/"
         }
       ],
-      "summary": "The authors developed gene-essentiality-derived signatures that represent drugs by how their sensitivity correlates with genome-wide loss-of-function dependency profiles across hundreds of cancer cell lines. These interpretable vectors outperformed chemical fingerprints and transcriptomic perturbation signatures in supervised target prediction, and can be used to explore cancer-relevant targets and mechanisms in large-scale drug sensitivity screens.",
+      "summary": "The authors introduce gene-essentiality-derived signatures, a new way to represent drugs by learning how drug sensitivity across cancer cell lines relates to genome-wide gene dependency profiles. These interpretable vectors outperformed chemical fingerprints and transcriptomic signatures for predicting drug targets, and can reveal cancer-relevant mechanisms beyond annotated targets.",
+      "significance": "Medium",
+      "tags": [
+        "cancer",
+        "drug-discovery",
+        "machine-learning"
+      ]
+    },
+    {
+      "id": "c3df05b5b900",
+      "title": "COMRADE: Hybrid Machine Learning Using Biophysicochemical Insights for Protein-Ligand Interaction Discovery.",
+      "abstract": "Improving in silico compound-protein interaction (CPI) predictability is critical for productive drug discovery. Current deep learning approaches largely rely on end-to-end models trained on limited labeled CPI datasets, overlooking the representational power of large-scale biochemical foundation models. We present the Contrastive Multirepresentation Accelerated Docking Engine (COMRADE), a hybrid virtual screening framework that accelerates docking by triaging compounds using Contrastive Embedding-Screen (CE-Screen). CE-Screen leverages seven high-dimensional pretrained representations - inclu",
+      "journal": "Genomics, proteomics & bioinformatics",
+      "doi": "10.1093/gpbjnl/qzag114",
+      "pmid": "43108490",
+      "first_author": "Rayakar AA",
+      "pub_date": "2026-11-30",
+      "source": "PubMed",
+      "url": "https://doi.org/10.1093%2Fgpbjnl%2Fqzag114",
+      "links": [
+        {
+          "type": "doi",
+          "label": "DOI",
+          "url": "https://doi.org/10.1093%2Fgpbjnl%2Fqzag114"
+        },
+        {
+          "type": "pubmed",
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43108490/"
+        }
+      ],
+      "summary": "COMRADE is a hybrid virtual screening framework that speeds up molecular docking by first triaging compounds with a contrastive embedding screen (CE-Screen) built on seven pretrained biochemical representations. This combines large-scale foundation-model embeddings with biophysicochemical insights to improve in silico compound-protein interaction prediction for drug discovery.",
       "significance": "Medium",
       "tags": [
         "drug-discovery",
-        "cancer",
-        "machine-learning"
+        "machine-learning",
+        "methodology"
+      ]
+    },
+    {
+      "id": "5ec5ba2043db",
+      "title": "PRIDE: A Survey and Benchmark for Structure-guided Protein Design with Deep Learning.",
+      "abstract": "Protein design is to generate new protein sequences with specific functions or structures based on the known protein sequences and facilities, which has the potential to revolutionize drug discovery and the biomedical field. In recent years, deep generative models have been applied to resolve critical problems in the protein field, such as protein design and protein sequence prediction with new state-of-the-art. However, the area of protein design has a variety of specifications, such as datasets and evaluation metrics, making it hard to validate and compare performance differences between met",
+      "journal": "Genomics, proteomics & bioinformatics",
+      "doi": "10.1093/gpbjnl/qzag107",
+      "pmid": "43108489",
+      "first_author": "Hu Z",
+      "pub_date": "2026-11-30",
+      "source": "PubMed",
+      "url": "https://doi.org/10.1093%2Fgpbjnl%2Fqzag107",
+      "links": [
+        {
+          "type": "doi",
+          "label": "DOI",
+          "url": "https://doi.org/10.1093%2Fgpbjnl%2Fqzag107"
+        },
+        {
+          "type": "pubmed",
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43108489/"
+        }
+      ],
+      "summary": "This paper surveys deep learning methods for structure-guided protein design and introduces a benchmark (PRIDE) to standardize datasets and evaluation metrics. It addresses the current lack of comparability across studies by providing a common framework for validating and comparing design performance.",
+      "significance": "Medium",
+      "tags": [
+        "protein-structure",
+        "deep-learning",
+        "methodology"
+      ]
+    },
+    {
+      "id": "42aad1f968ea",
+      "title": "Fragment-aware latent diffusion with Pareto-guided reinforcement learning enables experimentally supported multi-objective molecular design.",
+      "abstract": "Designing drug-like molecules that simultaneously satisfy potency, physicochemical, and safety requirements remains a major challenge in early-stage drug discovery. Here we present FLDR-MD, a unified framework integrating fragment-aware latent diffusion, Pareto-guided reinforcement learning, ADMET-aware prioritization, molecular dynamics simulation, and experimental validation. FLDR-MD generates structurally diverse molecules in a fragment-informed latent space and optimizes up to twelve competing objectives using Pareto ranking, diversity regularization, and adaptive weighting. On ZINC250K an",
+      "journal": "Advanced science (Weinheim, Baden-Wurttemberg, Germany)",
+      "doi": "10.1002/advs.78652",
+      "pmid": "43106550",
+      "first_author": "Xu K",
+      "pub_date": "2026-11-28",
+      "source": "PubMed",
+      "url": "https://doi.org/10.1002%2Fadvs.78652",
+      "links": [
+        {
+          "type": "doi",
+          "label": "DOI",
+          "url": "https://doi.org/10.1002%2Fadvs.78652"
+        },
+        {
+          "type": "pubmed",
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43106550/"
+        }
+      ],
+      "summary": "FLDR-MD is a new computational framework that combines fragment-aware latent diffusion with Pareto-guided reinforcement learning to design drug-like molecules that simultaneously satisfy up to twelve competing objectives such as potency, physicochemical properties, and safety. The authors validate the approach with ADMET prioritization, molecular dynamics simulations, and experimental testing, demonstrating that generated molecules can be experimentally supported. This provides a multi-objective molecular design pipeline that goes beyond generation to include prioritization and wet-lab validation.",
+      "significance": "Medium",
+      "tags": [
+        "drug-discovery",
+        "machine-learning",
+        "methodology"
       ]
     },
     {
@@ -57,7 +150,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/43105137/"
         }
       ],
-      "summary": "The authors synthesized a series of benzhydryl 5-arylfuran-2-carboxylates and tested them in mouse seizure models, identifying several compounds (3, 5d, 5e, 5f) with anticonvulsant activity and improved survival. They further characterized the most promising compounds using EEG and ADMET profiling and propose GABA-A and SV2A as potential targets. This is an early-stage medicinal chemistry study identifying new antiseizure chemotypes.",
+      "summary": "The authors synthesized a series of benzhydryl 5-arylfuran-2-carboxylates via Suzuki coupling and tested them in mouse seizure models (PTZ-induced and 6 Hz psychomotor). Several compounds (3, 5d, 5e, 5f) showed anticonvulsant activity with improved mortality and seizure outcomes, and the work includes GABA-A/SV2A target profiling, EEG, and ADMET characterization. This is an early-stage medicinal chemistry study identifying new antiseizure chemotypes.",
       "significance": "Low",
       "tags": [
         "drug-discovery",
@@ -88,7 +181,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/43103143/"
         }
       ],
-      "summary": "This study investigates whether bempedoic acid, an approved lipid-lowering drug, can reduce pulmonary fibrosis. The authors report that bempedoic acid attenuates fibrosis through a SUCNR1-associated PI3K/AKT/β-catenin signaling pathway, suggesting a potential repurposing opportunity for this metabolic drug in fibrotic lung disease.",
+      "summary": "This study investigates whether bempedoic acid, an approved lipid-lowering drug, can reduce pulmonary fibrosis. The authors link its protective effects to the SUCNR1 receptor and downstream PI3K/AKT/β-catenin signaling, suggesting a possible repurposing opportunity for this metabolic drug in fibrotic lung disease.",
       "significance": "Medium",
       "tags": [
         "drug-discovery",
@@ -119,12 +212,11 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/43099147/"
         }
       ],
-      "summary": "This review examines how artificial intelligence and machine learning are being applied to DNA repair research, from understanding molecular mechanisms to clinical applications in cancer. It highlights that AI can integrate high-dimensional genomic, transcriptomic, imaging, structural, and clinical data to interpret repair pathway dysregulation and identify therapeutic vulnerabilities, bridging mechanistic biology and precision oncology.",
+      "summary": "This review examines how artificial intelligence and machine learning are being applied to DNA repair research, from interpreting high-dimensional genomic, transcriptomic, imaging, and structural data to identifying therapeutic vulnerabilities in tumors with repair defects. It argues that AI is needed to move beyond pathway-focused studies toward scalable, data-driven understanding of DNA repair mechanisms and their clinical exploitation in precision oncology.",
       "significance": "Medium",
       "tags": [
         "machine-learning",
         "cancer",
-        "genomics",
         "review"
       ]
     },
@@ -151,7 +243,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/43098283/"
         }
       ],
-      "summary": "The authors developed an AI-guided workflow that combines machine learning, medicinal chemistry, molecular modelling, biophysical binding assays, and experimental validation to move from phenotypic screening hits to mechanistic understanding. They applied it to discover structurally novel non-covalent small molecules that perturb DNA replication licensing in breast cancer, a strategy for exploiting replication stress therapeutically. The work demonstrates a generalizable phenotype-to-mechanism pipeline for identifying new chemical scaffolds.",
+      "summary": "The authors developed an AI-guided workflow that combines machine learning, medicinal chemistry, molecular modelling, biophysical binding assays, and experimental validation to move from phenotypic screening hits to mechanistic understanding. They applied it to identify novel non-covalent small-molecule chemotypes that perturb DNA replication licensing in breast cancer, a strategy for exploiting replication stress therapeutically. The work demonstrates a generalizable phenotype-to-mechanism discovery pipeline and delivers new chemical starting points beyond existing covalent inhibitors like pevonedistat.",
       "significance": "Medium",
       "tags": [
         "machine-learning",
@@ -182,7 +274,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/43095995/"
         }
       ],
-      "summary": "This perspective article argues that AI tools in drug discovery introduce new forms of uncertainty that medicinal chemists must learn to manage, and it outlines the skillsets needed to do so. The authors propose that chemists should combine domain expertise with AI literacy to critically evaluate model outputs and make robust decisions.",
+      "summary": "This perspective argues that AI-assisted drug discovery requires medicinal chemists to develop new skills for managing uncertainty, rather than treating AI as a black-box replacement for chemical intuition. The authors outline how chemists should interpret, interrogate, and integrate AI-generated predictions with mechanistic and experimental reasoning. The paper is a commentary on workforce and training needs rather than a primary research study.",
       "significance": "Low",
       "tags": [
         "drug-discovery",
@@ -213,12 +305,13 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/43085694/"
         }
       ],
-      "summary": "The authors present a deep learning-based image cytometry workflow that uses nanowells to confine single cells, enabling uniform imaging and more reliable morphological profiling for mechanism-of-action analysis in drug discovery. This approach aims to overcome limitations of conventional workflows, such as unreliable cell segmentation and dependence on hand-engineered features, by leveraging deep learning for automated feature extraction.",
+      "summary": "The authors present a deep learning-based image cytometry workflow that uses nanowells to confine single cells in uniformly framed positions, enabling more reliable morphological profiling for mechanism-of-action analysis in drug discovery. By reducing reliance on error-prone cell segmentation and hand-engineered features, the approach aims to improve inference of compound mechanisms from high-dimensional single-cell phenotypes.",
       "significance": "Medium",
       "tags": [
         "machine-learning",
         "drug-discovery",
-        "methodology"
+        "methodology",
+        "single-cell"
       ]
     },
     {
@@ -244,7 +337,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/43089561/"
         }
       ],
-      "summary": "This perspective examines how generative AI is being adapted for inverse design of inorganic compounds, where the goal is to generate materials with desired properties rather than predict properties of known compounds. The authors analyze the unique challenges posed by inorganic chemistry—such as diverse bonding, stoichiometry, and crystal structures—and review how current methods address them across a range of systems. It highlights both progress and open gaps in extending AI-driven inverse design beyond organic and drug-like molecules.",
+      "summary": "This perspective examines how generative AI can be adapted for inverse design of inorganic compounds, where the goal is to generate materials with desired properties rather than predicting properties of known compounds. The authors analyze the unique challenges posed by inorganic chemistry—such as diverse bonding, stoichiometry, and crystal structures—and review strategies that have been used to address them across a wide range of systems. The paper highlights both the promise and current limitations of applying AI-driven inverse design beyond organic and drug-like molecules.",
       "significance": "Medium",
       "tags": [
         "machine-learning",
@@ -275,7 +368,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/43085478/"
         }
       ],
-      "summary": "This review organizes AI methods for PROTAC discovery into three roles—Designer (candidate generation), Connector (linker design), and Predictor (ternary-complex and property modeling)—and examines how computational outputs feed into experimental decisions in cancer drug discovery. Case studies of linker modifications and PKMYT1 stereoisomers highlight discrepancies between predicted and observed behavior, underscoring the need for evidence-to-decision frameworks that connect AI predictions to biological testing and iterative optimization.",
+      "summary": "This review organizes AI methods for PROTAC discovery into three roles—Designer (candidate generation), Connector (linker design), and Predictor (property/ternary-complex modeling)—and examines how computational outputs feed into experimental decisions in cancer drug discovery. Case studies of linker modifications and PKMYT1 stereoisomers highlight discrepancies between predicted and measured properties, underscoring the need for iterative evidence-to-decision workflows.",
       "significance": "Medium",
       "tags": [
         "drug-discovery",
@@ -306,7 +399,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/43085354/"
         }
       ],
-      "summary": "The authors show that attention maps from protein language models contain information about allosteric communication between residues. This allows prediction of allosteric relationships from a single sequence and known active-site residues, without any task-specific training or structural data. Their method outperforms established structure-based and sequence coevolution-based models on a benchmark of 109 allosteric proteins.",
+      "summary": "The authors show that attention maps from protein language models contain information about allosteric communication between residues. Using only a single protein sequence and known active-site residues, their method predicts allosteric residues without structural data or task-specific training, outperforming structure-based and coevolution-based models on a 109-protein benchmark.",
       "significance": "High",
       "tags": [
         "protein-structure",
@@ -337,12 +430,12 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/43101660/"
         }
       ],
-      "summary": "This paper reports the synthesis of five new benzofuran-based pyrano[2,3-c]pyrazole derivatives using a multistep route (Sonogashira coupling, iodine-mediated cyclization, Suzuki-Miyaura coupling, and cyclocondensation) with high yields (88–98%). The compounds were characterized by NMR and HRMS, and evaluated with ADMET predictions and anticancer assays. The work is a standard medicinal chemistry structure-activity study of a small compound series.",
+      "summary": "This paper reports the synthesis of five new benzofuran-based pyrano[2,3-c]pyrazole derivatives using a multistep route (Sonogashira coupling, iodine-mediated cyclization, Suzuki-Miyaura coupling, and cyclocondensation) with high yields (88-98%). The compounds were characterized by NMR and HRMS, and evaluated with computational ADMET predictions and anticancer assays. The work is a medicinal chemistry synthesis study with preliminary biological assessment.",
       "significance": "Low",
       "tags": [
         "drug-discovery",
-        "cancer",
-        "methodology"
+        "methodology",
+        "cancer"
       ]
     },
     {
@@ -368,38 +461,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/43099686/"
         }
       ],
-      "summary": "This study benchmarks ten configurations from seven sequence-based antimicrobial peptide predictors across five activity-specific datasets (general, antiviral, antifungal, antiparasitic, antibacterial), using peptides of 10-25 residues with redundancy reduced to 90% identity. The key finding is that classification performance and virtual screening utility can diverge, meaning predictors that look good on standard classification metrics may not be effective for realistic screening across different activity classes. This highlights the need for activity-specific evaluation when selecting AMP predictors for discovery pipelines.",
-      "significance": "Medium",
-      "tags": [
-        "machine-learning",
-        "drug-discovery",
-        "methodology"
-      ]
-    },
-    {
-      "id": "f799f952db6d",
-      "title": "Surrogate Machine Learning Models for ADME Prediction: From Synthetic Labels to Experimental Data.",
-      "abstract": "Optimization of absorption, distribution, metabolism, and excretion (ADME) properties is central to small-molecule drug discovery, yet is often constrained by limited access to large and consistent experimental data sets. The performance and generalizability of machine learning (ML) models for ADME property prediction rely on the composition of the training data. Surrogate data sets comprise compounds annotated with synthetic ADME labels (predictions) generated by ML models trained on experimental data. This can offer a consistent data augmentation or sharing strategy without requiring access ",
-      "journal": "Journal of chemical information and modeling",
-      "doi": "10.1021/acs.jcim.6c02049",
-      "pmid": "43070962",
-      "first_author": "Peteani G",
-      "pub_date": "2026-11-23",
-      "source": "PubMed",
-      "url": "https://doi.org/10.1021%2Facs.jcim.6c02049",
-      "links": [
-        {
-          "type": "doi",
-          "label": "DOI",
-          "url": "https://doi.org/10.1021%2Facs.jcim.6c02049"
-        },
-        {
-          "type": "pubmed",
-          "label": "PubMed",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/43070962/"
-        }
-      ],
-      "summary": "This paper examines surrogate machine learning models for ADME prediction, where synthetic labels generated by models trained on experimental data are used to augment or share training data without exposing proprietary experimental datasets. The authors assess how the composition of training data, including surrogate versus experimental labels, affects model performance and generalizability for ADME property prediction in drug discovery.",
+      "summary": "This study benchmarks ten configurations from seven sequence-based machine learning AMP predictors across five activity-specific datasets (general antimicrobial, antiviral, antifungal, antiparasitic, antibacterial), controlling for peptide length and sequence redundancy. The key finding is that classification performance and virtual screening utility diverge: predictors that rank well on standard classification metrics do not necessarily perform best when used to prioritize candidates in realistic screening settings. This highlights the need for activity-specific and screening-oriented evaluation rather than relying on generic classification benchmarks.",
       "significance": "Medium",
       "tags": [
         "machine-learning",
@@ -430,43 +492,13 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/43093437/"
         }
       ],
-      "summary": "This study used an AI-facilitated computational knowledge discovery approach to identify existing drugs that interact with genes underlying hereditary pain syndromes, proposing them as candidates for analgesic drug repurposing. By mining OMIM phenotypes with altered pain perception and mapping their genes to known drug-gene interactions, the authors highlight previously unrecognized analgesic opportunities beyond classic hereditary sensory and autonomic neuropathies.",
+      "summary": "This study tested whether genes underlying hereditary pain syndromes could point to existing drugs with unrecognized analgesic potential. Using OMIM phenotypes with altered pain perception and an AI-facilitated computational knowledge-discovery pipeline, the authors linked syndrome-relevant genes to known drug-gene interactions to nominate repurposing candidates. The work proposes a systematic computational route for identifying analgesics from rare pain genetics.",
       "significance": "Medium",
       "tags": [
         "drug-discovery",
         "machine-learning",
-        "genomics"
-      ]
-    },
-    {
-      "id": "a738027bbd0b",
-      "title": "From Gene Lists to Druggable Hubs: An Integrative In Silico Framework for Alternative Lengthening of Telomeres.",
-      "abstract": "Between 10 and 15% of cancers maintain their telomeres without telomerase, through a recombination-based route known as alternative lengthening of telomeres (ALT). It is most common in sarcomas and gliomas. The mechanism itself is increasingly well understood, but the view from population-scale data is not: which components are perturbed most consistently across tumors, how they organize into networks, what they cost the cell metabolically, whether their expression says anything about outcome, and which existing drugs might exploit them. Here we bring together four in silico studies that used ",
-      "journal": "Cancers",
-      "doi": "10.3390/cancers18223713",
-      "pmid": "43088242",
-      "first_author": "Armendáriz-Castillo I",
-      "pub_date": "2026-11-20",
-      "source": "PubMed",
-      "url": "https://doi.org/10.3390%2Fcancers18223713",
-      "links": [
-        {
-          "type": "doi",
-          "label": "DOI",
-          "url": "https://doi.org/10.3390%2Fcancers18223713"
-        },
-        {
-          "type": "pubmed",
-          "label": "PubMed",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/43088242/"
-        }
-      ],
-      "summary": "This paper integrates four in silico analyses to characterize alternative lengthening of telomeres (ALT) in cancers, moving from gene lists to network hubs and potential drug targets. It examines which ALT components are consistently perturbed across tumors, how they organize into networks, their metabolic costs, prognostic value, and druggability. The framework aims to identify existing drugs that could exploit ALT-dependent cancers, which occur in 10-15% of tumors, especially sarcomas and gliomas.",
-      "significance": "Medium",
-      "tags": [
-        "cancer",
-        "network-analysis",
-        "drug-discovery"
+        "genomics",
+        "clinical"
       ]
     },
     {
@@ -492,12 +524,12 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/43093602/"
         }
       ],
-      "summary": "This study profiles the phytochemical composition of aqueous, ethanolic, and hydroethanolic leaf extracts from Moroccan Juniperus phoenicea using UHPLC-MS, and evaluates their antioxidant, antibacterial, and antifungal activities, including potential synergy with conventional antimicrobials. Molecular docking and ADMET predictions were used to explore interactions between identified phytochemicals and biological targets. The work provides a chemical and bioactivity baseline for this medicinal plant, though findings remain largely descriptive and in silico.",
+      "summary": "This study profiles the phytochemical composition of Moroccan Juniperus phoenicea leaf extracts using UHPLC-MS and evaluates their antioxidant, antibacterial, and antifungal activities, including potential synergistic interactions with conventional antimicrobials. Molecular docking and ADMET predictions were used to explore interactions between identified phytochemicals and antimicrobial targets. The work provides a chemical and bioactivity baseline for this medicinal plant but remains largely descriptive and in silico.",
       "significance": "Low",
       "tags": [
         "metabolomics",
         "drug-discovery",
-        "microbiology"
+        "plants"
       ]
     },
     {
@@ -523,7 +555,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/43092050/"
         }
       ],
-      "summary": "This study combined untargeted metabolomics, network pharmacology, molecular docking, and cell-based assays to characterize the anti-inflammatory effects of Stachyurus praecox leaf extract. The 75% methanol extract suppressed TNF-α and IL-6 production in LPS-stimulated macrophages, and metabolomic profiling tentatively identified 96 metabolites that were mapped onto predicted anti-inflammatory targets. The work illustrates an integrated natural-product discovery pipeline but remains largely descriptive and preliminary.",
+      "summary": "This study investigates the anti-inflammatory properties of Stachyurus praecox leaf extract using a combination of metabolomics, network pharmacology, molecular docking, and experimental validation. The 75% methanol extract reduced TNF-α and IL-6 production in LPS-stimulated macrophages, and untargeted metabolomics tentatively identified 96 metabolites. The integrated approach suggests multi-target mechanisms, but the findings are preliminary and specific to this plant extract.",
       "significance": "Low",
       "tags": [
         "metabolomics",
@@ -554,43 +586,12 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/43089468/"
         }
       ],
-      "summary": "This study uses computational docking, molecular dynamics simulations, and human genetic data to prioritize e-cigarette flavoring additives that may pose respiratory hazards. The authors screened eight flavorings and carrier solvents against 229 shared protein targets and 29 hub proteins, nominating priority chemicals and testable pathway hypotheses for follow-up. The work provides a framework for hazard prioritization of inhaled flavorings where direct toxicological data are scarce.",
+      "summary": "This study uses computational docking, molecular dynamics simulations, and human genetic data to prioritize e-cigarette flavoring additives that may pose respiratory hazards. The authors screened eight flavoring compounds and carrier solvents against 229 shared protein targets, identifying candidate molecular interactions and pathway hypotheses for follow-up testing. The work provides a framework for hazard prioritization of inhaled chemicals but relies on computational predictions without direct experimental validation.",
       "significance": "Low",
       "tags": [
         "drug-discovery",
         "methodology",
         "clinical"
-      ]
-    },
-    {
-      "id": "48a4018ba5e3",
-      "title": "Computational Prediction of Elbasvir as a Theoretical Candidate for PFOS-Associated Gut and Skin Shared Pathologies.",
-      "abstract": "Atopic dermatitis (AD) and inflammatory bowel disease (IBD) frequently co-occur along the gut-skin axis, yet the systemic triggers, particularly environmental endocrine-disrupting chemicals like perfluorooctanesulfonic acid (PFOS), remain poorly understood. Here, we integrate network toxicology and single-cell multi-omics to propose a computational framework for the shared molecular signatures of PFOS-driven AD and IBD comorbidity. Utilizing large-scale clinical transcriptomic cohorts and machine learning, we computationally predicted the transcription factor MYC as a potential core pathologic",
-      "journal": "Toxics",
-      "doi": "10.3390/toxics14111022",
-      "pmid": "43083632",
-      "first_author": "Du Y",
-      "pub_date": "2026-11-19",
-      "source": "PubMed",
-      "url": "https://doi.org/10.3390%2Ftoxics14111022",
-      "links": [
-        {
-          "type": "doi",
-          "label": "DOI",
-          "url": "https://doi.org/10.3390%2Ftoxics14111022"
-        },
-        {
-          "type": "pubmed",
-          "label": "PubMed",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/43083632/"
-        }
-      ],
-      "summary": "This study uses network toxicology and single-cell multi-omics to identify shared molecular signatures linking PFOS exposure to co-occurring atopic dermatitis and inflammatory bowel disease along the gut-skin axis. Machine learning on clinical transcriptomic cohorts predicted MYC as a core transcription factor in this pathology, and the authors computationally nominate the drug elbasvir as a theoretical candidate. All findings are in silico and require experimental validation.",
-      "significance": "Low",
-      "tags": [
-        "transcriptomics",
-        "single-cell",
-        "machine-learning"
       ]
     },
     {
@@ -616,11 +617,11 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/43093769/"
         }
       ],
-      "summary": "This perspective argues that neurodegenerative drug discovery's reliance on gene, canonical sequence, and a few static structures overlooks the molecular 'history' of long-lived brain proteins. Spontaneous chemistry, incomplete repair, altered turnover, proteolysis, phase transitions, and assembly remodeling generate 'age-generated proteoforms' that differ from canonical targets in exposure, function, and therapeutic accessibility. The authors propose molecularly aged protein states as a conceptual framework for identifying new drug targets and delivery strategies in neurodegeneration.",
-      "significance": "Medium",
+      "summary": "This perspective argues that neurodegenerative drug discovery's reliance on canonical gene/sequence/structure representations of protein targets overlooks the molecular 'history' proteins accumulate in the brain—through spontaneous chemistry, incomplete repair, altered turnover, proteolysis, phase transitions, and assembly remodeling. The authors propose 'age-generated proteoforms' (and 'molecularly aged protein states' when exact composition is unresolved) as a conceptual framework for targets that differ from canonical proteins in exposure, function, and therapeutic accessibility. The paper is conceptual and does not present new experimental data.",
+      "significance": "Low",
       "tags": [
-        "proteomics",
         "drug-discovery",
+        "proteomics",
         "neuroscience"
       ]
     },
@@ -647,7 +648,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/43100506/"
         }
       ],
-      "summary": "The authors introduce SigMatch, a computational method for comparing transcriptomic disease signatures while accounting for the confounding effect of sample tissue. Systematic evaluation shows that tissue composition strongly shapes apparent disease-disease relationships, and that controlling for it improves identification of shared molecular biology relevant to drug repurposing.",
+      "summary": "The authors introduce SigMatch, a computational method for comparing transcriptomic disease signatures while accounting for the confounding effect of sample tissue. Systematic evaluation shows that tissue composition strongly shapes apparent disease relationships, and that controlling for it improves the ability to distinguish shared disease biology from shared tissue origin. This has implications for using transcriptomic similarity for drug repurposing and disease biology discovery.",
       "significance": "Medium",
       "tags": [
         "transcriptomics",
@@ -678,12 +679,12 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/43093422/"
         }
       ],
-      "summary": "This study synthesized sixteen novel chalcone derivatives and tested their ability to inhibit MAO-A and MAO-B enzymes, finding selective MAO-B inhibition for some compounds. Computational docking suggested these compounds may also interact with gut bacterial proteins, leading the authors to hypothesize relevance to the gut-brain axis in autism spectrum disorder. The work is preliminary, combining in vitro enzyme assays with in silico predictions but no functional or clinical validation.",
+      "summary": "This study synthesized sixteen chalcone derivatives and tested their ability to inhibit MAO-A and MAO-B enzymes, finding selective MAO-B inhibition for some compounds. Computational docking and ADMET predictions were used to hypothesize binding modes and potential interactions with gut bacterial proteins, framed around relevance to the gut-brain axis in autism spectrum disorder. The work is largely exploratory, combining in vitro enzyme assays with in silico predictions rather than demonstrating efficacy in ASD models.",
       "significance": "Low",
       "tags": [
         "drug-discovery",
         "microbiome",
-        "neuroscience"
+        "methodology"
       ]
     },
     {
@@ -709,7 +710,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/43089118/"
         }
       ],
-      "summary": "This review consolidates experimental evidence on antioxidant phytochemicals from onion (flavonoids, organosulfur compounds, phenolic acids, anthocyanins, saponins, and polysaccharides) and their redox-modulating mechanisms across chemical, cellular, and animal studies. It also proposes an AI-assisted, structure-based computational framework for accelerating discovery of onion-derived antioxidants, noting that such applications remain limited so far.",
+      "summary": "This review compiles evidence on antioxidant phytochemicals from onion (flavonoids, organosulfur compounds, phenolic acids, anthocyanins, saponins, and polysaccharides) and their redox-modulating activities observed in chemical, cellular, and animal studies. It distinguishes well-established experimental findings from computational predictions and proposes an AI-assisted framework for discovering and prioritizing onion-derived antioxidants. The work highlights that AI and structure-based computational approaches have so far been underused for onion-specific antioxidant research.",
       "significance": "Low",
       "tags": [
         "metabolomics",
@@ -740,12 +741,12 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/43093561/"
         }
       ],
-      "summary": "The authors curated a large public dataset (OmniBBBP) of 8,836 compounds for blood-brain barrier permeability prediction by removing duplicates, resolving label conflicts, and excluding compounds overlapping with an external benchmark. They then compared traditional molecular-feature machine learning models with graph neural networks and assessed how sensitive predictions are to molecular protonation states. The work provides a systematic benchmark of model classes and highlights the importance of protonation-state robustness for CNS drug discovery.",
+      "summary": "The authors curated a large public dataset of 8,836 compounds for blood-brain barrier permeability prediction, resolving label conflicts and removing benchmark overlap. They then compared traditional molecular-feature machine learning models against graph neural networks and assessed how sensitive predictions are to molecular protonation states. The study characterizes the relative strengths of these modeling approaches and the robustness of BBBP predictions under protonation variation.",
       "significance": "Medium",
       "tags": [
         "drug-discovery",
         "machine-learning",
-        "methodology"
+        "deep-learning"
       ]
     },
     {
@@ -771,7 +772,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/43093413/"
         }
       ],
-      "summary": "The authors present an auditable machine-learning and structure-based virtual screening workflow for prioritizing GPCR ligands across five receptors (DRD2, CB2, ADORA2A, OPRM1, CCR5). By combining scaffold-disjoint and external validation with Venn-Abers calibration, conformal prediction, applicability-domain analysis, and explainability, they emphasize reliability-aware predictions rather than raw scores alone. The work addresses common pitfalls in GPCR ligand prioritization such as heterogeneous bioactivity data, analog-series overlap, and receptor-state dependence.",
+      "summary": "The authors present an auditable virtual screening workflow that combines ligand-based machine learning with structure-based docking across five human GPCRs (DRD2, CB2, ADORA2A, OPRM1, CCR5). They emphasize reliability-aware evaluation—scaffold-disjoint and external validation, Venn-Abers calibration, conformal prediction, applicability-domain analysis, and explainability—to flag when high-scoring predictions may be unreliable due to heterogeneous bioactivity data, analog overlap, receptor-state dependence, or polypharmacology. The work is a methodological framework for GPCR ligand prioritization rather than a single new biological finding.",
       "significance": "Medium",
       "tags": [
         "machine-learning",
@@ -802,12 +803,12 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/43090762/"
         }
       ],
-      "summary": "This study shows that a pharmaceutical methotrexate formulation inhibits planktonic growth and affects both developing and preformed biofilms of Pseudomonas aeruginosa, with exploratory evidence implicating folate-pathway proteins. It also examines interactions with gentamicin, suggesting potential repurposing of methotrexate as an anti-biofilm agent. The findings are preliminary and in vitro only.",
+      "summary": "This study shows that a pharmaceutical methotrexate formulation inhibits planktonic growth and affects both developing and preformed biofilms of Pseudomonas aeruginosa PAO1, with exploratory evidence implicating folate-pathway proteins. It also examines interactions with gentamicin, suggesting MTX may modulate antibiotic efficacy. The findings point to a potential repurposing avenue for MTX in combating biofilm-associated infections.",
       "significance": "Low",
       "tags": [
         "microbiology",
         "drug-discovery",
-        "biofilm"
+        "clinical"
       ]
     },
     {
@@ -833,13 +834,12 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/43083738/"
         }
       ],
-      "summary": "This study benchmarks computational approaches for predicting how α-conotoxin peptides bind to nicotinic acetylcholine receptors, a key step in peptide drug development. The authors show that selecting the right apo (unbound) receptor conformation is critical for accuracy, and they evaluate deep-learning co-folding methods while carefully accounting for whether test structures were part of model training data. The work highlights that data leakage in training sets can inflate apparent performance, and provides guidance on which modeling strategies are reliable for this drug-discovery problem.",
+      "summary": "This study benchmarks computational methods for predicting how α-conotoxin peptides bind to nicotinic acetylcholine receptors, a key step in peptide drug development. Using two experimentally solved structures (one human, one from a sea slug as a positive control), the authors show that the choice of receptor apo-conformer strongly constrains achievable accuracy, and they evaluate interface information and deep-learning co-folding approaches. The work highlights data-leakage concerns when benchmarking deep-learning models like Boltz-2 against structures within their training data.",
       "significance": "Medium",
       "tags": [
         "protein-structure",
         "drug-discovery",
-        "machine-learning",
-        "methodology"
+        "machine-learning"
       ]
     },
     {
@@ -865,7 +865,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/43092202/"
         }
       ],
-      "summary": "This study chemically profiled aqueous and methanolic extracts of Yahom Navakot, a traditional Thai polyherbal formulation, and tested them on HepG2 liver cells. Both extracts were non-toxic at 25–400 µg/mL, and the methanolic extract showed protective effects against H2O2-induced oxidative stress. Identified compounds were further assessed using ADMET predictions and molecular docking to explore potential hepatoprotective mechanisms.",
+      "summary": "This study characterizes the chemical composition of Yahom Navakot, a traditional Thai polyherbal formulation, and tests aqueous and methanolic extracts on HepG2 liver cells. Both extracts were non-toxic at tested concentrations, and the methanolic extract showed protective effects against H2O2-induced oxidative stress. The authors integrate ADMET predictions and molecular docking of identified phytochemicals to suggest which compounds may underlie the observed hepatoprotective activity.",
       "significance": "Low",
       "tags": [
         "metabolomics",
@@ -896,7 +896,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/43088527/"
         }
       ],
-      "summary": "The authors screened 1,300 mushroom-derived natural compounds in silico against the chemokine receptors CXCR3, CXCR4, and CXCR7, which are implicated in oral cancer. Using pharmacophore screening, molecular docking, ADMET prediction, DFT calculations, and 200 ns molecular dynamics simulations with MM-GBSA, they identified (+)-Applanatumol D as a promising multi-target candidate. The work is purely computational and provides no experimental validation.",
+      "summary": "This study used computational screening of 1,300 mushroom-derived natural compounds to identify (+)-Applanatumol D as a potential multi-target inhibitor of chemokine receptors CXCR3, CXCR4, and CXCR7, which are implicated in oral cancer. The candidate was validated in silico through ADMET profiling, density functional theory calculations, 200 ns molecular dynamics simulations, and MM-GBSA binding free energy analysis. The work is purely computational and provides a hypothesis-generating starting point for experimental validation.",
       "significance": "Low",
       "tags": [
         "drug-discovery",
@@ -927,12 +927,12 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/43091856/"
         }
       ],
-      "summary": "The authors built a benchmark of inhibition constant (Ki) data across 33 human protein targets to test how well computational models predict potency for activity-cliff compounds—pairs of structurally similar molecules with very different potencies. They provide a per-target breakdown of the prediction gap and show how much it depends on model selection, addressing a known weakness in ligand-based potency prediction.",
+      "summary": "This paper curates inhibition constant (Ki) data for 33 human protein targets to build a target-specific benchmark for evaluating how well potency prediction models handle activity-cliff compounds—structurally similar molecules with large potency differences. It quantifies the prediction gap per target and shows how much that gap depends on model selection, addressing a key weakness in ligand-based potency prediction.",
       "significance": "Medium",
       "tags": [
         "drug-discovery",
         "machine-learning",
-        "methodology"
+        "database"
       ]
     },
     {
@@ -958,7 +958,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/43091844/"
         }
       ],
-      "summary": "Using a genome-wide CRISPR knockout screen in human SW872 preadipocytes, the authors identified hundreds of genes regulating white adipocyte differentiation. Integration with human genetic data prioritized NAPRT, whose loss increases lipid accumulation and PPARγ levels while reducing intracellular NAD, suggesting NAPRT normally restrains adipogenesis.",
+      "summary": "Using a genome-wide CRISPR knockout screen in human SW872 preadipocytes, the authors identified hundreds of genes regulating white adipocyte differentiation. Integration with human genetic data prioritized NAPRT, whose loss increases lipid accumulation and PPARγ levels, linking nicotinamide adenine dinucleotide metabolism to adipogenesis control.",
       "significance": "Medium",
       "tags": [
         "CRISPR",
@@ -989,11 +989,12 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/43093393/"
         }
       ],
-      "summary": "The authors synthesized fourteen oxazole-thiadiazole-sulfonamide hybrid compounds and tested them as inhibitors of the diabetes-related enzymes α-amylase and α-glucosidase, using acarbose as a reference. Structure-activity relationships were explored to identify which chemical features drive dual inhibition. This is a medicinal chemistry lead-discovery study rather than a bioinformatics resource.",
+      "summary": "The authors synthesized fourteen oxazole-thiadiazole-sulfonamide hybrid compounds and tested them as inhibitors of the diabetes-related enzymes α-amylase and α-glucosidase, using acarbose as a reference. The work combines experimental synthesis and enzyme assays with computational analysis to explore structure-activity relationships for dual inhibition. This is a medicinal chemistry study identifying candidate scaffolds for postprandial glucose control.",
       "significance": "Low",
       "tags": [
         "drug-discovery",
-        "methodology"
+        "methodology",
+        "clinical"
       ]
     },
     {
@@ -1019,7 +1020,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/43096171/"
         }
       ],
-      "summary": "The authors present a descriptor-based computational workflow that separates ATC classification of antibacterial compounds from prediction of their measured potency (pMIC), using a scaffold-split evaluation to test generalization. The pipeline also includes exploratory molecular generation, aiming to support prioritization of candidate antibacterials in the context of antimicrobial resistance.",
+      "summary": "The authors present a descriptor-based computational workflow that separates ATC classification of antibacterial drug classes from prediction of measured potency (pMIC), using scaffold-based data splits to test generalization. The pipeline also includes exploratory molecular generation, aiming to support prioritization of antibacterial candidates in antimicrobial resistance research.",
       "significance": "Low",
       "tags": [
         "drug-discovery",
@@ -1050,7 +1051,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/43093509/"
         }
       ],
-      "summary": "The paper proposes a hybrid BiLSTM-graph neural network that learns task-specific protein representations for predicting protein-protein interfaces, avoiding the computational cost of large protein language models. The approach combines sequence-level features from BiLSTM with structural graph representations, aiming to produce embeddings optimized specifically for interface prediction rather than general-purpose use.",
+      "summary": "The authors propose a hybrid BiLSTM-graph neural network that learns task-specific protein representations for predicting protein-protein interfaces, avoiding the heavy computational cost of large protein language models. Their approach aims to produce embeddings optimized for interface prediction rather than general-purpose representations, offering a more efficient alternative for this structural task.",
       "significance": "Medium",
       "tags": [
         "protein-structure",
@@ -1081,7 +1082,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/43093384/"
         }
       ],
-      "summary": "This study builds a computational pipeline that combines ensemble deep-learning scoring (KPGT, KarmaDock, DrugCLIP), ADMET-AI filtering, and AutoDock Vina docking to prioritize potential JAK1 inhibitors from natural-product and generated chemical libraries. The workflow screens multi-source chemical space to nominate candidate molecules for the validated inflammatory/autoimmune target JAK1, though experimental validation is not reported in the abstract.",
+      "summary": "This study builds an integrated virtual screening pipeline that combines ensemble deep-learning scoring (KPGT, KarmaDock, DrugCLIP), ADMET-AI filtering, and AutoDock Vina docking to prioritize JAK1-binding candidates from natural-product and generated chemical libraries. It demonstrates a practical multi-tool computational workflow for triaging compounds against a validated autoimmune/inflammatory target, though the candidates remain computationally predicted and require experimental validation.",
       "significance": "Low",
       "tags": [
         "drug-discovery",
@@ -1112,7 +1113,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/43091775/"
         }
       ],
-      "summary": "This study builds an ensemble of three graph neural network architectures (graph convolutional, message-passing, and attention-based) to predict whether compounds inhibit MAPK1, a kinase important in cancer. Trained on large-scale quantitative high-throughput screening data, the ensemble achieved strong recall (79.5–92.3%) and precision-recall AUCs (80.4–90.3%), suggesting it can effectively prioritize candidate inhibitors. The work is a practical computational screening tool for early-stage MAPK1 drug discovery.",
+      "summary": "The authors built a stacking ensemble of three graph neural network architectures (GCN, MPNN, and attention-based GNN) to predict whether compounds inhibit MAPK1, a kinase central to cancer cell proliferation. Trained on large-scale quantitative high-throughput screening data, the ensemble achieved recall of 79.5–92.3%, PR-AUC of 80.4–90.3%, and MCC of 0.523–0.725. This suggests graph-based ensemble learning can prioritize candidate MAPK1 inhibitors for experimental testing.",
       "significance": "Medium",
       "tags": [
         "drug-discovery",
@@ -1143,7 +1144,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/43093489/"
         }
       ],
-      "summary": "This study combines computational and chromatographic methods to determine physicochemical parameters, particularly lipophilicity, of newly synthesized 8-trifluoromethylquinobenzothiazines as potential drug candidates. The work supports early-stage ADMET profiling of these phenothiazine derivatives.",
+      "summary": "This study combines computational chemistry and chromatographic experiments to determine physicochemical parameters, particularly lipophilicity, of a series of 8-trifluoromethylquinobenzothiazines derived from phenothiazine. These parameters are used to predict ADMET profiles and assess the compounds' potential as drug candidates. The work provides a preliminary characterization of these bioactive molecules to guide further drug development.",
       "significance": "Low",
       "tags": [
         "drug-discovery",
@@ -1205,7 +1206,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/43091714/"
         }
       ],
-      "summary": "This study used a computational pipeline combining structure-based drug design, ADMET profiling, and long-timescale molecular dynamics simulations to identify and prioritize novel inhibitor candidates for tankyrase 1 and 2 (TNKS1/2), enzymes that promote Wnt/β-catenin signaling in triple-negative breast cancer. The workflow screened a library of known tankyrase inhibitors and structurally related analogues to propose new compounds with favorable predicted drug-like properties and stable binding to the targets. The findings are computational predictions that would require experimental validation.",
+      "summary": "This study uses a computational pipeline combining structure-based drug design, ADMET profiling, and long-timescale molecular dynamics simulations to identify and prioritize novel inhibitor candidates for tankyrase 1 and 2 (TNKS1/2), enzymes that promote Wnt/β-catenin signaling in triple-negative breast cancer. The workflow screens a library of known tankyrase inhibitors and analogues to propose new compounds with favorable binding and drug-like properties. The findings are computational predictions that require experimental validation.",
       "significance": "Low",
       "tags": [
         "drug-discovery",
@@ -1236,7 +1237,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/43090142/"
         }
       ],
-      "summary": "Using high-throughput virtual screening of DrugBank, the authors identified Conivaptan, an FDA-approved anti-hyponatremia drug, as a candidate quorum-sensing inhibitor targeting LasR, RhlR, and PqsR in Pseudomonas aeruginosa. Molecular docking and RNA-seq analyses suggest it binds these regulators and alters quorum-sensing gene expression, pointing to a possible repurposing strategy against multidrug-resistant infections.",
+      "summary": "Using high-throughput virtual screening of DrugBank, the authors identified Conivaptan, an FDA-approved anti-hyponatremia drug, as a potential quorum-sensing inhibitor in Pseudomonas aeruginosa by targeting the LasR, RhlR, and PqsR regulators. Docking and transcriptomic (RNA-seq) analyses were used to support the binding and downstream effects, suggesting a drug-repurposing route for anti-virulence therapy.",
       "significance": "Low",
       "tags": [
         "drug-discovery",
@@ -1267,7 +1268,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/43093350/"
         }
       ],
-      "summary": "This perspective argues that generative and predictive AI now produces biological and therapeutic hypotheses far faster than experiments can validate them, creating an 'evidence bottleneck' in drug discovery. The authors contend that computational predictions alone cannot establish biological function, mechanism, or therapeutic value, and call for a shift toward evidence-centric approaches that prioritize experimental validation and reproducibility.",
+      "summary": "This perspective argues that generative and predictive AI now produces biological hypotheses far faster than experiments can validate them, creating an 'evidence bottleneck' in drug discovery. The authors contend that computational predictions alone cannot establish biological function, mechanism, or therapeutic value, and call for a shift toward evidence-centric approaches that prioritize experimental validation and reproducibility.",
       "significance": "Medium",
       "tags": [
         "drug-discovery",
@@ -1298,7 +1299,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/43093347/"
         }
       ],
-      "summary": "The authors synthesized five hybrid compounds combining thiazole, thiadiazole, and quinazolinone fragments, characterized them spectroscopically, and profiled them in silico for drug-likeness, ADMETox, and predicted targets. Selected compounds were then tested for cytotoxicity and for their effects on irradiation-associated DNA damage, with cellular death mechanisms evaluated. The work is an exploratory medicinal chemistry study identifying hybrid scaffolds with potential anticancer and DNA-protective or radiosensitizing activity.",
+      "summary": "The authors synthesized five hybrid compounds combining thiazole, thiadiazole, and quinazolinone rings, characterized them spectroscopically, and profiled them computationally for drug-likeness and toxicity. Selected compounds were then tested for cytotoxicity and for effects on DNA damage associated with irradiation. The work is an exploratory medicinal-chemistry study identifying candidate anticancer scaffolds for further investigation.",
       "significance": "Low",
       "tags": [
         "drug-discovery",
@@ -1329,7 +1330,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/43093334/"
         }
       ],
-      "summary": "RepurposeAD is a framework that combines a biomedical knowledge graph with large language model reasoning to identify approved drugs that could be repurposed for Alzheimer's disease. It integrates transcriptomic and pharmacological evidence within a single reasoning pipeline and aims to provide mechanistic transparency for clinical translation. The work addresses the fragmentation of existing computational repurposing approaches and the high attrition in AD drug development.",
+      "summary": "RepurposeAD is a framework that combines a biomedical knowledge graph with large language model reasoning to identify approved drugs that could be repurposed for Alzheimer's disease. It integrates transcriptomic and pharmacological evidence within a single reasoning pipeline and aims to provide mechanistic transparency that earlier computational repurposing methods lacked. The work targets the high attrition and narrow mechanistic diversity of AD drug development.",
       "significance": "Medium",
       "tags": [
         "drug-discovery",
@@ -1360,12 +1361,12 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/43083150/"
         }
       ],
-      "summary": "This review proposes a two-axis framework for tracking marine invertebrate-derived natural products, recording both their evaluation stage (computational through human testing) and their production/access stage (from physical availability to commercial manufacture). The goal is to expose mismatches between biological promise and practical supply, helping researchers and developers identify which compounds are genuinely actionable versus merely computationally prioritized.",
-      "significance": "Medium",
+      "summary": "This review proposes a two-axis record for marine invertebrate-derived natural products that links each chemical entity–indication pair to both its evaluation stage (E1–E4, from computational to human) and its production/access stage (S1–S5, from physical access to commercial manufacture). The framework highlights the common mismatch between biological promise and practical supply, aiming to make prioritization and sourcing decisions more transparent.",
+      "significance": "Low",
       "tags": [
         "drug-discovery",
         "database",
-        "methodology"
+        "review"
       ]
     },
     {
@@ -1391,7 +1392,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/43095561/"
         }
       ],
-      "summary": "The authors systematically benchmarked 54 combinations of molecular representations—structural fingerprints, physicochemical descriptors, and SELFIES-derived encodings—across all 22 ADMET endpoints in the Therapeutics Data Commons Leaderboard. They find that the optimal representational complexity varies by endpoint, providing quantitative guidance on how much feature richness each ADMET task actually needs rather than assuming more complex representations are always better.",
+      "summary": "This study systematically benchmarks 54 molecular representation strategies—including structural fingerprints, physicochemical descriptors, and SELFIES-derived encodings—across all 22 ADMET endpoints in the Therapeutics Data Commons benchmark suite. The authors find that the optimal representational complexity varies by endpoint, providing quantitative guidance on how much feature engineering each ADMET task actually warrants rather than assuming a single best representation. This shifts attention from model architecture toward representation choice as a key lever for ADMET prediction performance.",
       "significance": "Medium",
       "tags": [
         "drug-discovery",
@@ -1422,8 +1423,8 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/43094564/"
         }
       ],
-      "summary": "This narrative review maps current AI tools across the five canonical stages of drug development, from discovery through post-market pharmacovigilance, and compares open versus closed AI approaches. It argues that openness should be treated as a spectrum rather than a binary and frames the choice between open and closed AI as a question of fit for specific circumstances and evidence needs.",
-      "significance": "Low",
+      "summary": "This narrative review maps current AI tools across the five canonical stages of drug development, from discovery through post-market pharmacovigilance, and compares open versus closed AI approaches. It argues that openness should be treated as a spectrum rather than a binary and offers guidance on which AI to use, under what circumstances, and with what evidence.",
+      "significance": "Medium",
       "tags": [
         "machine-learning",
         "drug-discovery",
@@ -1453,7 +1454,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/43094521/"
         }
       ],
-      "summary": "This study integrates multi-omics data with machine learning to identify ion channel genes associated with ulcerative colitis, aiming to find diagnostic biomarkers. It represents a bioinformatics-driven biomarker discovery effort for a common inflammatory bowel disease, though the abstract provides limited detail on specific findings or validation.",
+      "summary": "This study integrates multi-omics data with machine learning to identify ion channel genes whose expression patterns distinguish ulcerative colitis from healthy tissue. The authors characterize these genes as candidate diagnostic biomarkers, linking ion channel dysregulation to the immune dysfunction seen in UC. The work is exploratory and biomarker-focused, with findings that will need independent validation in larger cohorts.",
       "significance": "Low",
       "tags": [
         "transcriptomics",
@@ -1484,7 +1485,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/43081167/"
         }
       ],
-      "summary": "GPCRVS is a new web service that combines deep learning and gradient boosting to identify drug-like compounds that selectively target individual G protein-coupled receptors (GPCRs), a protein family where achieving selectivity is notoriously difficult. The tool performs virtual screening to flag molecules likely to avoid unintended interactions with related receptors, addressing a common cause of adverse effects and clinical trial failures. It is intended to help medicinal chemists prioritize compounds with better efficacy-toxicity profiles.",
+      "summary": "GPCRVS is a new web service that combines deep learning and gradient boosting to virtually screen for drug-like compounds that selectively target individual G protein-coupled receptors (GPCRs), a protein family where achieving target selectivity is notoriously difficult. The tool aims to help identify molecular scaffolds that avoid unintended interactions with other GPCRs, potentially reducing adverse effects and clinical trial failures.",
       "significance": "Medium",
       "tags": [
         "drug-discovery",
@@ -1515,7 +1516,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/43081133/"
         }
       ],
-      "summary": "This review examines how AI methods—including language models, target-conditioned generation, structure-aware modeling, and multi-objective optimization—are being used to generate and prioritize therapeutic peptide candidates. It frames the pipeline from a disease-first perspective, emphasizing that clinical translation remains limited by proteolytic instability, poor bioavailability, delivery barriers, safety, and manufacturing challenges rather than by generation capacity alone.",
+      "summary": "This review examines how AI methods—including language models, target-conditioned design, structure-aware modeling, and multi-objective optimization—are being used to generate and prioritize therapeutic peptide candidates. It frames the discussion from a disease-first perspective, emphasizing that clinical translation remains limited by proteolytic instability, poor bioavailability, delivery barriers, safety, and manufacturing challenges, and that experimental validation in disease-relevant contexts is essential.",
       "significance": "Medium",
       "tags": [
         "drug-discovery",
@@ -1546,44 +1547,44 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/43080819/"
         }
       ],
-      "summary": "This review describes how artificial intelligence is reshaping G protein-coupled receptor (GPCR) research, moving beyond template-dependent structure prediction and static models to dynamic conformational ensembles, ultra-large-scale virtual screening, and de novo ligand design. The authors argue these AI methods can overcome longstanding bottlenecks in GPCR structural biology and pharmacology, ultimately supporting precision medicine applications.",
+      "summary": "This review describes how artificial intelligence is transforming G protein-coupled receptor (GPCR) research, moving beyond template-dependent structural biology and known-ligand screening. AI methods now enable high-precision structure prediction, dynamic conformational modeling, ultra-large virtual screening, and de novo ligand design, with implications for precision medicine.",
       "significance": "Medium",
       "tags": [
         "review",
-        "protein-structure",
+        "machine-learning",
         "drug-discovery",
-        "machine-learning"
+        "structural-biology"
       ]
     },
     {
-      "id": "4ee636691908",
-      "title": "Identification of potential natural PPARγ agonists via graph neural networks and integrated computational approaches.",
-      "abstract": "Type 2 diabetes mellitus has become a prevalent metabolic disease worldwide. Current synthetic PPARγ (Peroxisome proliferator-activated receptor γ)agonists are associated with adverse effects, highlighting the need to explore natural compounds with potential PPARγ agonistic activity. PPARγ is a vital therapeutic target for type 2 diabetes. To facilitate the discovery of natural PPARγ agonists, this study integrated graph neural network (GNN) prediction, molecular docking, ADMET evaluation, in vitro activity assessment, and molecular dynamics simulations for multistage virtual screening. Three ",
-      "journal": "Frontiers in chemistry",
-      "doi": "10.3389/fchem.2026.2003644",
-      "pmid": "43080420",
-      "first_author": "Zong S",
+      "id": "c683ccb8a876",
+      "title": "Skeletal muscle relaxant activity of Tithonia diversifolia in mice and mechanistic insights from molecular docking studies.",
+      "abstract": "Musculoskeletal disorders are a leading cause of disability worldwide, and currently available muscle relaxants are associated with adverse effects such as sedation, dependence, and organ toxicity. Tithonia diversifolia is traditionally used for the management of painful inflammatory and musculoskeletal conditions; however, its muscle relaxant activity has not been fully investigated.",
+      "journal": "PloS one",
+      "doi": "10.1371/journal.pone.0363698",
+      "pmid": "43112235",
+      "first_author": "Abdinoor MA",
       "pub_date": "2026-01-01",
       "source": "PubMed",
-      "url": "https://doi.org/10.3389%2Ffchem.2026.2003644",
+      "url": "https://doi.org/10.1371%2Fjournal.pone.0363698",
       "links": [
         {
           "type": "doi",
           "label": "DOI",
-          "url": "https://doi.org/10.3389%2Ffchem.2026.2003644"
+          "url": "https://doi.org/10.1371%2Fjournal.pone.0363698"
         },
         {
           "type": "pubmed",
           "label": "PubMed",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/43080420/"
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43112235/"
         }
       ],
-      "summary": "This study combines graph neural network prediction, molecular docking, ADMET evaluation, in vitro assays, and molecular dynamics simulations to screen natural compounds for PPARγ agonist activity, a target for type 2 diabetes. The multistage computational pipeline identified three candidate natural compounds with potential PPARγ agonistic activity, offering an alternative to synthetic agonists that carry adverse effects.",
-      "significance": "Medium",
+      "summary": "This study tested extracts of the plant Tithonia diversifolia for skeletal muscle relaxant effects in mice, finding evidence of activity that supports its traditional use for musculoskeletal complaints. Molecular docking was used to suggest which plant compounds might interact with muscle-relaxation targets, offering a mechanistic hypothesis. The work is preliminary and relies on animal models and computational predictions rather than identifying specific active compounds or confirming mechanisms experimentally.",
+      "significance": "Low",
       "tags": [
         "drug-discovery",
-        "machine-learning",
-        "metabolomics"
+        "methodology",
+        "clinical"
       ]
     },
     {
@@ -1609,7 +1610,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/43105352/"
         }
       ],
-      "summary": "This study characterizes the phytochemical composition of Homalomena pendula leaf extracts using GC-MS and evaluates their pharmacological activities through in vitro, in vivo, and computational methods. The extracts contain alkaloids, flavonoids, phenolics, tannins, terpenoids, and saponins, supporting traditional uses for pain, inflammation, fever, and metabolic disorders. The work is largely descriptive and preliminary, with no novel methodological or mechanistic insight.",
+      "summary": "This study characterizes the phytochemical composition of Homalomena pendula leaf extracts using GC-MS and screens several solvent fractions for bioactivity via in vitro, in vivo, and computational (in silico) assays. The authors report the presence of alkaloids, flavonoids, phenolics, tannins, terpenoids, and saponins, and use docking-type analyses to rationalize observed pharmacological effects. The work is largely descriptive, combining standard phytochemical screening with preliminary bioactivity testing on a single medicinal plant species.",
       "significance": "Low",
       "tags": [
         "metabolomics",
@@ -1640,7 +1641,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/43094504/"
         }
       ],
-      "summary": "This study identifies dihydrokaempferol, a compound from Platycladus orientalis leaves, as a potential treatment for androgenetic alopecia (common hair loss). The authors show it works by modulating the KIT-mediated mast cell axis, suggesting immune regulation—not just androgen signaling—as a therapeutic target. This points to a plant-derived candidate for a condition with limited current treatment options.",
+      "summary": "This study identifies dihydrokaempferol, a compound from Platycladus orientalis leaves, as a potential treatment for androgenetic alopecia (common hair loss). The authors propose it works by modulating the KIT-mediated mast cell axis, suggesting immune regulation—not just androgen signaling—as a therapeutic target. The finding is preliminary, based on compound identification and mechanistic investigation, and would need clinical validation.",
       "significance": "Low",
       "tags": [
         "drug-discovery",
@@ -1671,7 +1672,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/43094487/"
         }
       ],
-      "summary": "This study combines computational target prediction with experimental validation to identify apigenin, a natural flavonoid, as a potential anti-glioma agent acting through the EGFR/STAT3/MMP9 signaling axis. The integrated framework links network pharmacology predictions to in vitro evidence, suggesting apigenin may suppress glioma progression by disrupting this pathway. The work provides a mechanistic rationale for further preclinical evaluation of apigenin in glioma therapy.",
+      "summary": "This study combines computational target prediction with experimental validation to identify apigenin, a natural flavonoid, as a potential anti-glioma agent acting through the EGFR/STAT3/MMP9 signaling axis. The integrated approach links network-based target identification to in vitro confirmation, suggesting a repurposing opportunity for a common dietary compound in an aggressive brain cancer with few treatment options.",
       "significance": "Low",
       "tags": [
         "cancer",
