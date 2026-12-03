@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>关于 About — bioTriage-Open</title>
+<meta name="description" content="Haoan Liu — evidence synthesis and literature-intelligence tooling at Yulin University. Behind bioTriage-Open.">
+<link rel="canonical" href="https://haonl-7.github.io/bioTriage/about/">
+<link rel="icon" type="image/png" href="../assets/logo-mark.png">
+<link rel="stylesheet" href="../assets/starfield.css?v=20260512m">
+<link rel="stylesheet" href="../assets/starfield-hero.css?v=20260512m">
+<script>(function(){try{var s=localStorage.getItem('bt-theme');var sys=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.dataset.theme=(s==='dark'||s==='light')?s:(sys?'dark':'light');}catch(e){}})();</script>
+<style>
+:root { --bg:#fff; --ink:#16181c; --ink-md:#4a5058; --ink-xlt:#8a9199; --border:#e3e6ea;
+  --accent:#1a4d80; --max:640px; --serif:Georgia,'Times New Roman',serif;
+  --sans:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif; }
+:root[data-theme="dark"] { color-scheme:dark; --bg:#14161a; --ink:#e9e7e2; --ink-md:#b8b5ae;
+  --ink-xlt:#6e6b66; --border:#2a2e35; --accent:#9cc6ea; }
+* { box-sizing:border-box; margin:0; padding:0; }
+html.theme-anim, html.theme-anim * { transition:background-color .45s cubic-bezier(.4,0,.2,1),
+  color .45s cubic-bezier(.4,0,.2,1), border-color .45s cubic-bezier(.4,0,.2,1) !important; }
+body { font-family:var(--sans); background:var(--bg); color:var(--ink); line-height:1.75; font-size:15px; }
+a { color:var(--accent); }
+.top-bar { display:flex; justify-content:space-between; align-items:center; gap:12px;
+  position:sticky; top:0; z-index:100; padding:10px 20px; font-size:13px;
+  background:rgba(255,255,255,0.45); -webkit-backdrop-filter:blur(18px) saturate(200%);
+  backdrop-filter:blur(18px) saturate(200%); border-bottom:1px solid rgba(0,0,0,.07); }
+.top-bar, .top-bar * { color:#16181c !important; }
+.mini-logo { font-family:var(--serif); font-size:15px; }
+.mini-logo em { font-style:normal; color:#1a4d80; }
+.brand-mark { width:24px; height:24px; border-radius:6px; object-fit:cover; vertical-align:-6px; margin-right:8px; }
+.nav-link { font-size:12px; color:#16181c; background:transparent; border:1px solid rgba(0,0,0,.18);
+  border-radius:999px; padding:4px 10px; font-family:inherit; cursor:pointer; }
+.wrap { max-width:var(--max); margin:0 auto; padding:36px 20px 80px; }
+h1 { font-family:var(--serif); font-size:26px; font-weight:400; margin-bottom:8px; }
+.lede { color:var(--ink-md); font-size:14px; margin-bottom:24px; }
+form { display:flex; flex-direction:column; gap:16px; }
+label { font-size:12.5px; font-weight:600; display:block; margin-bottom:5px; }
+input, textarea, select { width:100%; padding:10px 12px; font:inherit; font-size:14px;
+  border:1px solid var(--border); border-radius:4px; background:var(--bg); color:var(--ink); }
+textarea { min-height:140px; resize:vertical; }
+button[type=submit] { align-self:flex-start; font:inherit; font-size:14px; padding:9px 22px;
+  border:none; border-radius:4px; background:var(--accent); color:#fff; cursor:pointer; }
+.note { font-size:12px; color:var(--ink-xlt); line-height:1.7; margin-top:14px; }
+.hp { position:absolute; left:-9999px; }
+
+/* ---- 微信联系 ---- */
+.wechat {
+  display: flex; gap: 28px; align-items: center; justify-content: space-between;
+  margin-top: 30px; padding: 24px 26px; border-radius: 16px;
+  background: rgba(255,255,255,.62);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  backdrop-filter: blur(16px) saturate(150%);
+  border: 1px solid rgba(255,255,255,.8);
+  box-shadow: 0 8px 26px rgba(18,58,99,.06), inset 0 1px 0 rgba(255,255,255,.9);
+}
+.wechat h2 { font-family: var(--serif); font-size: 18px; font-weight: 400; margin-bottom: 8px; }
+.wechat p { font-size: 13px; color: var(--ink-md); line-height: 1.75; max-width: 46ch; }
+.wechat-note { margin-top: 8px; color: var(--ink-xlt); font-size: 12px; }
+.wechat-qr { flex: 0 0 auto; text-align: center; margin: 0; }
+.wechat-qr img { display: block; width: 200px; height: 200px; border-radius: 10px; background: #fff; }
+.wechat-qr figcaption { margin-top: 8px; font-size: 11.5px; color: var(--ink-xlt); letter-spacing: .04em; }
+:root[data-theme="dark"] .wechat {
+  background: rgba(30,34,40,.55); border-color: rgba(255,255,255,.08);
+  box-shadow: 0 8px 26px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.05);
+}
+@media (max-width: 640px) {
+  .wechat { flex-direction: column-reverse; align-items: flex-start; gap: 18px; }
+  .wechat-qr { align-self: center; }
+}
+.about-block { margin: 26px 0 34px; }
+.about-block h2 { font-family: var(--serif); font-size: 17px; font-weight: 400; margin-bottom: 10px; letter-spacing: .01em; }
+.about-block p { font-size: 14px; line-height: 1.85; color: var(--ink-md); margin-bottom: 10px; }
+.about-meta { font-size: 13px; color: var(--ink-xlt); }
+.about-meta a { color: var(--accent); text-decoration: none; }
+.about-meta a:hover { text-decoration: underline; }
+.about-meta .dot { margin: 0 8px; color: var(--border); }
+.work { padding: 16px 18px; margin: 14px 0; border: 1px solid var(--border); border-radius: 10px; }
+.work h3 { font-size: 14px; font-weight: 600; line-height: 1.55; margin-bottom: 8px; }
+.work p { font-size: 13px; margin-bottom: 6px; }
+.work-meta { font-size: 12px; color: var(--ink-xlt); }
+.work-meta a { color: var(--accent); text-decoration: none; font-variant-numeric: tabular-nums; }
+.work-meta a:hover { text-decoration: underline; }
+</style>
+<link rel="stylesheet" href="../assets/nav.css?v=20260512m">
+<link rel="stylesheet" href="../assets/page-transition.css?v=20260512n">
+<link rel="stylesheet" href="../assets/press.css?v=20260513c">
+</head>
+<body>
+<nav class="top-bar">
+  <span><img class="brand-mark" src="../assets/logo-mark.png" alt="bioTriage"><a href="../"><span class="mini-logo">bioTriage<em>-Open</em></span></a></span>
+  <span style="display:flex;gap:8px;align-items:center">
+    <a class="nav-link" href="../" data-zh="首页" data-en="Home">首页</a>
+    <a class="nav-link" href="../channels/" data-zh="频道" data-en="Channels">频道</a>
+    <a class="nav-link" href="../privacy/" data-zh="隐私" data-en="Privacy">隐私</a>
+    <button id="lang-toggle" class="nav-link" type="button">EN</button>
+    <button id="theme-toggle" class="nav-link" type="button" aria-label="Theme">&#9680;</button>
+  </span>
+</nav>
+
+
+<section class="starfield-header" style="width:100%;height:320px;overflow:hidden;">
+  <div class="hero-fade" aria-hidden="true"></div>
+  <canvas id="sf-bg-canvas"></canvas>
+  <canvas id="sf-canvas"></canvas>
+  <div class="container">
+    <h1 data-zh="关于" data-en="About">关于</h1>
+    <p data-zh="做证据合成与科研工具的人，以及这个平台背后的一些说明。" data-en="Who builds this platform, and what it is built on.">做证据合成与科研工具的人，以及这个平台背后的一些说明。</p>
+  </div>
+</section>
+
+<div class="wrap">
+
+  <section class="about-block">
+    <h2 data-zh="我是谁" data-en="Who I am">我是谁</h2>
+    <p data-zh="Haoan Liu，榆林学院（Yulin University，陕西榆林）。研究方向是把「证据有多强」写成可复核的形式：分级规则、参照期望、以及在该用下一个实验买到多少信息。bioTriage-Open 是这套想法的工程实现。"
+       data-en="Haoan Liu, Yulin University (Yulin, Shaanxi, China). My work is about writing down how strong a piece of evidence is in a form that can be checked: tiering rules, reference expectations, and how much information the next experiment would actually buy. bioTriage-Open is the engineering side of that.">Haoan Liu，榆林学院（Yulin University，陕西榆林）。研究方向是把「证据有多强」写成可复核的形式：分级规则、参照期望、以及下一个实验能买到多少信息。bioTriage-Open 是这套想法的工程实现。</p>
+    <p class="about-meta">
+      <a href="https://orcid.org/0009-0008-1764-0908" target="_blank" rel="noopener me">ORCID 0009-0008-1764-0908</a>
+      <span class="dot">·</span>
+      <a href="https://github.com/haonL-7" target="_blank" rel="noopener">GitHub</a>
+      <span class="dot">·</span>
+      <a href="mailto:haon.liu@outlook.com">haon.liu@outlook.com</a>
+    </p>
+  </section>
+
+  <section class="about-block">
+    <h2 data-zh="工作" data-en="Work">工作</h2>
+
+    <article class="work">
+      <h3>Tiered Evidence Mapping of <em>Phascolarctobacterium succinatutens</em> Reveals Translational Bottlenecks in Porcine Probiotics</h3>
+      <p data-zh="把 13 项研究映射到四层证据标准上，发现三条功能主张都止步于小鼠模型；再用贝叶斯模型给出各复合命题的支撑度与下一批实验的排序。"
+         data-en="Thirteen studies mapped onto a four-tier design-strength standard; all three functional claims stall at murine models. A Bayesian layer then reports the support for each compound proposition and ranks the next experiments.">把 13 项研究映射到四层证据标准上，三条功能主张都止步于小鼠模型；再用贝叶斯模型给出各复合命题的支撑度与下一批实验的排序。</p>
+      <p class="work-meta">
+        <span data-zh="代码与数据" data-en="Code and data">代码与数据</span>：
+        <a href="https://doi.org/10.5281/zenodo.24738929" target="_blank" rel="noopener">10.5281/zenodo.24738929</a>
+        <span class="dot">·</span>
+        <span data-zh="当前版本" data-en="this version">当前版本</span>
+        <a href="https://doi.org/10.5281/zenodo.24746298" target="_blank" rel="noopener">10.5281/zenodo.24746298</a>
+      </p>
+    </article>
+
+    <article class="work">
+      <h3>Reference-set dependence in reported co-annotation of lysine acylations</h3>
+      <p data-zh="审计 33 篇全文：19 篇报告了修饰间重叠，无一篇完整声明参照期望。以赖氨酸丙酮酰化（88 位点、63 蛋白）为测试集，改变参照集可让期望比例移动 33.7 个百分点，观测超出仅 9.4 点。"
+         data-en="An audit of 33 full texts: 19 report mark-to-mark overlap, none fully specifies its reference expectation. Using lysine pyruvylation (88 sites, 63 proteins) as a test case, changing the reference set moves the expected proportion by 33.7 points while the observed excess is 9.4.">审计 33 篇全文：19 篇报告了修饰间重叠，无一篇完整声明参照期望。以丙酮酰化（88 位点、63 蛋白）为测试集，改变参照集可让期望移动 33.7 个百分点，观测超出仅 9.4 点。</p>
+      <p class="work-meta">
+        <span data-zh="状态" data-en="Status">状态</span>：
+        <span data-zh="投稿中（Journal of Proteome Research）" data-en="Under review (Journal of Proteome Research)">投稿中（Journal of Proteome Research）</span>
+        <span class="dot">·</span>
+        <span data-zh="代码与数据" data-en="Code and data">代码与数据</span>：
+        <a href="https://doi.org/10.5281/zenodo.24577761" target="_blank" rel="noopener">10.5281/zenodo.24577761</a>
+      </p>
+    </article>
+  </section>
+
+  <section class="about-block">
+    <h2 data-zh="这个平台" data-en="This platform">这个平台</h2>
+    <p data-zh="bioTriage-Open 把上面两件事做成了可用的网站：九个学科频道每日抓取与分级（方法学见 MS1 / MS2 / MS3），语言模型只负责提出判断，分级规则与参照期望由人写死并公开。它是一人维护的静态站，无服务器、无追踪、无广告。"
+       data-en="bioTriage-Open is those two ideas made operational: nine channels crawled and graded daily (methodology in MS1 / MS2 / MS3), with the model proposing judgements while the tiering rules and reference expectations stay written down and public. It is a one-person static site: no server, no tracking, no ads.">bioTriage-Open 把上面两件事做成了可用的网站：九个学科频道每日抓取与分级（方法学见 MS1 / MS2 / MS3），语言模型只负责提出判断，分级规则与参照期望由人写死并公开。它是一人维护的静态站，无服务器、无追踪、无广告。</p>
+    <p class="about-meta">
+      <a href="../ms1/" data-zh="MS1 四维证据矩阵" data-en="MS1 four-dimensional matrix">MS1 四维证据矩阵</a>
+      <span class="dot">·</span>
+      <a href="../ms2/" data-zh="MS2 六级证据框架" data-en="MS2 six-tier framework">MS2 六级证据框架</a>
+      <span class="dot">·</span>
+      <a href="../ms3/" data-zh="MS3 贝叶斯合成" data-en="MS3 Bayesian synthesis">MS3 贝叶斯合成</a>
+    </p>
+  </section>
+
+  <section class="about-block">
+    <h2 data-zh="联系" data-en="Contact">联系</h2>
+    <p data-zh="数据错误、方法学质疑、合作，都欢迎。" data-en="Data errors, methodological objections and collaboration are all welcome.">数据错误、方法学质疑、合作，都欢迎。</p>
+    <p class="about-meta">
+      <a href="../contact/" data-zh="联系页（含微信）" data-en="Contact page (incl. WeChat)">联系页（含微信）</a>
+      <span class="dot">·</span>
+      <a href="mailto:haon.liu@outlook.com">haon.liu@outlook.com</a>
+    </p>
+  </section>
+
+</div>
+
+<script>
+(function () {
+  function lang() { try { return localStorage.getItem('bt-lang') === 'en' ? 'en' : 'zh'; } catch (e) { return 'zh'; } }
+  var L = lang();
+  function apply(l) {
+    document.querySelectorAll('[data-zh][data-en]').forEach(function (n) {
+      var v = n.getAttribute(l === 'en' ? 'data-en' : 'data-zh');
+      if (v !== null) { n.textContent = v; }
+    });
+    document.querySelectorAll('[data-zh-placeholder][data-en-placeholder]').forEach(function (n) {
+      n.placeholder = n.getAttribute(l === 'en' ? 'data-en-placeholder' : 'data-zh-placeholder');
+    });
+    var lt = document.getElementById('lang-toggle');
+    if (lt) { lt.textContent = l === 'en' ? '中文' : 'EN'; }
+    document.documentElement.lang = l === 'en' ? 'en' : 'zh-CN';
+    document.title = l === 'en' ? 'Contact — bioTriage-Open' : '联系我们 — bioTriage-Open';
+  }
+  apply(L);
+  var lt = document.getElementById('lang-toggle');
+  if (lt) {
+    lt.addEventListener('click', function () {
+      L = (L === 'en') ? 'zh' : 'en';
+      try { localStorage.setItem('bt-lang', L); } catch (e) {}
+      apply(L);
+    });
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('#theme-toggle') : null;
+    if (!b) { return; }
+    var order = ['light', 'dark', 'auto'];
+    var cur = (function () { try { var v = localStorage.getItem('bt-theme'); return (v === 'dark' || v === 'light') ? v : 'auto'; } catch (err) { return 'auto'; } })();
+    var next = order[(order.indexOf(cur) + 1) % order.length];
+    try { if (next === 'auto') { localStorage.removeItem('bt-theme'); } else { localStorage.setItem('bt-theme', next); } } catch (err) {}
+    var root = document.documentElement;
+    root.classList.add('theme-anim');
+    setTimeout(function () { root.classList.remove('theme-anim'); }, 620);
+    root.dataset.theme = (next === 'auto')
+      ? ((window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light') : next;
+  });
+})();
+</script>
+<script src="../assets/starfield-header.js?v=20260512m" defer></script>
+<script src="../assets/theme-wipe.js?v=20260512m" defer></script>
+<script src="../assets/shared-transition.js?v=20260512n" defer></script>
+<script src="../assets/press.js?v=20260513c" defer></script>
+</body>
+</html>
