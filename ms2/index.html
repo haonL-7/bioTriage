@@ -287,7 +287,23 @@ body, .top-bar, .sidebar, .side-item, .paper-item, .ref, table, th, td, .site-fo
 <h2>5. Relationship to MS1</h2>
 <p>This framework is complementary to the <a href="../ms1/">Compartmentalized Co-Metabolism Network Model (MS1)</a>. MS1 provides a biological model of bidirectional host&ndash;microbiome interactions across three gut compartments, with a four-dimensional matrix rating system for diagnostic evidence mapping at the metabolite-node level. MS2 provides a hierarchical evidence assessment framework for evaluating translational readiness of specific probiotic candidates at the strain level. The two frameworks are <strong>layered</strong>: MS1 diagnoses where evidence gaps exist across a co-metabolism network; MS2 diagnoses how close a specific candidate is to translational readiness within that network. Together they form the methodological foundation for the Gut Microbiome Co-Metabolism Evidence Monitor on <a href="../">bioTriage-Open</a>.</p>
 
-<h2 id="references">6. Methodology References</h2>
+<h2>6. Relationship to the generic four-tier standard</h2>
+<p>The four-tier standard used in evidence-synthesis work is deliberately coarser than the six tiers used here: it grades <strong>design strength on a functional claim</strong>, and nothing else. The platform&rsquo;s six tiers keep that spine and add two things &mdash; a split of the weakest level into mechanistic (L1a) and association (L1b) evidence, and the L3.5 deconvolution step. The mapping is one-to-many in one direction only.</p>
+<table>
+<thead><tr><th>Generic four-tier</th><th>Site tier</th><th>Difference</th></tr></thead>
+<tbody>
+<tr><td>Level 1 &mdash; association inference; co-occurrence networks, abundance&ndash;phenotype links, in vitro assays, heterologous-species evidence</td><td><strong>L1b</strong> (association) and <strong>L1a</strong> (mechanistic)</td><td>The site splits the level by <em>kind</em> of evidence rather than strength, because an in vitro flux measurement and a metagenomic correlation are not interchangeable once they enter a model</td></tr>
+<tr><td>Level 2 &mdash; moderate: the effector molecule is measured directly in the target host, with pathway data</td><td><strong>L2</strong></td><td>Same requirement; the site states the measurement explicitly so that it cannot be satisfied by inference</td></tr>
+<tr><td>Level 2 (supporting) &mdash; effector effect shown in vitro or in a non-target host</td><td><em>no dedicated tier</em></td><td><strong>Known divergence.</strong> Such work is recorded at L1a with a supporting note; it contributes to the overall grade only, never to the target-host grade. A later revision may add an explicit L2s</td></tr>
+<tr><td>Level 3 &mdash; strong: single-strain administration whose effect is attributable, including germ-free mono-colonization and single-strain dosing after antibiotic clearance</td><td><strong>L3</strong></td><td>The site&rsquo;s wording historically required murine mono-colonization; it is read here as also covering germ-free mono-colonization and antibiotic-cleared single-strain designs</td></tr>
+<tr><td><em>no counterpart</em></td><td><strong>L3.5</strong></td><td>Site-only addition: when L3 evidence fails in the target livestock host, L3.5 deconvolves host-species effects from strain-origin effects instead of recording a single failure</td></tr>
+<tr><td>Level 4 &mdash; established: mono-colonization in the target host with a host-derived strain, independently replicated</td><td><strong>L4</strong></td><td>Identical</td></tr>
+</tbody>
+</table>
+<p>Two rules carry over unchanged and are enforced here: <strong>the tier measures design strength, not the direction of the effect</strong>; and <strong>functional relevance is settled before a tier is assigned</strong>. Neither rule allows a well-designed study with a contradicting result to be graded down.</p>
+<p>For the synthesis step that consumes these tiers &mdash; probabilities over compound claims, Fr&eacute;chet brackets, and expected information gain over candidate experiments &mdash; see <a href="../ms3/">MS3</a>.</p>
+
+<h2 id="references">7. Methodology References</h2>
 <p>The six-tier framework is anchored to established evidence-grading and probiotic-evaluation standards rather than to ad hoc criteria.</p>
 
 <p><strong>Anchored to established standards.</strong> Level assignment follows the hierarchy-of-evidence tradition (Evans 2003; GRADE &mdash; Guyatt 2008, Balshem 2011); the strain-specificity and target-host requirements follow the ISAPP probiotic consensus (Hill 2014; Binda 2020); the evidence-mapping protocol follows PRISMA-ScR (Tricco 2018).</p>
