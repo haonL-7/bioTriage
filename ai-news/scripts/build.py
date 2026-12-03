@@ -985,7 +985,7 @@ def create_security_txt():
 def create_sitemap():
     """生成 sitemap.xml（供 Google Search Console / 百度提交收录）"""
     base = "https://haonl-7.github.io/bioTriage/"
-    pages = ["", "daily/", "weekly/", "ms1/", "ms2/", "ms3/", "support/", "stars/",
+    pages = ["", "daily/", "weekly/", "ms1/", "ms2/", "ms3/", "about/", "support/", "stars/",
              "account/", "starred/", "channels/", "privacy/", "contact/", "scfa/daily/", "scfa/weekly/",
              "computational-genomics/", "metagenomics-informatics/", "structural-bioinformatics/",
              "systems-biology/", "single-cell-omics/", "ml-biology/",
@@ -1178,7 +1178,7 @@ def main():
         print(f"  WARNING: biotriage.html not found at {biotriage_src}")
 
     # Deploy manuscript sub-pages
-    for ms_dir in ["ms1", "ms2", "ms3"]:
+    for ms_dir in ["ms1", "ms2", "ms3", "about"]:
         ms_src = os.path.join(PROJECT_ROOT, "..", ms_dir)
         if not os.path.exists(ms_src):
             ms_src = os.path.join(PROJECT_ROOT, ms_dir)
