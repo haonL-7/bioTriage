@@ -184,6 +184,7 @@ def sidebar_html(root, active):
         ('Literature Weekly', root + 'weekly/', 'weekly'),
         ('Methodology', root + 'ms1/', 'method'),
         ('My Stars', root + 'account/', 'stars'),
+        ('About', root + 'about/', 'about'),
     ]
     out = ['<aside class="sidebar"><nav class="side-nav">',
            '<span class="side-label">Navigate</span>']
