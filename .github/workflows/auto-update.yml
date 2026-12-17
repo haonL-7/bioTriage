@@ -179,6 +179,7 @@ jobs:
         run: python scripts/build_rag_corpus.py
 
       - name: Publish corpus with the site
+        working-directory: .
         run: |
           mkdir -p ai-news/_site/corpus
           cp corpus/*.json ai-news/_site/corpus/
