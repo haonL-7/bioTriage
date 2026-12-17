@@ -143,6 +143,10 @@ jobs:
           done
         timeout-minutes: 60
 
+      - name: Fetch gh-pages reference
+        continue-on-error: true
+        run: git fetch --depth=1 origin gh-pages:refs/heads/gh-pages-snapshot || true
+
       - name: Verify channels present
         run: |
           regressed=""
