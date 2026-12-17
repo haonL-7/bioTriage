@@ -75,8 +75,8 @@ jobs:
       - name: Restore channel snapshots from gh-pages
         if: ${{ inputs.build_only || github.event_name == 'push' }}
         run: |
-          set +e
-          git fetch --depth=1 origin gh-pages:refs/heads/gh-pages-snapshot
+          set -uo pipefail
+          git fetch --depth=1 origin gh-pages:refs/heads/gh-pages-snapshot || true
           if ! git rev-parse --verify -q gh-pages-snapshot >/dev/null; then
             echo "::warning::gh-pages branch not available; keeping built _site as-is"
             exit 0
@@ -92,7 +92,8 @@ jobs:
             exit 0
           fi
           echo "restoring:$present"
-          git archive gh-pages-snapshot -- $present | tar -x -C _site
+          # run git from the repo root: pathspecs given to git archive are relative to the cwd (this step runs in ai-news/)
+          git -C "$(git rev-parse --show-toplevel)" archive gh-pages-snapshot -- $present | tar -x -C _site
           ls _site | head -20
 
       - name: Freshness guard
