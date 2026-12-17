@@ -180,9 +180,6 @@ jobs:
         working-directory: .
         run: python scripts/build_rag_corpus.py
 
-      - name: Set today
-        run: echo "TODAY=$(date -u +%Y-%m-%d)" >> $GITHUB_ENV
-
       - name: Commit corpus to main
         if: ${{ github.event_name != 'push' }}
         working-directory: .
@@ -196,43 +193,6 @@ jobs:
             git commit -m "chore(corpus): refresh retrieval corpus [skip ci]"
             git push origin HEAD:main
           fi
-
-      # ── 文献数据归档到独立仓库（未配置 secret 时自动跳过）──────────────
-      - name: Archive data to bioTriage-data
-        if: ${{ github.event_name != 'push' }}
-        continue-on-error: true
-        env:
-          DATA_REPO_TOKEN: ${{ secrets.DATA_REPO_TOKEN }}
-        run: |
-          if [ -z "$DATA_REPO_TOKEN" ]; then
-            echo "DATA_REPO_TOKEN not set — skipping data archive"
-            exit 0
-          fi
-          set -e
-          D=/tmp/bt-data
-          rm -rf "$D"
-          git clone --depth 1 "https://x-access-token:$DATA_REPO_TOKEN@github.com/haonL-7/bioTriage-data.git" "$D"
-          git -C "$D" checkout -B main
-          mkdir -p "$D/channels" "$D/evidence" "$D/corpus" "$D/snapshots/$TODAY"
-          for d in ai-news/_site/*/data/papers.json; do
-            ch=$(basename "$(dirname "$(dirname "$d")")")
-            case "$ch" in evidence|api|assets) continue ;; esac
-            mkdir -p "$D/channels/$ch"
-            cp "$d" "$D/channels/$ch/papers.json"
-            cp "$d" "$D/snapshots/$TODAY/$ch.json"
-          done
-          [ -f ai-news/_site/evidence/data/news.json ] && cp ai-news/_site/evidence/data/news.json "$D/evidence/news.json"
-          cp corpus/*.json "$D/corpus/" 2>/dev/null || true
-          cd "$D"
-          git add -A
-          if git diff --cached --quiet; then
-            echo "data unchanged"
-          else
-            git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "data: $TODAY snapshot"
-            git push origin HEAD:main
-            echo "data archived to bioTriage-data"
-          fi
-        timeout-minutes: 10
 
       - name: Deploy to gh-pages
         uses: peaceiris/actions-gh-pages@v4

@@ -1,22 +1,14 @@
 # bioTriage-data
 
-Literature snapshots produced by [bioTriage-Open](https://haonl-7.github.io/bioTriage/).
-Written by the site's GitHub Actions workflow; do not edit by hand.
+The literature snapshots live in a separate repository:
 
-## Layout
+  https://github.com/haonL-7/bioTriage-data
 
-```
-channels/<channel>/papers.json     latest snapshot per channel (<= 60 papers)
-evidence/news.json                 evidence-monitor snapshot
-corpus/<domain>.json               retrieval corpus built from the snapshots
-snapshots/<YYYY-MM-DD>/<channel>.json   daily snapshot kept for history
-```
+That repository mirrors the data published by this one daily through its own
+workflow (`.github/workflows/sync.yml`): it clones the public site repository,
+copies `ai-news/_site/*/data/papers.json`, `evidence/data/news.json` and `corpus/`,
+and keeps a dated copy under `snapshots/<YYYY-MM-DD>/`.
 
-Each sheet carries `title`, `abstract`, `journal`, `doi`, `pub_date`, `source`,
-`summary`, `significance` and `tags`. Grading follows the methodology pages
-MS1 / MS2 / MS3 on the site.
-
-## Retention
-
-Daily snapshots accumulate. To bound the repository, prune or squash
-`snapshots/` older than the window you want to keep.
+No secret is required, because this repository is public and the data repository
+only writes to itself. The sync runs at 19:30 UTC (03:30 Beijing), after the site
+build.
