@@ -130,13 +130,6 @@ jobs:
               sys.exit(f'STALE: newest paper is {age} days old; the crawler is not producing new articles')
           PY
 
-      - name: Restore lightweight channel snapshots (build-only / push)
-        if: ${{ inputs.build_only || github.event_name == 'push' }}
-        run: |
-          for ch in computational-genomics metagenomics-informatics structural-bioinformatics systems-biology ml-biology single-cell-omics databases-knowledge-graphs ai-drug-discovery; do
-            git checkout HEAD -- "_site/$ch" || true
-          done
-
       - name: Lightweight curation — All channels
         id: curate-all
         if: ${{ !inputs.build_only && github.event_name != 'push' }}
@@ -180,19 +173,10 @@ jobs:
         working-directory: .
         run: python scripts/build_rag_corpus.py
 
-      - name: Commit corpus to main
-        if: ${{ github.event_name != 'push' }}
-        working-directory: .
+      - name: Publish corpus with the site
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add corpus ai-news/data ai-news/_site
-          if git diff --cached --quiet; then
-            echo "corpus unchanged"
-          else
-            git commit -m "chore(corpus): refresh retrieval corpus [skip ci]"
-            git push origin HEAD:main
-          fi
+          mkdir -p ai-news/_site/corpus
+          cp corpus/*.json ai-news/_site/corpus/
 
       - name: Deploy to gh-pages
         uses: peaceiris/actions-gh-pages@v4
