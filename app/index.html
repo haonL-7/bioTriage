@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>星辇 App — bioTriage-Open</title>
+<meta name="description" content="星辇 — bioTriage-Open 的 Android 应用：离线文献记忆、3D 文献星图、可选端侧模型。">
+<link rel="canonical" href="https://haonl-7.github.io/bioTriage/app/">
+<link rel="icon" type="image/png" href="../assets/logo-mark.png">
+<link rel="stylesheet" href="../assets/starfield.css?v=20260512m">
+<link rel="stylesheet" href="../assets/starfield-hero.css?v=20260512m">
+<script>(function(){try{var s=localStorage.getItem('bt-theme');var sys=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.dataset.theme=(s==='dark'||s==='light')?s:(sys?'dark':'light');}catch(e){}})();</script>
+<style>
+:root { --bg:#fff; --ink:#16181c; --ink-md:#4a5058; --ink-xlt:#8a9199; --border:#e3e6ea;
+  --accent:#1a4d80; --max:640px; --serif:Georgia,'Times New Roman',serif;
+  --sans:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif; }
+:root[data-theme="dark"] { color-scheme:dark; --bg:#14161a; --ink:#e9e7e2; --ink-md:#b8b5ae;
+  --ink-xlt:#6e6b66; --border:#2a2e35; --accent:#9cc6ea; }
+* { box-sizing:border-box; margin:0; padding:0; }
+html.theme-anim, html.theme-anim * { transition:background-color .45s cubic-bezier(.4,0,.2,1),
+  color .45s cubic-bezier(.4,0,.2,1), border-color .45s cubic-bezier(.4,0,.2,1) !important; }
+body { font-family:var(--sans); background:var(--bg); color:var(--ink); line-height:1.75; font-size:15px; }
+a { color:var(--accent); }
+.top-bar { display:flex; justify-content:space-between; align-items:center; gap:12px;
+  position:sticky; top:0; z-index:100; padding:10px 20px; font-size:13px;
+  background:rgba(255,255,255,0.45); -webkit-backdrop-filter:blur(18px) saturate(200%);
+  backdrop-filter:blur(18px) saturate(200%); border-bottom:1px solid rgba(0,0,0,.07); }
+.top-bar, .top-bar * { color:#16181c !important; }
+.mini-logo { font-family:var(--serif); font-size:15px; }
+.mini-logo em { font-style:normal; color:#1a4d80; }
+.brand-mark { width:24px; height:24px; border-radius:6px; object-fit:cover; vertical-align:-6px; margin-right:8px; }
+.nav-link { font-size:12px; color:#16181c; background:transparent; border:1px solid rgba(0,0,0,.18);
+  border-radius:999px; padding:4px 10px; font-family:inherit; cursor:pointer; text-decoration:none; }
+.wrap { max-width:var(--max); margin:0 auto; padding:36px 20px 80px; }
+.app-card { padding:24px 26px; border-radius:16px; border:1px solid var(--border);
+  background:rgba(255,255,255,.62); box-shadow:0 8px 26px rgba(18,58,99,.06); }
+:root[data-theme="dark"] .app-card { background:rgba(30,34,40,.55); box-shadow:0 8px 26px rgba(0,0,0,.35); }
+.app-card h2 { font-family:var(--serif); font-size:22px; font-weight:400; margin-bottom:6px; }
+.app-card .tag { color:var(--ink-md); font-size:14px; margin-bottom:18px; }
+.btn-row { display:flex; flex-wrap:wrap; gap:10px; }
+.btn { display:inline-flex; align-items:center; gap:6px; font-size:14px; padding:10px 18px;
+  border-radius:999px; text-decoration:none; border:1px solid var(--accent); transition:transform .15s ease, opacity .15s ease; }
+.btn:active { transform:scale(.97); }
+.btn-primary { background:var(--accent); color:#fff; }
+.btn-ghost { color:var(--accent); background:transparent; }
+.hint { margin-top:12px; font-size:12.5px; color:var(--ink-xlt); line-height:1.7; }
+.about-block { margin:26px 0 34px; }
+.about-block h2 { font-family:var(--serif); font-size:17px; font-weight:400; margin-bottom:10px; letter-spacing:.01em; }
+.about-block p { font-size:14px; line-height:1.85; color:var(--ink-md); margin-bottom:10px; }
+.feat { display:flex; gap:12px; padding:12px 0; border-top:1px solid var(--border); }
+.feat:first-of-type { border-top:none; }
+.feat b { flex:0 0 88px; font-size:13.5px; color:var(--ink); font-weight:600; }
+.feat span { font-size:13.5px; color:var(--ink-md); }
+.about-meta { font-size:12px; color:var(--ink-xlt); line-height:1.8; }
+</style>
+<link rel="stylesheet" href="../assets/nav.css?v=20260512m">
+<link rel="stylesheet" href="../assets/page-transition.css?v=20260512n">
+<link rel="stylesheet" href="../assets/press.css?v=20260513c">
+</head>
+<body>
+<nav class="top-bar">
+  <span><img class="brand-mark" src="../assets/logo-mark.png" alt="bioTriage"><a href="../"><span class="mini-logo">bioTriage<em>-Open</em></span></a></span>
+  <span style="display:flex;gap:8px;align-items:center">
+    <a class="nav-link" href="../" data-zh="首页" data-en="Home">首页</a>
+    <a class="nav-link" href="../channels/" data-zh="频道" data-en="Channels">频道</a>
+    <a class="nav-link" href="../privacy/" data-zh="隐私" data-en="Privacy">隐私</a>
+    <button id="lang-toggle" class="nav-link" type="button">EN</button>
+    <button id="theme-toggle" class="nav-link" type="button" aria-label="Theme">&#9680;</button>
+  </span>
+</nav>
+
+<section class="starfield-header" style="width:100%;height:300px;overflow:hidden;">
+  <div class="hero-fade" aria-hidden="true"></div>
+  <canvas id="sf-bg-canvas"></canvas>
+  <canvas id="sf-canvas"></canvas>
+  <div class="container">
+    <h1 data-zh="星辇 App" data-en="XingNian App">星辇 App</h1>
+    <p data-zh="以意驭形 · 把文献记忆与细胞状态装进口袋的 Android 应用。" data-en="Yī yì yù xíng — your offline literature memory and cellular-state companion for Android.">以意驭形 · 把文献记忆与细胞状态装进口袋的 Android 应用。</p>
+  </div>
+</section>
+
+<div class="wrap">
+
+  <section class="app-card">
+    <h2 data-zh="星辇 · 以意驭形" data-en="XingNian · Yī yì yù xíng">星辇 · 以意驭形</h2>
+    <p class="tag" data-zh="bioTriage-Open 的 Android 应用：离线文献记忆、3D 文献星图、可选端侧模型。" data-en="The Android app for bioTriage-Open: offline literature memory, a 3D paper star map, and optional on-device models.">bioTriage-Open 的 Android 应用：离线文献记忆、3D 文献星图、可选端侧模型。</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="https://github.com/haonL-7/biotriage-assistant-app/actions/workflows/android.yml" target="_blank" rel="noopener" data-zh="下载 APK（CI 构建）" data-en="Download APK (CI build)">下载 APK（CI 构建）</a>
+      <a class="btn btn-ghost" href="https://github.com/haonL-7/biotriage-assistant-app" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn btn-ghost" href="https://github.com/haonL-7/bioTriage-data" target="_blank" rel="noopener" data-zh="数据仓" data-en="Data repo">数据仓</a>
+    </div>
+    <p class="hint" data-zh="APK 由 CI 在每个版本自动构建（Android · arm64-v8a），在 Actions 对应运行记录底部的 Artifacts 下载 biotriage-local-release-apk（需登录 GitHub）。当前为研究用途的调试签名包。" data-en="APKs are built by CI for each version (Android · arm64-v8a). Download biotriage-local-release-apk from the Artifacts section of the latest workflow run (GitHub sign-in required). Debug-signed, research use.">APK 由 CI 在每个版本自动构建（Android · arm64-v8a），在 Actions 对应运行记录底部的 Artifacts 下载 biotriage-local-release-apk（需登录 GitHub）。当前为研究用途的调试签名包。</p>
+  </section>
+
+  <section class="about-block">
+    <h2 data-zh="它能做什么" data-en="What it does">它能做什么</h2>
+    <div class="feat"><b data-zh="文献记忆" data-en="Literature memory">文献记忆</b><span data-zh="内置 bioTriage 摘要与 Aella 生物医学子集共 30,501 篇，完全离线检索；回答逐条附上原文出处；可导入自己的笔记（txt / md / json）。" data-en="30,501 papers bundled offline (bioTriage abstracts + the Aella biomedical subset), every answer cites its sources; import your own notes (txt / md / json).">内置 bioTriage 摘要与 Aella 生物医学子集共 30,501 篇，完全离线检索；回答逐条附上原文出处；可导入自己的笔记（txt / md / json）。</span></div>
+    <div class="feat"><b data-zh="文献星图" data-en="Star map">文献星图</b><span data-zh="19 个领域各成一个 3D 星系；搜索论文 → 镜头飞过去；选中论文后自动把同领域里相关的文献连成星座，可继续飞过去、直接「就此提问」或展开摘要。" data-en="19 domains as 3D galaxies; search a paper and the camera flies to it; selecting a paper links its closest neighbours into a constellation — fly along it, ask about that paper, or read the abstract.">19 个领域各成一个 3D 星系；搜索论文 → 镜头飞过去；选中论文后自动把同领域里相关的文献连成星座，可继续飞过去、直接「就此提问」或展开摘要。</span></div>
+    <div class="feat"><b data-zh="端侧模型" data-en="On-device LLM">端侧模型</b><span data-zh="可选加载 Qwen3 GGUF（llama.rn）在手机本地生成回答；未启用或失败时自动回退到抽取式回答。全部在本机运行，不需要账号。" data-en="Optionally load a Qwen3 GGUF model (llama.rn) to generate answers on the phone; falls back to extractive answers when off or unavailable. Runs locally, no account.">可选加载 Qwen3 GGUF（llama.rn）在手机本地生成回答；未启用或失败时自动回退到抽取式回答。全部在本机运行，不需要账号。</span></div>
+    <div class="feat"><b data-zh="语料更新" data-en="Corpus updates">语料更新</b><span data-zh="文库页可一键从 bioTriage-data 数据仓拉取最新摘要（jsDelivr / GitHub 镜像）。" data-en="Pull the latest abstracts from the bioTriage-data repository (jsDelivr / GitHub mirror) with one tap.">文库页可一键从 bioTriage-data 数据仓拉取最新摘要（jsDelivr / GitHub 镜像）。</span></div>
+    <div class="feat"><b data-zh="下一步" data-en="Next">下一步</b><span data-zh="STATE 模型：把 Arc Institute 的 State 嵌入模型带到手机上，让细胞状态也「掌上生信」。" data-en="STATE model: bringing the Arc Institute State embedding model to the phone — cellular state analysis in your pocket.">STATE 模型：把 Arc Institute 的 State 嵌入模型带到手机上，让细胞状态也「掌上生信」。</span></div>
+  </section>
+
+  <section class="about-block">
+    <h2 data-zh="安装" data-en="Install">安装</h2>
+    <p data-zh="1）打开上面的 Actions 链接，选最新一次成功的运行；2）在页面底部 Artifacts 下载 biotriage-local-release-apk.zip 并解压；3）把 APK 传到手机，允许「安装未知来源应用」后安装。要求 Android 8+、arm64。" data-en="1) Open the Actions link above and pick the latest successful run; 2) download biotriage-local-release-apk.zip from Artifacts and unzip; 3) transfer the APK to your phone and allow installing from unknown sources. Android 8+, arm64.">1）打开上面的 Actions 链接，选最新一次成功的运行；2）在页面底部 Artifacts 下载 biotriage-local-release-apk.zip 并解压；3）把 APK 传到手机，允许「安装未知来源应用」后安装。要求 Android 8+、arm64。</p>
+  </section>
+
+  <section class="about-block">
+    <h2 data-zh="致谢与许可" data-en="Credits &amp; licenses">致谢与许可</h2>
+    <p class="about-meta" data-zh="语料：bioTriage-Open 摘要；Aella 生物医学子集（LAION / Inference.net，MIT，仅取标题、摘要与年份）。字体：Inter（SIL OFL 1.1，取自 DeepSeek Harness 界面）。星图布局参考 context-labs/aella-data-explorer（MIT）。STATE 模型（Arc Institute）采用非商用许可，目前仅作规划、尚未集成。仅供研究辅助，不构成医疗建议。" data-en="Data: bioTriage-Open abstracts; Aella biomedical subset (LAION / Inference.net, MIT; title, summary and year only). Font: Inter (SIL OFL 1.1). Star-map layout adapted from context-labs/aella-data-explorer (MIT). Arc Institute's STATE model is under a non-commercial license and is not integrated yet. Research assistance only, not medical advice.">语料：bioTriage-Open 摘要；Aella 生物医学子集（LAION / Inference.net，MIT，仅取标题、摘要与年份）。字体：Inter（SIL OFL 1.1，取自 DeepSeek Harness 界面）。星图布局参考 context-labs/aella-data-explorer（MIT）。STATE 模型（Arc Institute）采用非商用许可，目前仅作规划、尚未集成。仅供研究辅助，不构成医疗建议。</p>
+  </section>
+
+</div>
+
+<script>
+(function () {
+  function lang() { try { return localStorage.getItem('bt-lang') === 'en' ? 'en' : 'zh'; } catch (e) { return 'zh'; } }
+  var L = lang();
+  function apply(l) {
+    document.querySelectorAll('[data-zh][data-en]').forEach(function (n) {
+      var v = n.getAttribute(l === 'en' ? 'data-en' : 'data-zh');
+      if (v !== null) { n.textContent = v; }
+    });
+    var lt = document.getElementById('lang-toggle');
+    if (lt) { lt.textContent = l === 'en' ? '中文' : 'EN'; }
+    document.documentElement.lang = l === 'en' ? 'en' : 'zh-CN';
+    document.title = l === 'en' ? 'XingNian App — bioTriage-Open' : '星辇 App — bioTriage-Open';
+  }
+  apply(L);
+  var lt = document.getElementById('lang-toggle');
+  if (lt) {
+    lt.addEventListener('click', function () {
+      L = (L === 'en') ? 'zh' : 'en';
+      try { localStorage.setItem('bt-lang', L); } catch (e) {}
+      apply(L);
+    });
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('#theme-toggle') : null;
+    if (!b) { return; }
+    var order = ['light', 'dark', 'auto'];
+    var cur = (function () { try { var v = localStorage.getItem('bt-theme'); return (v === 'dark' || v === 'light') ? v : 'auto'; } catch (err) { return 'auto'; } })();
+    var next = order[(order.indexOf(cur) + 1) % order.length];
+    try { if (next === 'auto') { localStorage.removeItem('bt-theme'); } else { localStorage.setItem('bt-theme', next); } } catch (err) {}
+    var root = document.documentElement;
+    root.classList.add('theme-anim');
+    setTimeout(function () { root.classList.remove('theme-anim'); }, 620);
+    root.dataset.theme = (next === 'auto')
+      ? ((window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light') : next;
+  });
+})();
+</script>
+<script src="../assets/starfield-header.js?v=20260512m" defer></script>
+<script src="../assets/theme-wipe.js?v=20260512m" defer></script>
+<script src="../assets/shared-transition.js?v=20260512n" defer></script>
+<script src="../assets/press.js?v=20260513c" defer></script>
+</body>
+</html>
