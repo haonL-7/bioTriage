@@ -52,7 +52,7 @@
             --ink: #16181c;
             --ink-md: #4a5058;
             --ink-lt: #6a727c;
-            --ink-xlt: #8a9199;
+            --ink-xlt: #667085;
             --border: #e3e6ea;
             --border-lt: #eceef1;
             --font-zh: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
@@ -120,7 +120,7 @@
         .top-bar .tb-right { display: flex; align-items: center; gap: 10px; color: var(--ink-xlt); }
         .lang-btn {
             font-family: var(--font-en);
-            font-size: 11.5px;
+            font-size: 12px;
             padding: 4px 12px;
             border: 1px solid var(--border);
             border-radius: 999px;
@@ -159,7 +159,7 @@
         }
         .side-nav { display: flex; flex-direction: column; gap: 2px; }
         .side-nav .side-label {
-            font-size: 10px;
+            font-size: 11px;
             font-weight: 700;
             letter-spacing: 1.4px;
             text-transform: uppercase;
@@ -240,7 +240,7 @@
         .entry-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
         .entry-card { border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--white); padding: 22px 24px; transition: border-color 0.2s var(--ease); }
         .entry-card:hover { border-color: var(--primary); }
-        .entry-card .ec-status { font-family: var(--font-en); font-size: 10px; font-weight: 700; color: var(--ink-xlt); text-transform: uppercase; letter-spacing: 1.2px; margin-bottom: 8px; }
+        .entry-card .ec-status { font-family: var(--font-en); font-size: 11px; font-weight: 700; color: var(--ink-xlt); text-transform: uppercase; letter-spacing: 1.2px; margin-bottom: 8px; }
         .entry-card .ec-title { font-family: var(--font-display); font-size: 17px; font-weight: 700; margin-bottom: 8px; }
         .entry-card .ec-title a { color: var(--ink); text-decoration: none; }
         .entry-card .ec-title a:hover,
@@ -292,7 +292,7 @@
         .aa-domain:hover { color: var(--primary); border-color: var(--primary); }
         .aa-domain.is-active { background: var(--primary); border-color: var(--primary); color: #fff; }
         .aa-sources .src-dom {
-            display: inline-block; font-family: var(--font-en); font-size: 10.5px; letter-spacing: 0.4px;
+            display: inline-block; font-family: var(--font-en); font-size: 11px; letter-spacing: 0.4px;
             color: var(--ink-xlt); border: 1px solid var(--border-lt); border-radius: 3px;
             padding: 0 5px; margin-right: 6px; vertical-align: 1px;
         }
@@ -374,7 +374,7 @@
             text-align: center;
             line-height: 1.9;
         }
-        .attrib { font-size: 11.5px; color: var(--ink-xlt); line-height: 1.8; margin-bottom: 10px; }
+        .attrib { font-size: 12px; color: var(--ink-xlt); line-height: 1.8; margin-bottom: 10px; }
         .site-footer a { color: var(--accent); }
         
         /* ---- 深色页脚 ---- */
@@ -594,7 +594,7 @@ body, .top-bar, .sidebar, .side-item, .entry-card, .chip, .planning-note, .metho
             color: var(--primary);
             line-height: 1.15;
         }
-        .stat-lbl { font-size: 11.5px; color: var(--ink-xlt); margin-top: 3px; letter-spacing: .3px; }
+        .stat-lbl { font-size: 12px; color: var(--ink-xlt); margin-top: 3px; letter-spacing: .3px; }
         @media (max-width: 720px) {
             .stats-bar { grid-template-columns: repeat(2, 1fr); }
         }
@@ -607,7 +607,7 @@ body, .top-bar, .sidebar, .side-item, .entry-card, .chip, .planning-note, .metho
             margin: 10px 0 4px;
         }
         .src-badge {
-            font-size: 11.5px;
+            font-size: 12px;
             color: var(--ink-md);
             border: 1px solid var(--border);
             border-radius: 999px;
@@ -914,6 +914,7 @@ body, .top-bar, .sidebar, .side-item, .entry-card, .chip, .planning-note, .metho
         <nav class="side-nav">
             <span class="side-label" data-i18n="side-label">Navigate</span>
             <a class="side-item is-active" href="./" data-i18n="nav-home">Home</a>
+            <a class="side-item" href="app/" data-i18n="nav-app">App · 星辇</a>
             <a class="side-item" href="daily/" data-i18n="nav-daily">Literature Daily</a>
             <a class="side-item" href="weekly/" data-i18n="nav-weekly">Literature Weekly</a>
             <a class="side-item" href="ms1/" data-i18n="nav-method">Evidence Methodology</a>
@@ -959,17 +960,17 @@ body, .top-bar, .sidebar, .side-item, .entry-card, .chip, .planning-note, .metho
     <div class="entry-grid">
         <div class="entry-card">
             <div class="ec-status" data-i18n="t1-s">All channels &middot; daily</div>
-            <h3 class="ec-title"><a href="daily/" data-i18n="t1-t">Literature Daily</a></h3>
+            <h2 class="ec-title"><a href="daily/" data-i18n="t1-t">Literature Daily</a></h2>
             <p class="ec-desc" data-i18n="t1-d">The newest papers from all eight channels, ranked by significance, on one page.</p>
         </div>
         <div class="entry-card">
             <div class="ec-status" data-i18n="t2-s">All channels &middot; weekly</div>
-            <h3 class="ec-title"><a href="weekly/" data-i18n="t2-t">Literature Weekly</a></h3>
+            <h2 class="ec-title"><a href="weekly/" data-i18n="t2-t">Literature Weekly</a></h2>
             <p class="ec-desc" data-i18n="t2-d">The week across every channel: what moved, and what to read first.</p>
         </div>
         <div class="entry-card">
             <div class="ec-status" data-i18n="t3-s">MS1 &middot; MS2</div>
-            <h3 class="ec-title"><a href="ms1/" data-i18n="t3-t">Methodology</a></h3>
+            <h2 class="ec-title"><a href="ms1/" data-i18n="t3-t">Methodology</a></h2>
             <p class="ec-desc" data-i18n-html="t3-d">Scoring depends on the channel: the evidence monitor grades with MS1 (four-dimensional matrix) and MS2 (six-tier hierarchy), while the eight bioinformatics channels use an AI significance rating. See <a href="ms2/">MS2</a>.</p>
         </div>
     </div>
@@ -1093,6 +1094,7 @@ body, .top-bar, .sidebar, .side-item, .entry-card, .chip, .planning-note, .metho
             'nav-starred': 'My Stars',
             'nav-account': 'My Account',
             'nav-contact': 'Contact',
+            'nav-app': 'App · XingNian',
             'nav-about': 'About',
             'nav-channels': 'Channels',
             'nav-privacy': 'Privacy',
@@ -1158,6 +1160,7 @@ body, .top-bar, .sidebar, .side-item, .entry-card, .chip, .planning-note, .metho
             'nav-starred': '我的收藏',
             'nav-account': '我的账户',
             'nav-contact': '联系',
+            'nav-app': 'App · 星辇',
             'nav-about': '关于',
             'nav-channels': '频道',
             'nav-privacy': '隐私',
