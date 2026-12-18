@@ -925,17 +925,32 @@ def generate_static_html(papers: list[dict], stats: dict):
 
 
 def create_robots():
-    """生成 robots.txt：允许搜索引擎，屏蔽训练型与批量抓取型 UA（自愿协议）。"""
+    """robots.txt：放行检索型 / 回答型 AI 爬虫（含 JSON 数据），只挡训练型与批量采集型 UA（自愿协议）。"""
     base = "https://haonl-7.github.io/bioTriage/"
     lines = [
         "# bioTriage-Open",
+        "# Retrieval and answer-time AI agents are welcome, including the JSON data.",
+        "# Training-only crawlers stay disallowed.",
+        "",
         "User-agent: *",
         "Allow: /",
-        "Disallow: /api/",
         "Disallow: /evidence/data/",
         "Disallow: /*/data/",
         "",
-        "# 训练型 / 批量采集型爬虫（自愿协议，不具强制力）",
+        "# Answer-time / search crawlers: full access (incl. /search/data and /api/v1)",
+        "User-agent: OAI-SearchBot",
+        "User-agent: ChatGPT-User",
+        "User-agent: Claude-User",
+        "User-agent: Claude-SearchBot",
+        "User-agent: PerplexityBot",
+        "User-agent: Perplexity-User",
+        "User-agent: Googlebot",
+        "User-agent: bingbot",
+        "User-agent: DuckDuckBot",
+        "User-agent: Applebot",
+        "Allow: /",
+        "",
+        "# Training-type / bulk crawlers (voluntary opt-out)",
         "User-agent: GPTBot",
         "Disallow: /",
         "",
@@ -954,9 +969,6 @@ def create_robots():
         "User-agent: ClaudeBot",
         "Disallow: /",
         "",
-        "User-agent: PerplexityBot",
-        "Disallow: /",
-        "",
         "Sitemap: " + base + "sitemap.xml",
         "",
     ]
@@ -965,6 +977,84 @@ def create_robots():
         f.write("\n".join(lines))
     print("  Created robots.txt")
 
+
+def create_llms():
+    """llms.txt：给大模型与 AI 代理的站点说明书（https://llmstxt.org 约定）。"""
+    base = "https://haonl-7.github.io/bioTriage/"
+    data_repo = "https://github.com/haonL-7/bioTriage-data"
+    channels = [
+        ("computational-genomics", "Computational Genomics & Epigenomics"),
+        ("metagenomics-informatics", "Metagenomics & Microbiome Informatics"),
+        ("structural-bioinformatics", "Structural Bioinformatics & Protein Science"),
+        ("systems-biology", "Systems Biology & Network Analysis"),
+        ("single-cell-omics", "Single-Cell & Spatial Omics"),
+        ("ml-biology", "Machine Learning for Biological Data"),
+        ("databases-knowledge-graphs", "Biological Databases & Knowledge Graphs"),
+        ("ai-drug-discovery", "AI-Driven Drug Discovery"),
+        ("molecular-cellular-biology", "Molecular & Cellular Biology"),
+        ("immunology-host-microbe", "Immunology & Host-Microbe Interactions"),
+        ("neuroscience-circuits", "Neuroscience & Neural Circuits"),
+        ("cancer-biology", "Cancer Biology & Tumor Microenvironment"),
+        ("developmental-stem-cells", "Developmental & Stem Cell Biology"),
+        ("microbiology-infectious-disease", "Microbiology & Infectious Disease"),
+        ("physiology-metabolism", "Physiology & Systemic Metabolism"),
+        ("pharmacology-chemical-biology", "Pharmacology & Chemical Biology"),
+    ]
+    lines = [
+        "# bioTriage-Open",
+        "",
+        "> Evidence-graded life-sciences literature: 30,501 papers searchable in the browser —",
+        "> the Aella biomedical subset plus this site's curated channels and gut evidence monitor —",
+        "> with AI summaries, an importance rating (High/Medium/Low) and, where the abstract states",
+        "> the design, a deterministic design-strength tier (L1a, L1b, L2, L3, L3.5, L4).",
+        "",
+        "bioTriage-Open is an independent, free, ad-free, tracker-free literature monitor.",
+        "Grading rules are public in the MS1-MS3 methodology pages. Each paper is graded with an",
+        "explicit rubric; only the importance rating is a model judgement, the design tier is a",
+        "keyword rule. Verify before citing; research assistance only, not medical advice.",
+        "",
+        "## Search",
+        "",
+        "- [Search & Ask](" + base + "search/): full-text search over 30,501 papers (title + abstract snippet); filter by domain or source, or press Ask AI for a cited answer.",
+        "- [Search URL template](" + base + "search/?q=gut+microbiome): " + base + "search/?q=<query> — append &ask=1 to also ask the assistant.",
+        "- [Search index manifest](" + base + "search/data/manifest.json): JSON — total, shard list, counts per domain and source; shards are part-000.json … part-015.json in the same directory.",
+        "- [Search index shard example](" + base + "search/data/part-000.json): a JSON array of {`i`, `t`, `y`, `d`, `g`, `a`, `s`} = id, title, year, domain, journal, abstract snippet (180 chars), source.",
+        "",
+        "## Data",
+        "",
+        "- [" + "bioTriage-data" + "](" + data_repo + "): daily snapshots — `channels/<slug>/papers.json` (latest 60 per channel: title, abstract, summary, significance, confidence, tags), `aella/part-000.json` … (29,998 papers), `evidence/news.json`, `snapshots/` (last 90 days).",
+        "- [Aella manifest](https://raw.githubusercontent.com/haonL-7/bioTriage-data/main/aella/manifest.json): counts, sha256 per shard, domain list.",
+        "- [Static API v1](" + base + "api/v1/index.json): precomputed JSON — news.json, featured.json, daily.json, weekly.json, stats.json.",
+        "- [Sitemap](" + base + "sitemap.xml) · [RSS feed](" + base + "feed.xml)",
+        "",
+        "## Channels",
+        "",
+    ]
+    for slug, name in channels:
+        lines.append("- [" + name + "](" + base + slug + "/)")
+    lines.append("- [Gut Microbiome Co-Metabolism](" + base + "scfa/daily/)")
+    lines += [
+        "",
+        "## Methodology",
+        "",
+        "- [MS1 — Four-dimensional evidence matrix](" + base + "ms1/): D I forward, D II reverse, D III coupling, D IV measurement depth; association claims need a stated reference expectation.",
+        "- [MS2 — Six-tier evidence framework](" + base + "ms2/): L1a, L1b, L2, L2s, L3, L3.5, L4; the same tiers read species-agnostically as the per-paper design-strength tier.",
+        "- [MS3 — Bayesian evidence synthesis](" + base + "ms3/): compound-edge conjunction, expected information gain, experiment prioritization.",
+        "",
+        "## About",
+        "",
+        "- [About the project](" + base + "about/) · [Account sign-in](" + base + "account/) (ORCID or GitHub)",
+        "",
+        "## Notes",
+        "",
+        "- AI summaries, importance ratings and design tiers are machine-generated; verify before citing.",
+        "- Research assistance only, not medical advice.",
+        "",
+    ]
+    out = os.path.join(BUILD_DIR, "llms.txt")
+    with open(out, "w", encoding="utf-8", newline="\n") as f:
+        f.write("\n".join(lines))
+    print("  Created llms.txt")
 
 def create_security_txt():
     """生成 /.well-known/security.txt（漏洞披露联系方式）。"""
@@ -1166,6 +1256,7 @@ def main():
     create_nojekyll()
     create_sitemap()
     create_robots()
+    create_llms()
     create_security_txt()
 
     # Deploy BioTriage main page → /index.html
