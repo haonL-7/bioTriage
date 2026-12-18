@@ -59,7 +59,7 @@
             "topbar-label": "站点顶栏",
             "page-title": "我的账户",
             "page-title-accent": "Account",
-            "header-tagline": "用 ORCID 登录，统一管理你的 AI 分析配额、收藏条目与评估历史。",
+            "header-tagline": "用 ORCID 或 GitHub 登录，统一管理你的 AI 分析配额、收藏条目与评估历史。",
             "header-meta": "每日 5 次 AI 分析 · 收藏跨设备同步 · 评估历史留档",
             "loading": "正在读取账户信息…",
             "loading-hint": "正在唤醒服务，首次访问可能需要 5–10 秒…",
@@ -76,16 +76,18 @@
             "sl-star-zh": "我的收藏",
             "sl-history": "HISTORY",
             "sl-history-zh": "评估历史",
-            "guest-title": "用 ORCID 登录，解锁账户能力",
-            "guest-text": "登录后本站以你的 ORCID iD 作为唯一身份；凭据只保存在当前标签页。登录后可获得每日 5 次 AI 分析、收藏跨设备同步与可回看的评估历史。",
+            "guest-title": "用 ORCID 或 GitHub 登录，解锁账户能力",
+            "guest-text": "登录后本站以你的 ORCID iD 或 GitHub 账号作为唯一身份；凭据只保存在当前标签页。登录后可获得每日 5 次 AI 分析、收藏跨设备同步与可回看的评估历史。",
             "login-btn": "使用 ORCID 登录",
+            "login-btn-github": "使用 GitHub 登录",
             "value1-k": "每日 5 次 AI 分析",
-            "value1-d": "按 ORCID 计次发放，每天自动重置；用完后次日恢复。",
+            "value1-d": "按账号计次发放，每天自动重置；用完后次日恢复。",
             "value2-k": "收藏跨设备同步",
             "value2-d": "收藏的论文与条目跟随账户，换设备登录同样能找回。",
             "value3-k": "评估历史可回看",
             "value3-d": "每次 AI 证据评估都会留档，结论、评分与层级随时复查。",
             "kv-orcid": "ORCID iD",
+            "kv-github": "GitHub",
             "kv-name": "显示名",
             "kv-tier": "配额档位",
             "logout": "登出",
@@ -99,7 +101,8 @@
             "foot-tech": "技术说明",
             "foot-tech-body": "凭据仅存放在当前标签页的 sessionStorage 中，关闭标签页即失效；本页只把它作为 Bearer 头发送给本站后端，不会发送给其他地址。",
             "noscript-text": "需要启用 JavaScript 才能显示账户信息。",
-            "noscript-link": "直接前往 ORCID 登录",
+            "noscript-link": "直接前往登录",
+            "noscript-github": "使用 GitHub 登录",
             "sep": "：",
             "sep-list": "、",
             "net-fail": "网络连接失败，请检查网络后重试。",
@@ -231,7 +234,7 @@
             "topbar-label": "Site header",
             "page-title": "My",
             "page-title-accent": "Account",
-            "header-tagline": "Sign in with ORCID to manage your AI analysis quota, starred items, and evaluation history in one place.",
+            "header-tagline": "Sign in with ORCID or GitHub to manage your AI analysis quota, starred items, and evaluation history in one place.",
             "header-meta": "5 AI analyses per day · Stars sync across devices · Evaluation history archived",
             "loading": "Loading your account…",
             "loading-hint": "Waking the service up; a first visit can take 5–10 seconds…",
@@ -248,16 +251,18 @@
             "sl-star-zh": "",
             "sl-history": "HISTORY",
             "sl-history-zh": "",
-            "guest-title": "Sign in with ORCID to unlock your account",
-            "guest-text": "This site identifies you by your ORCID iD alone, and your credentials stay in this tab. Signing in gives you 5 AI analyses per day, stars that sync across devices, and an evaluation history you can revisit.",
+            "guest-title": "Sign in with ORCID or GitHub to unlock your account",
+            "guest-text": "This site identifies you by your ORCID iD or GitHub account alone, and your credentials stay in this tab. Signing in gives you 5 AI analyses per day, stars that sync across devices, and an evaluation history you can revisit.",
             "login-btn": "Sign in with ORCID",
+            "login-btn-github": "Sign in with GitHub",
             "value1-k": "5 AI analyses per day",
-            "value1-d": "Counted per ORCID iD and reset daily; the allowance returns the next day.",
+            "value1-d": "Counted per account and reset daily; the allowance returns the next day.",
             "value2-k": "Stars sync across devices",
             "value2-d": "Starred papers and items follow your account, so a new device finds them too.",
             "value3-k": "Evaluation history, revisited",
             "value3-d": "Every AI evidence assessment is archived, so the verdict, score, and tier stay reviewable.",
             "kv-orcid": "ORCID iD",
+            "kv-github": "GitHub",
             "kv-name": "Display name",
             "kv-tier": "Plan",
             "logout": "Sign out",
@@ -271,7 +276,8 @@
             "foot-tech": "Technical notes",
             "foot-tech-body": "Credentials are kept only in this tab sessionStorage and expire when the tab closes. This page sends them to this site backend as a Bearer header and to no other address.",
             "noscript-text": "JavaScript is required to display account information.",
-            "noscript-link": "Go straight to ORCID sign-in",
+            "noscript-link": "Go straight to sign-in",
+            "noscript-github": "Sign in with GitHub",
             "sep": ": ",
             "sep-list": ", ",
             "net-fail": "Network error. Check your connection and try again.",
@@ -925,7 +931,17 @@
         var orcid = pick(user, ["orcid", "orcid_id", "orcidId", "orcid_uri"]);
         var name = pick(user, ["name", "display_name", "displayName", "full_name"]);
         accountOrcid = orcid ? String(orcid) : "";
-        if (byId("orcidText")) byId("orcidText").textContent = orcid ? String(orcid) : t("not-provided");
+        var isGh = accountOrcid.indexOf("github:") === 0;
+        var idLabel = document.querySelector('[data-i18n="kv-orcid"], [data-i18n="kv-github"]');
+        if (idLabel) {
+            idLabel.setAttribute("data-i18n", isGh ? "kv-github" : "kv-orcid");
+            idLabel.textContent = t(isGh ? "kv-github" : "kv-orcid");
+        }
+        if (byId("orcidText")) {
+            byId("orcidText").textContent = accountOrcid
+                ? (isGh ? "GitHub · " + accountOrcid.slice("github:".length) : accountOrcid)
+                : t("not-provided");
+        }
         if (byId("nameText")) byId("nameText").textContent = name ? String(name) : t("not-provided");
     }
 

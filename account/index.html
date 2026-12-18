@@ -5,7 +5,7 @@
 <script>(function(){try{var s=localStorage.getItem('bt-theme');var sys=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.dataset.theme=(s==='dark'||s==='light')?s:(sys?'dark':'light');}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>My Account — bioTriage-Open</title>
-<meta name="description" content="Sign in with ORCID to manage your bioTriage-Open AI-analysis quota, starred papers and evaluation history in one place.">
+<meta name="description" content="Sign in with ORCID or GitHub to manage your bioTriage-Open AI-analysis quota, starred papers and evaluation history in one place.">
 <link rel="stylesheet" href="../assets/cell-hero.css?v=20260512m">
 <link rel="stylesheet" href="style.css">
 <script src="app.js" defer></script>
@@ -38,7 +38,7 @@
   <canvas id="cellHeroCanvas" aria-hidden="true"></canvas>
   <div class="container">
     <h1><span data-i18n="page-title">我的账户</span> <span class="h1-accent" data-i18n="page-title-accent">Account</span></h1>
-    <p data-i18n="header-tagline">用 ORCID 登录，统一管理你的 AI 分析配额、收藏条目与评估历史。</p>
+    <p data-i18n="header-tagline">用 ORCID 或 GitHub 登录，统一管理你的 AI 分析配额、收藏条目与评估历史。</p>
   </div>
 </section>
 
@@ -70,9 +70,12 @@
             <section class="card" aria-labelledby="guestLabel">
                 <span class="section-label" id="guestLabel"><span data-i18n="sl-signin">SIGN IN</span><span class="sl-zh" data-i18n="sl-signin-zh">登录</span></span>
                 <div class="card-body guest">
-                    <p class="guest-title" id="guestTitle" data-i18n="guest-title">用 ORCID 登录，解锁账户能力</p>
-                    <p class="guest-text" data-i18n="guest-text">登录后本站以你的 ORCID iD 作为唯一身份；凭据只保存在当前标签页。登录后可获得每日 5 次 AI 分析、收藏跨设备同步与可回看的评估历史。</p>
-                    <a class="btn btn-primary" id="loginBtn" href="https://1477715351-0lu4gk6z6i.ap-chengdu.tencentscf.com/api/auth/login?mode=pages" data-i18n="login-btn">使用 ORCID 登录</a>
+                    <p class="guest-title" id="guestTitle" data-i18n="guest-title">用 ORCID 或 GitHub 登录，解锁账户能力</p>
+                    <p class="guest-text" data-i18n="guest-text">登录后本站以你的 ORCID iD 或 GitHub 账号作为唯一身份；凭据只保存在当前标签页。登录后可获得每日 5 次 AI 分析、收藏跨设备同步与可回看的评估历史。</p>
+                    <div class="login-actions">
+                        <a class="btn btn-primary" id="loginBtn" href="https://1477715351-0lu4gk6z6i.ap-chengdu.tencentscf.com/api/auth/login?mode=pages" data-i18n="login-btn">使用 ORCID 登录</a>
+                        <a class="btn btn-ghost" id="githubLoginBtn" href="https://1477715351-0lu4gk6z6i.ap-chengdu.tencentscf.com/api/auth/github/login?mode=pages" data-i18n="login-btn-github">使用 GitHub 登录</a>
+                    </div>
                     <p class="guest-note" id="guestNote" hidden></p>
                 </div>
             </section>
@@ -192,7 +195,7 @@
 
 <noscript>
     <div class="layout"><div class="page">
-    <p class="empty"><span data-i18n="noscript-text">需要启用 JavaScript 才能显示账户信息。</span><a href="https://1477715351-0lu4gk6z6i.ap-chengdu.tencentscf.com/api/auth/login?mode=pages" data-i18n="noscript-link">直接前往 ORCID 登录</a></p>
+    <p class="empty"><span data-i18n="noscript-text">需要启用 JavaScript 才能显示账户信息。</span><a href="https://1477715351-0lu4gk6z6i.ap-chengdu.tencentscf.com/api/auth/login?mode=pages" data-i18n="noscript-link">直接前往登录</a> &middot; <a href="https://1477715351-0lu4gk6z6i.ap-chengdu.tencentscf.com/api/auth/github/login?mode=pages" data-i18n="noscript-github">使用 GitHub 登录</a></p>
     </div></div>
 </noscript>
 <script>
