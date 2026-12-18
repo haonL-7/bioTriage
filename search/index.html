@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <script>(function(){try{var s=localStorage.getItem('bt-theme');var sys=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.dataset.theme=(s==='dark'||s==='light')?s:(sys?'dark':'light');}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Search — bioTriage-Open</title>
+<title>Search &amp; Ask — bioTriage-Open</title>
 <style>
 :root { --bg: #fff; --text: #1a1a1a; --text-secondary: #4a4a4a; --text-muted: #667085; --border: #d5d5d5; --border-light: #eaeaea; --accent: #1a5276; --max-width: 800px; --font-serif: 'Georgia','Times New Roman',serif; --font-sans: -apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif; }
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -237,11 +237,27 @@ body, .top-bar, .sidebar, .side-item, .paper-item, .ref, table, th, td, .site-fo
 .res mark { background:rgba(26,82,118,.14); color:inherit; padding:0 1px; }
 .more-btn { margin:18px 0 8px; font:inherit; font-size:12.5px; padding:6px 14px; border:1px solid var(--border); border-radius:999px; background:transparent; color:var(--text-secondary); cursor:pointer; }
 .more-btn:hover { border-color:var(--accent); color:var(--accent); }
+
+.ask-btn { font:inherit; font-size:13.5px; font-weight:600; padding:10px 16px; border:1px solid var(--accent); border-radius:8px; background:var(--accent); color:#fff; cursor:pointer; white-space:nowrap; }
+.ask-btn:hover { filter:brightness(1.08); }
+.ai-panel { border:1px solid var(--border); border-radius:10px; background:var(--bg-alt); padding:14px 16px; margin:0 0 20px; }
+.ai-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
+.ai-title { font-size:11.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--text-muted); }
+.ai-close { font-size:18px; line-height:1; background:none; border:0; color:var(--text-muted); cursor:pointer; }
+.ai-answer { font-size:14.5px; line-height:1.75; white-space:pre-wrap; }
+.ai-sources { margin-top:12px; }
+.ai-sources-label { font-size:11.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--text-muted); margin-bottom:6px; }
+.ai-src { border-top:1px solid var(--border-light); padding:8px 0; }
+.ai-src-meta { display:flex; gap:8px; flex-wrap:wrap; font-size:11.5px; color:var(--text-muted); margin-bottom:3px; }
+.ai-tag { border:1px solid var(--border); border-radius:999px; padding:0 8px; }
+.ai-src-title { font-size:13.5px; color:var(--text); }
+.ai-src-links { font-size:12px; margin-top:2px; }
+.ai-src-links a { margin-right:10px; }
 </style>
 <link rel="icon" type="image/png" sizes="512x512" href="../assets/logo-mark.png">
 <link rel="apple-touch-icon" href="../assets/logo-mark.png">
 <link rel="canonical" href="https://haonl-7.github.io/bioTriage/search/">
-<meta name="description" content="Search 30,000 papers: the Aella biomedical subset plus bioTriage-Open curated channels and the evidence monitor.">
+<meta name="description" content="Search 30,000 papers in the browser, or ask the AI assistant — answers cite the papers they came from.">
 <link rel="stylesheet" href="../assets/nav.css">
 <link rel="stylesheet" href="../assets/page-transition.css?v=20260512n">
 <link rel="stylesheet" href="../assets/press.css?v=20260513c">
@@ -257,7 +273,7 @@ body, .top-bar, .sidebar, .side-item, .paper-item, .ref, table, th, td, .site-fo
             <span class="side-label">Navigate</span>
             <a class="side-item" href="../">Home</a>
             <a class="side-item" href="../digest/">Literature Digest</a>
-            <a class="side-item is-active" href="./">Search</a>
+            <a class="side-item is-active" href="./">Search &amp; Ask</a>
             <a class="side-item" href="../ms1/">Methodology</a>
             <a class="side-item" href="../stars/">My Stars</a>
             <a class="side-item" href="../contact/">Contact</a>
@@ -267,15 +283,21 @@ body, .top-bar, .sidebar, .side-item, .paper-item, .ref, table, th, td, .site-fo
     </aside>
     <div class="page">
         <div class="container">
-<h1>Search</h1>
-<p class="lede">Search 30,501 papers: the Aella biomedical subset (29,998) plus this site&rsquo;s curated channels and evidence monitor. Everything runs in your browser; nothing is sent anywhere.</p>
+<h1>Search &amp; Ask</h1>
+<p class="lede">Search 30,501 papers in your browser (the Aella biomedical subset plus this site&rsquo;s channels and evidence monitor), or press <strong>Ask AI</strong> to have the assistant answer from the same corpus with cited sources.</p>
 
 <div class="search-row">
   <input id="q" type="search" placeholder="Search title or abstract — e.g. gut microbiome, single-cell, CRISPR" autocomplete="off" aria-label="Search papers">
+  <button id="askBtn" class="ask-btn" type="button">Ask AI</button>
   <select id="domain" aria-label="Domain"><option value="">All domains</option></select>
   <select id="source" aria-label="Source"><option value="">All sources</option></select>
 </div>
 <p class="search-stat" id="stat">Loading index&hellip;</p>
+<div id="aiPanel" class="ai-panel" hidden>
+  <div class="ai-head"><span class="ai-title">AI answer</span><button id="aiClose" class="ai-close" type="button" aria-label="Close">&times;</button></div>
+  <div id="aiAnswer" class="ai-answer"></div>
+  <div id="aiSources" class="ai-sources"></div>
+</div>
 <div id="results"></div>
 
 <script>
@@ -373,6 +395,66 @@ body, .top-bar, .sidebar, .side-item, .paper-item, .ref, table, th, td, .site-fo
     }).catch(function () { state.loaded += 1; });
   }
 
+  /* ---------- Ask AI (site RAG backend) ---------- */
+  var API_BASE = 'https://1477715351-0lu4gk6z6i.ap-chengdu.tencentscf.com';
+  var RAG_DOMAINS = {
+    'evidence': 'evidence,gut-legacy',
+    'computational-genomics': 'computational-genomics', 'metagenomics-informatics': 'metagenomics-informatics',
+    'structural-bioinformatics': 'structural-bioinformatics', 'systems-biology': 'systems-biology',
+    'ml-biology': 'ml-biology', 'single-cell-omics': 'single-cell-omics',
+    'databases-knowledge-graphs': 'databases-knowledge-graphs', 'ai-drug-discovery': 'ai-drug-discovery',
+    'molecular-cellular-biology': 'molecular-cellular-biology', 'immunology-host-microbe': 'immunology-host-microbe',
+    'neuroscience-circuits': 'neuroscience-circuits', 'cancer-biology': 'cancer-biology',
+    'developmental-stem-cells': 'developmental-stem-cells', 'microbiology-infectious-disease': 'microbiology-infectious-disease',
+    'physiology-metabolism': 'physiology-metabolism', 'pharmacology-chemical-biology': 'pharmacology-chemical-biology'
+  };
+  var askBtn = document.getElementById('askBtn');
+  var aiPanel = document.getElementById('aiPanel');
+  var aiAnswer = document.getElementById('aiAnswer');
+  var aiSources = document.getElementById('aiSources');
+  var aiClose = document.getElementById('aiClose');
+
+  function askAI() {
+    var q = (qEl.value || '').trim();
+    if (!q) { qEl.focus(); return; }
+    aiPanel.hidden = false;
+    aiAnswer.textContent = 'Retrieving from the corpus and asking the assistant\u2026';
+    aiSources.innerHTML = '';
+    if (askBtn) { askBtn.disabled = true; }
+    var dom = RAG_DOMAINS[state.domain] || '';
+    var url = API_BASE + '/api/rag_chat?q=' + encodeURIComponent(q) + (dom ? '&domains=' + encodeURIComponent(dom) : '');
+    fetch(url).then(function (r) { return r.json(); }).then(function (data) {
+      if (askBtn) { askBtn.disabled = false; }
+      if (!data || data.success === false) {
+        aiAnswer.textContent = (data && data.error) ? data.error : 'The assistant is unavailable right now. Please try again later.';
+        return;
+      }
+      aiAnswer.textContent = data.answer || '';
+      var items = data.sources || [], html = '';
+      for (var i = 0; i < items.length; i++) {
+        var s = items[i];
+        var conf = (s.confidence && s.confidence !== 'unknown') ? s.confidence : '';
+        html += '<div class="ai-src"><div class="ai-src-meta">' +
+          (s.domain ? '<span class="ai-tag">' + esc(s.domain) + '</span>' : '') +
+          (conf ? '<span class="ai-tag">' + esc(conf) + '</span>' : '') +
+          (s.journal ? '<span>' + esc(s.journal) + '</span>' : '') + '</div>' +
+          '<div class="ai-src-title">' + esc(s.cite || s.title || '') + '</div>' +
+          (s.url || s.pmid || s.doi ? '<div class="ai-src-links">' +
+            (s.url ? '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">Link</a>' : '') +
+            (s.pmid ? '<a href="https://pubmed.ncbi.nlm.nih.gov/' + esc(s.pmid) + '/" target="_blank" rel="noopener">PMID ' + esc(s.pmid) + '</a>' : '') +
+            (s.doi ? '<a href="https://doi.org/' + esc(s.doi) + '" target="_blank" rel="noopener">DOI</a>' : '') +
+          '</div>' : '') + '</div>';
+      }
+      aiSources.innerHTML = items.length ? '<div class="ai-sources-label">Sources</div>' + html : '';
+    }).catch(function () {
+      if (askBtn) { askBtn.disabled = false; }
+      aiAnswer.textContent = 'The assistant is unavailable right now. Please try again later.';
+    });
+  }
+  if (askBtn) { askBtn.addEventListener('click', askAI); }
+  if (aiClose) { aiClose.addEventListener('click', function () { aiPanel.hidden = true; }); }
+  qEl.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); askAI(); } });
+
   fetch('data/manifest.json').then(function (r) { return r.json(); }).then(function (m) {
     state.manifest = m;
     state.docs = []; state.loaded = 0;
@@ -384,11 +466,14 @@ body, .top-bar, .sidebar, .side-item, .paper-item, .ref, table, th, td, .site-fo
     function pump() { if (next >= m.shards.length) { return; } loadShard(next++).then(pump); }
     for (var k = 0; k < 4; k++) { pump(); }
     var parts = location.search.replace(/^\?/, '').split('&');
+    var askParam = false;
     for (var p = 0; p < parts.length; p++) {
       var kv = parts[p].split('=');
-      if (kv[0] === 'q') { qEl.value = decodeURIComponent(kv[1] || ''); state.q = qEl.value; }
+      if (kv[0] === 'q') { qEl.value = decodeURIComponent((kv[1] || '').replace(/\+/g, ' ')); state.q = qEl.value; }
+      if (kv[0] === 'ask' && kv[1] === '1') { askParam = true; }
     }
     if (state.q) { schedule(); }
+    if (askParam && state.q) { setTimeout(askAI, 0); }
   }).catch(function () { statEl.textContent = 'Could not load the search index.'; });
 })();
 </script>
