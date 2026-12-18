@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Channels — bioTriage-Open</title>
-<meta name="description" content="bioTriage-Open 的九个文献频道：计算基因组学与表观遗传学、宏基因组与微生物组信息学、结构生物信息学与蛋白质科学、系统生物学与网络分析、生物数据机器学习、单细胞与空间组学、生物数据库与知识图谱、AI 驱动的药物发现，以及肠道微生物组共代谢。Each channel is crawled and graded independently.">
+<meta name="description" content="bioTriage-Open 的文献频道：基因组学与表观遗传学、宏基因组与微生物组、结构生物信息学、系统生物学、单细胞与空间组学、机器学习、知识图谱、药物发现、免疫学、神经科学等。每个频道独立抓取、独立评级。Each channel is crawled and graded independently.">
 <link rel="canonical" href="https://haonl-7.github.io/bioTriage/channels/">
 <link rel="icon" type="image/png" href="../assets/logo-mark.png">
 <link rel="stylesheet" href="../assets/starfield.css?v=20260512m">
@@ -132,7 +132,23 @@ body::before {
     ['ai-drug-discovery', 'AI-Driven Drug Discovery', 'AI 驱动的药物发现',
      'Screening, ADMET, molecular generation', '虚拟筛选、ADMET、分子生成'],
     ['scfa/daily', 'Gut Microbiome Co-Metabolism', '肠道微生物组共代谢',
-     'Gut microbiome co-metabolism (standalone channel)', '肠道菌群共代谢（独立频道，含 101 篇基线文献）']
+     'Gut microbiome co-metabolism (standalone channel)', '肠道菌群共代谢（独立频道，含 101 篇基线文献）'],
+    ['molecular-cellular-biology', "Molecular & Cellular Biology", "分子与细胞生物学",
+     "Gene expression, organelles, signalling and cell-state mechanisms", "基因表达、细胞器、信号通路与细胞状态机制"],
+    ['immunology-host-microbe', "Immunology & Host–Microbe Interactions", "免疫学与宿主–微生物互作",
+     "Mucosal immunity, cytokines and host–microbiome crosstalk", "黏膜免疫、细胞因子与宿主–微生物组互作"],
+    ['neuroscience-circuits', "Neuroscience & Neural Circuits", "神经科学与神经环路",
+     "Circuits, synapses, electrophysiology and behaviour", "神经环路、突触、电生理与行为"],
+    ['cancer-biology', "Cancer Biology & Tumor Microenvironment", "癌症生物学与肿瘤微环境",
+     "Tumour evolution, microenvironment, metastasis and therapy resistance", "肿瘤演化、微环境、转移与治疗抵抗"],
+    ['developmental-stem-cells', "Developmental & Stem Cell Biology", "发育与干细胞生物学",
+     "Differentiation, organoids, morphogenesis and lineage tracing", "分化、类器官、形态发生与谱系追踪"],
+    ['microbiology-infectious-disease', "Microbiology & Infectious Disease", "微生物学与感染性疾病",
+     "Pathogenesis, antimicrobial resistance, virology and host response", "致病机制、耐药、病毒学与宿主应答"],
+    ['physiology-metabolism', "Physiology & Systemic Metabolism", "生理学与全身代谢",
+     "Homeostasis, energy balance, metabolic organs and endocrine control", "稳态、能量平衡、代谢器官与内分泌调控"],
+    ['pharmacology-chemical-biology', "Pharmacology & Chemical Biology", "药理学与化学生物学",
+     "Drug targets, chemical probes, screening and mechanism of action", "药物靶点、化学探针、筛选与作用机制"]
   ];
 
   function lang() { try { return localStorage.getItem('bt-lang') === 'en' ? 'en' : 'zh'; } catch (e) { return 'zh'; } }

@@ -989,7 +989,8 @@ def create_sitemap():
              "account/", "starred/", "channels/", "privacy/", "contact/", "app/", "scfa/daily/", "scfa/weekly/",
              "computational-genomics/", "metagenomics-informatics/", "structural-bioinformatics/",
              "systems-biology/", "single-cell-omics/", "ml-biology/",
-             "databases-knowledge-graphs/", "ai-drug-discovery/"]
+             "databases-knowledge-graphs/", "ai-drug-discovery/",
+             "molecular-cellular-biology/", "immunology-host-microbe/", "neuroscience-circuits/", "cancer-biology/", "developmental-stem-cells/", "microbiology-infectious-disease/", "physiology-metabolism/", "pharmacology-chemical-biology/"]
     today = datetime.now().date().isoformat()
     items = "".join(
         "  <url><loc>%s%s</loc><lastmod>%s</lastmod></url>\n" % (base, page, today)

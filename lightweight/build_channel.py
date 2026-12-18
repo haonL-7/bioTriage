@@ -57,6 +57,47 @@ CHANNEL_META = {
         "desc": "Virtual screening, molecular generation, ADMET prediction, and computational drug repurposing from open-access literature.",
         "category": "Bioinformatics & Computational Biology",
     },
+    "molecular-cellular-biology": {
+        "title": "Molecular & Cellular Biology",
+        "desc": "Gene expression, organelles, signalling and cell-state mechanisms",
+        "category": "Life Sciences",
+    },
+    "immunology-host-microbe": {
+        "title": "Immunology & Host–Microbe Interactions",
+        "desc": "Mucosal immunity, cytokines and host–microbiome crosstalk",
+        "category": "Life Sciences",
+    },
+    "neuroscience-circuits": {
+        "title": "Neuroscience & Neural Circuits",
+        "desc": "Circuits, synapses, electrophysiology and behaviour",
+        "category": "Life Sciences",
+    },
+    "cancer-biology": {
+        "title": "Cancer Biology & Tumor Microenvironment",
+        "desc": "Tumour evolution, microenvironment, metastasis and therapy resistance",
+        "category": "Life Sciences",
+    },
+    "developmental-stem-cells": {
+        "title": "Developmental & Stem Cell Biology",
+        "desc": "Differentiation, organoids, morphogenesis and lineage tracing",
+        "category": "Life Sciences",
+    },
+    "microbiology-infectious-disease": {
+        "title": "Microbiology & Infectious Disease",
+        "desc": "Pathogenesis, antimicrobial resistance, virology and host response",
+        "category": "Life Sciences",
+    },
+    "physiology-metabolism": {
+        "title": "Physiology & Systemic Metabolism",
+        "desc": "Homeostasis, energy balance, metabolic organs and endocrine control",
+        "category": "Life Sciences",
+    },
+    "pharmacology-chemical-biology": {
+        "title": "Pharmacology & Chemical Biology",
+        "desc": "Drug targets, chemical probes, screening and mechanism of action",
+        "category": "Life Sciences",
+    },
+
 }
 
 LIVE_CHANNELS = list(CHANNEL_META.keys())

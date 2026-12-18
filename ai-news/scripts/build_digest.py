@@ -26,6 +26,15 @@ CHANNELS = [
     ('single-cell-omics', 'Single-Cell & Spatial Omics'),
     ('databases-knowledge-graphs', 'Biological Databases & Knowledge Graphs'),
     ('ai-drug-discovery', 'AI-Driven Drug Discovery'),
+    ('molecular-cellular-biology', "Molecular & Cellular Biology"),
+    ('immunology-host-microbe', "Immunology & Host–Microbe Interactions"),
+    ('neuroscience-circuits', "Neuroscience & Neural Circuits"),
+    ('cancer-biology', "Cancer Biology & Tumor Microenvironment"),
+    ('developmental-stem-cells', "Developmental & Stem Cell Biology"),
+    ('microbiology-infectious-disease', "Microbiology & Infectious Disease"),
+    ('physiology-metabolism', "Physiology & Systemic Metabolism"),
+    ('pharmacology-chemical-biology', "Pharmacology & Chemical Biology"),
+
 ]
 SIGN_RANK = {'High': 3, 'Medium': 2, 'Low': 1}
 MON = {m: i + 1 for i, m in enumerate(['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'])}
@@ -404,6 +413,30 @@ def load_digest(today, days=7):
                 'c': label, 'd': d.isoformat(), 's': str(r.get('significance') or 'Medium'),
                 'j': str(r.get('journal') or ''), 't': str(r.get('title') or ''),
                 'u': str(r.get('url') or '#'), 'm': str(r.get('summary') or '')[:320],
+                'k': str(r.get('doi') or r.get('title') or ''), 'doi': str(r.get('doi') or ''),
+            })
+    # 证据监测（肠道共代谢频道）
+    ev_path = os.path.join(SITE, 'evidence', 'data', 'news.json')
+    if os.path.isfile(ev_path):
+        try:
+            with open(ev_path, encoding='utf-8') as f:
+                ev_rows = json.load(f).get('papers', [])
+        except (ValueError, OSError):
+            ev_rows = []
+        for r in ev_rows:
+            d = parse_date(r.get('pubDate') or r.get('pub_date'))
+            if d is None or d > today:
+                continue
+            if newest is None or d > newest:
+                newest = d
+            if d < cutoff:
+                continue
+            rows.append({
+                'c': 'Gut Microbiome Co-Metabolism', 'd': d.isoformat(),
+                's': str(r.get('significance') or 'Medium'),
+                'j': str(r.get('journal') or ''), 't': str(r.get('title') or ''),
+                'u': str(r.get('url') or '#'),
+                'm': str(r.get('summary') or r.get('abstract') or '')[:320],
                 'k': str(r.get('doi') or r.get('title') or ''), 'doi': str(r.get('doi') or ''),
             })
     rows.sort(key=lambda x: (x['d'], SIGN_RANK.get(x['s'], 0)), reverse=True)

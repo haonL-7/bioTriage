@@ -54,6 +54,39 @@ CHANNEL_QUERIES = {
         '((drug discovery[Title/Abstract] OR virtual screening[Title/Abstract]) AND (machine learning[Title/Abstract] OR deep learning[Title/Abstract] OR AI[Title/Abstract]))',
         '((ADMET[Title/Abstract] OR drug repurposing[Title/Abstract]) AND (prediction[Title/Abstract] OR computational[Title/Abstract]))',
     ],
+    "molecular-cellular-biology": [
+        '((gene expression[Title/Abstract] OR transcription[Title/Abstract] OR translation[Title/Abstract]) AND (cellular[Title/Abstract] OR molecular[Title/Abstract]) AND (mechanism[Title/Abstract] OR pathway[Title/Abstract] OR regulation[Title/Abstract]))',
+        '((organelle[Title/Abstract] OR membrane[Title/Abstract] OR cytoskeleton[Title/Abstract] OR cell signaling[Title/Abstract]) AND (cell biology[Title/Abstract] OR cellular[Title/Abstract]))',
+    ],
+    "immunology-host-microbe": [
+        '((immune[Title/Abstract] OR immunology[Title/Abstract]) AND (host-microbe[Title/Abstract] OR microbiome[Title/Abstract] OR microbiota[Title/Abstract] OR mucosal[Title/Abstract]))',
+        '((T cell[Title/Abstract] OR B cell[Title/Abstract] OR macrophage[Title/Abstract] OR cytokine[Title/Abstract]) AND (infection[Title/Abstract] OR microbiota[Title/Abstract] OR intestinal[Title/Abstract]))',
+    ],
+    "neuroscience-circuits": [
+        '((neuron[Title/Abstract] OR neuronal[Title/Abstract] OR neuroscience[Title/Abstract]) AND (circuit[Title/Abstract] OR synapse[Title/Abstract] OR neural[Title/Abstract]))',
+        '((brain[Title/Abstract] OR neural[Title/Abstract]) AND (connectome[Title/Abstract] OR electrophysiology[Title/Abstract] OR behavior[Title/Abstract]))',
+    ],
+    "cancer-biology": [
+        '((cancer[Title/Abstract] OR tumor[Title/Abstract] OR tumour[Title/Abstract]) AND (tumor microenvironment[Title/Abstract] OR metastasis[Title/Abstract] OR oncogene[Title/Abstract]))',
+        '((carcinoma[Title/Abstract] OR leukemia[Title/Abstract] OR lymphoma[Title/Abstract]) AND (therapy[Title/Abstract] OR resistance[Title/Abstract] OR immunology[Title/Abstract]))',
+    ],
+    "developmental-stem-cells": [
+        '((stem cell[Title/Abstract] OR pluripotent[Title/Abstract] OR organoid[Title/Abstract]) AND (differentiation[Title/Abstract] OR development[Title/Abstract] OR self-renewal[Title/Abstract]))',
+        '((embryonic development[Title/Abstract] OR morphogenesis[Title/Abstract]) AND (lineage[Title/Abstract] OR patterning[Title/Abstract] OR progenitor[Title/Abstract]))',
+    ],
+    "microbiology-infectious-disease": [
+        '((bacterial[Title/Abstract] OR virus[Title/Abstract] OR fungal[Title/Abstract] OR pathogen[Title/Abstract]) AND (infection[Title/Abstract] OR virulence[Title/Abstract] OR antimicrobial[Title/Abstract]))',
+        '((antimicrobial resistance[Title/Abstract] OR antibiotic resistance[Title/Abstract] OR virulence[Title/Abstract]) AND (bacteria[Title/Abstract] OR pathogen[Title/Abstract] OR host[Title/Abstract]))',
+    ],
+    "physiology-metabolism": [
+        '((physiology[Title/Abstract] OR physiological[Title/Abstract]) AND (metabolism[Title/Abstract] OR metabolic[Title/Abstract] OR homeostasis[Title/Abstract]))',
+        '((systemic metabolism[Title/Abstract] OR energy balance[Title/Abstract]) AND (insulin[Title/Abstract] OR lipid[Title/Abstract] OR glucose[Title/Abstract] OR liver[Title/Abstract]))',
+    ],
+    "pharmacology-chemical-biology": [
+        '((pharmacology[Title/Abstract] OR pharmacological[Title/Abstract]) AND (drug[Title/Abstract] OR inhibitor[Title/Abstract] OR target[Title/Abstract]))',
+        '((chemical biology[Title/Abstract] OR chemical probe[Title/Abstract] OR small molecule[Title/Abstract]) AND (screening[Title/Abstract] OR mechanism[Title/Abstract] OR assay[Title/Abstract]))',
+    ],
+
 }
 
 _MONTHS = {m: i + 1 for i, m in enumerate(
