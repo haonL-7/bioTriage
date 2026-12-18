@@ -265,6 +265,8 @@
             box-shadow: none;
         }
         .methodology h3 { font-family: var(--font-display); font-size: 17px; font-weight: 700; color: var(--ink); margin-bottom: 14px; }
+        .aa-open { font-weight: 600; color: var(--primary); text-decoration: none; }
+        .aa-open:hover { text-decoration: underline; }
         .methodology p { font-size: 13px; color: var(--ink-md); line-height: 1.85; margin-bottom: 10px; }
         .methodology .ref {
             display: block;
@@ -1007,35 +1009,12 @@ body, .top-bar, .sidebar, .side-item, .entry-card, .chip, .planning-note, .metho
     </div>
 
 
-    <div class="methodology" id="academic-assistant">
-        <h3 data-i18n="aa-h">Academic Assistant</h3>
-        <p data-i18n="aa-intro">
-            Ask across all live channels, or narrow to one. Answers cite the papers they came from.
-        </p>
-        <div class="aa-box">
-            <div class="aa-domains" id="aa-domains">
-                <button type="button" class="aa-domain is-active" data-domains="" data-i18n="aa-domain-all" aria-pressed="true">All channels</button>
-                <button type="button" class="aa-domain" data-domains="evidence,gut-legacy" data-i18n="ch-gut" aria-pressed="false">Gut Microbiome Co-Metabolism</button>
-                <button type="button" class="aa-domain" data-domains="computational-genomics" data-i18n="ch1-t" aria-pressed="false">Computational Genomics &amp; Epigenomics</button>
-                <button type="button" class="aa-domain" data-domains="metagenomics-informatics" data-i18n="ch2-t" aria-pressed="false">Metagenomics &amp; Microbiome Informatics</button>
-                <button type="button" class="aa-domain" data-domains="structural-bioinformatics" data-i18n="ch3-t" aria-pressed="false">Structural Bioinformatics &amp; Protein Science</button>
-                <button type="button" class="aa-domain" data-domains="systems-biology" data-i18n="ch4-t" aria-pressed="false">Systems Biology &amp; Network Analysis</button>
-                <button type="button" class="aa-domain" data-domains="ml-biology" data-i18n="ch5-t" aria-pressed="false">Machine Learning for Biological Data</button>
-                <button type="button" class="aa-domain" data-domains="single-cell-omics" data-i18n="ch6-t" aria-pressed="false">Single-Cell &amp; Spatial Omics</button>
-                <button type="button" class="aa-domain" data-domains="databases-knowledge-graphs" data-i18n="ch7-t" aria-pressed="false">Biological Databases &amp; Knowledge Graphs</button>
-                <button type="button" class="aa-domain" data-domains="ai-drug-discovery" data-i18n="ch8-t" aria-pressed="false">AI-Driven Drug Discovery</button>
-            </div>
-            <div class="aa-input-row">
-                <input type="text" id="aa-input" class="aa-input" data-i18n-placeholder="aa-placeholder" placeholder="e.g. spatial deconvolution, protein language models, variant calling">
-                <button type="button" id="aa-send" class="aa-send" data-i18n="aa-send">Ask</button>
-            </div>
-            <div id="aa-status" class="aa-status" hidden></div>
-            <div id="aa-result" class="aa-result" hidden>
-                <div id="aa-answer" class="aa-answer"></div>
-                <div id="aa-sources" class="aa-sources"></div>
-            </div>
-        </div>
+    <div class="methodology" id="search-ask">
+        <h3 data-i18n="aa-h">Search &amp; Ask</h3>
+        <p data-i18n="aa-intro">Search 30,501 papers in the browser, or ask the AI assistant — answers cite the papers they came from.</p>
+        <p><a class="aa-open" href="search/" data-i18n="aa-open">Open Search &amp; Ask &rarr;</a></p>
     </div>
+    
 
 </main>
 
@@ -1087,7 +1066,7 @@ body, .top-bar, .sidebar, .side-item, .entry-card, .chip, .planning-note, .metho
             'nav-home': 'Home',
             'nav-evidence': 'Gut Microbiome Co-Metabolism',
             'nav-digest': 'Literature Digest',
-            'nav-search': 'Search',
+            'nav-search': 'Search & Ask',
             'nav-daily': 'Literature Daily',
             'nav-weekly': 'Literature Weekly',
             'nav-method': 'Evidence Methodology',
@@ -1149,8 +1128,9 @@ body, .top-bar, .sidebar, .side-item, .entry-card, .chip, .planning-note, .metho
             'p8-t': 'Pharmacology & Chemical Biology',
             'attrib': 'AI assessment by DeepSeek, with GLM-4-Flash as fallback; independent verification recommended before citing.',
             'nav-aa': 'Academic Assistant',
-            'aa-h': 'Academic Assistant',
-            'aa-intro': 'Ask across all live channels, or narrow to one. Answers cite the papers they came from.',
+            'aa-h': 'Search & Ask',
+            'aa-intro': 'Search 30,501 papers in the browser, or ask the AI assistant — answers cite the papers they came from.',
+            'aa-open': 'Open Search & Ask →',
             'aa-domain-all': 'All channels',
             'aa-placeholder': 'e.g. spatial deconvolution, protein language models, variant calling',
             'aa-send': 'Ask',
@@ -1167,7 +1147,7 @@ body, .top-bar, .sidebar, .side-item, .entry-card, .chip, .planning-note, .metho
             'nav-home': '首页',
             'nav-evidence': '肠道微生物组共代谢',
             'nav-digest': '文献简报',
-            'nav-search': '搜索',
+            'nav-search': '搜索与问答',
             'nav-daily': '文献日报',
             'nav-weekly': '文献周报',
             'nav-method': '证据方法学',
@@ -1229,8 +1209,9 @@ body, .top-bar, .sidebar, .side-item, .entry-card, .chip, .planning-note, .metho
             'p8-t': '药理学与化学生物学',
             'attrib': 'AI 评估由 DeepSeek 完成，GLM-4-Flash 作为兜底；引用前建议独立核实。',
             'nav-aa': '学术助手',
-            'aa-h': '学术助手',
-            'aa-intro': '跨全部活跃频道提问，也可限定单个频道。回答只依据检索到的文献并标注出处。',
+            'aa-h': '搜索与问答',
+            'aa-intro': '在浏览器里检索 30,501 篇文献，或直接问 AI 助手——回答只依据检索到的文献并标注出处。',
+            'aa-open': '打开搜索与问答 →',
             'aa-domain-all': '全部频道',
             'aa-placeholder': '例如：空间转录组去卷积、蛋白语言模型、变异检测',
             'aa-send': '提问',
@@ -1282,108 +1263,6 @@ body, .top-bar, .sidebar, .side-item, .entry-card, .chip, .planning-note, .metho
         });
     }
 
-    // ---- 学术助手 RAG 问答 ----
-    var API_BASE = 'https://1477715351-0lu4gk6z6i.ap-chengdu.tencentscf.com/api'; // 生产：腾讯云 SCF 函数URL
-
-    var aaInput = document.getElementById('aa-input');
-    var aaSend = document.getElementById('aa-send');
-    var aaStatus = document.getElementById('aa-status');
-    var aaResult = document.getElementById('aa-result');
-    var aaAnswer = document.getElementById('aa-answer');
-    var aaSources = document.getElementById('aa-sources');
-    var aaDomains = document.getElementById('aa-domains');
-    var aaDomain = '';
-
-    if (aaDomains) {
-        aaDomains.addEventListener('click', function (e) {
-            var btn = e.target.closest ? e.target.closest('.aa-domain') : null;
-            if (!btn) return;
-            aaDomain = btn.getAttribute('data-domains') || '';
-            Array.prototype.forEach.call(aaDomains.querySelectorAll('.aa-domain'), function (b) {
-                var on = (b === btn);
-                b.classList.toggle('is-active', on);
-                b.setAttribute('aria-pressed', on ? 'true' : 'false');
-            });
-        });
-    }
-
-    function aaLang() {
-        return (document.documentElement.lang === 'zh-CN') ? 'zh' : 'en';
-    }
-
-    function aaSetStatus(msg, isErr) {
-        if (!msg) { aaStatus.hidden = true; aaStatus.textContent = ''; return; }
-        aaStatus.hidden = false;
-        aaStatus.textContent = msg;
-        aaStatus.classList.toggle('err', !!isErr);
-    }
-
-    // 来源标题/链接来自外部元数据（PubMed / bioRxiv 等），插入 innerHTML 前必须转义
-    function escHtml(v) {
-        return String(v == null ? '' : v)
-            .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-            .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-    }
-
-    function aaShowSources(sources) {
-        aaSources.innerHTML = '';
-        if (!sources || !sources.length) return;
-        var label = document.createElement('div');
-        label.className = 'aa-sources-label';
-        label.textContent = I18N[aaLang()]['aa-sources-label'];
-        aaSources.appendChild(label);
-        sources.forEach(function (s) {
-            var el = document.createElement('span');
-            el.className = 'src';
-            var html = '';
-            var grade = s.evidence_level || s.significance || '';
-            var conf = (s.confidence && s.confidence !== 'unknown') ? s.confidence : '';
-            if (s.domain) {
-                html += '<span class="src-dom">' + escHtml(s.domain) + (grade ? ' &middot; ' + escHtml(grade) : '') + (conf ? ' &middot; ' + escHtml(conf) : '') + '</span>';
-            }
-            html += '<strong>' + escHtml(s.cite || s.title || '') + '</strong>';
-            if (s.url) html += ' &middot; <a href="' + escHtml(s.url) + '" target="_blank" rel="noopener">Link</a>';
-            if (s.pmid) html += ' <a href="https://pubmed.ncbi.nlm.nih.gov/' + s.pmid + '/" target="_blank" rel="noopener">PMID ' + s.pmid + '</a>';
-            if (s.doi) html += ' &middot; <a href="https://doi.org/' + s.doi + '" target="_blank" rel="noopener">DOI</a>';
-            el.innerHTML = html;
-            aaSources.appendChild(el);
-        });
-    }
-
-    function aaAsk() {
-        var q = aaInput.value.trim();
-        if (!q) return;
-        var lang = aaLang();
-        aaSend.disabled = true;
-        aaResult.hidden = true;
-        aaSetStatus(I18N[lang]['aa-loading'], false);
-        var url = API_BASE + '/rag_chat?q=' + encodeURIComponent(q);
-        if (aaDomain) { url += '&domains=' + encodeURIComponent(aaDomain); }
-        fetch(url)
-            .then(function (r) { return r.json(); })
-            .then(function (data) {
-                aaSend.disabled = false;
-                aaSetStatus('', false);
-                if (!data || data.success === false) {
-                    aaSetStatus((data && data.error) ? data.error : I18N[lang]['aa-error'], true);
-                    return;
-                }
-                aaAnswer.textContent = data.answer || '';
-                aaShowSources(data.sources || []);
-                aaResult.hidden = false;
-            })
-            .catch(function () {
-                aaSend.disabled = false;
-                aaSetStatus(I18N[lang]['aa-error'], true);
-            });
-    }
-
-    if (aaSend) {
-        aaSend.addEventListener('click', aaAsk);
-        aaInput.addEventListener('keydown', function (e) {
-            if (e.key === 'Enter') { e.preventDefault(); aaAsk(); }
-        });
-    }
 })();
 </script>
 
