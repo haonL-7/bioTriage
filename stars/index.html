@@ -57,8 +57,7 @@ h1 { font-family:var(--serif); font-size:26px; font-weight:400; margin-bottom:6p
   <span><img class="brand-mark" src="../assets/logo-mark.png" alt="bioTriage"><span class="mini-logo">bioTriage<em>-Open</em></span></span>
   <span style="display:flex;gap:8px;align-items:center">
     <a class="nav-link" href="../">Home</a>
-    <a class="nav-link" href="../daily/">Daily</a>
-    <a class="nav-link" href="../weekly/">Weekly</a>
+    <a class="nav-link" href="../digest/">Digest</a>
     <a class="nav-link" href="../account/">Account</a>
   </span>
 </nav>
@@ -112,7 +111,7 @@ h1 { font-family:var(--serif); font-size:26px; font-weight:400; margin-bottom:6p
       if (csvBtn && items.length) { csvBtn.hidden = false; }
       lede.textContent = items.length ? (items.length + ' starred paper' + (items.length > 1 ? 's' : '') + '.') : lede.textContent;
       if (!items.length) {
-        list.innerHTML = '<p class="empty">Nothing starred yet.<a href="../daily/">Browse Literature Daily →</a></p>';
+        list.innerHTML = '<p class="empty">Nothing starred yet.<a href="../digest/">Browse Literature Digest →</a></p>';
         return;
       }
       list.innerHTML = items.map(function (it) {
@@ -161,7 +160,7 @@ h1 { font-family:var(--serif); font-size:26px; font-weight:400; margin-bottom:6p
         if (r.ok || r.status === 204) {
           row.parentNode.removeChild(row);
           if (!list.querySelector('.star-item')) {
-            list.innerHTML = '<p class="empty">Nothing starred yet.<a href="../daily/">Browse Literature Daily →</a></p>';
+            list.innerHTML = '<p class="empty">Nothing starred yet.<a href="../digest/">Browse Literature Digest →</a></p>';
           }
         } else if (r.status === 401) {
           window.location.href = '../account/';

@@ -736,7 +736,7 @@ def build_feed_xml(papers: list[dict]) -> str:
         '<rss version="2.0">\n'
         "  <channel>\n"
         "    <title>bioTriage-Open Literature Daily</title>\n"
-        f"    <link>{SITE_BASE_URL}/daily/</link>\n"
+        f"    <link>{SITE_BASE_URL}/digest/</link>\n"
         "    <description>Highest-evidence life-sciences literature from the bioTriage-Open evidence monitor.</description>\n"
         f"    <lastBuildDate>{now}</lastBuildDate>\n"
         + "".join(items)
@@ -985,7 +985,7 @@ def create_security_txt():
 def create_sitemap():
     """生成 sitemap.xml（供 Google Search Console / 百度提交收录）"""
     base = "https://haonl-7.github.io/bioTriage/"
-    pages = ["", "daily/", "weekly/", "ms1/", "ms2/", "ms3/", "about/", "support/", "stars/",
+    pages = ["", "digest/", "ms1/", "ms2/", "ms3/", "about/", "support/", "stars/",
              "account/", "starred/", "channels/", "privacy/", "contact/", "app/", "scfa/daily/", "scfa/weekly/",
              "computational-genomics/", "metagenomics-informatics/", "structural-bioinformatics/",
              "systems-biology/", "single-cell-omics/", "ml-biology/",

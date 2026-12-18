@@ -99,6 +99,12 @@ footer { border-top:1px solid var(--border); color:var(--ink-xlt); font-size:11.
   color: var(--ink-xlt); cursor: pointer; }
 .csv-btn:hover { color: var(--accent); border-color: var(--accent); }
 @media (max-width:640px) { h1 { font-size:21px; } }
+.digest-ctl { display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin:20px 0 10px;
+  padding:14px 16px; border:1px solid var(--border); border-radius:10px; background:var(--bg-alt); }
+.digest-ctl label { font-size:12.5px; color:var(--ink-md); }
+#dayRange { flex:1 1 220px; accent-color:var(--accent); cursor:pointer; }
+#dayOut { font-variant-numeric:tabular-nums; font-size:13px; color:var(--ink); min-width:70px; }
+.digest-count { font-size:12px; color:var(--ink-xlt); margin-left:auto; }
 """
 
 HEAD_JS = """<script>(function(){try{var s=localStorage.getItem('bt-theme');var sys=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.dataset.theme=(s==='dark'||s==='light')?s:(sys?'dark':'light');}catch(e){}})();</script>"""
@@ -180,8 +186,7 @@ def load(window_days, today, per_channel=6, fallback_per_channel=2):
 def sidebar_html(root, active):
     items = [
         ('Home', root, 'home'),
-        ('Literature Daily', root + 'daily/', 'daily'),
-        ('Literature Weekly', root + 'weekly/', 'weekly'),
+        ('Literature Digest', root + 'digest/', 'digest'),
         ('Methodology', root + 'ms1/', 'method'),
         ('My Stars', root + 'account/', 'stars'),
         ('About', root + 'about/', 'about'),
@@ -241,8 +246,7 @@ def render(title, lede, meta, by_channel, today, nav, active):
   <span style="display:flex;gap:8px;align-items:center">
     <button id="theme-toggle" class="theme-btn" type="button" aria-label="Theme">&#9680;</button>
     <a class="nav-link" href="%(root)s">Home</a>
-    <a class="nav-link" href="%(root)sdaily/">Daily</a>
-    <a class="nav-link" href="%(root)sweekly/">Weekly</a>
+    <a class="nav-link" href="%(root)sdigest/">Digest</a>
     <a class="nav-link" href="mailto:haon.liu@outlook.com">Contact</a>
   </span>
 </nav>
@@ -374,38 +378,255 @@ def render(title, lede, meta, by_channel, today, nav, active):
                    sidebar=sidebar_html(nav, active))
 
 
+def load_digest(today, days=7):
+    """取最近 days 天（含今天）的论文，可当作 1–7 天时间窗的数据源。"""
+    cutoff = today - datetime.timedelta(days=days - 1)
+    rows, newest = [], None
+    for key, label in CHANNELS:
+        path = os.path.join(SITE, key, 'data', 'papers.json')
+        if not os.path.isfile(path):
+            continue
+        try:
+            with open(path, encoding='utf-8') as f:
+                papers = json.load(f).get('papers', [])
+        except (ValueError, OSError):
+            continue
+        for r in papers:
+            d = parse_date(r.get('pub_date'))
+            if d is None or d > today:
+                continue
+            if newest is None or d > newest:
+                newest = d
+            if d < cutoff:
+                continue
+            rows.append({
+                'c': label, 'd': d.isoformat(), 's': str(r.get('significance') or 'Medium'),
+                'j': str(r.get('journal') or ''), 't': str(r.get('title') or ''),
+                'u': str(r.get('url') or '#'), 'm': str(r.get('summary') or '')[:320],
+                'k': str(r.get('doi') or r.get('title') or ''), 'doi': str(r.get('doi') or ''),
+            })
+    rows.sort(key=lambda x: (x['d'], SIGN_RANK.get(x['s'], 0)), reverse=True)
+    return rows, newest
+
+
+def render_digest(today, rows, newest, nav='../'):
+    """一个页面 + 顶部 1–7 天滑条。数据内嵌，前端按 pub_date 过滤。"""
+    payload = json.dumps({'today': today.isoformat(), 'papers': rows}, ensure_ascii=False).replace('</', '<\\/')
+    fresh = ('newest paper: %s' % newest.isoformat()) if newest else 'no dated papers found'
+    meta = 'window: 1&ndash;7 days &middot; %s &middot; generated %s' % (fresh, today.isoformat())
+
+    body = """  <h1>Literature Digest</h1>
+  <p class="lede">Every channel in one list. Slide the window from 1 to 7 days.</p>
+  <div class="digest-ctl">
+    <label for="dayRange">Window</label>
+    <input id="dayRange" type="range" min="1" max="7" step="1" value="7">
+    <output id="dayOut">7 days</output>
+    <span class="digest-count" id="digestCount"></span>
+  </div>
+  <p class="meta">__META__ <button id="csvBtn" class="csv-btn" type="button">Export CSV</button></p>
+  <div id="digestBody"><p class="empty">Loading&hellip;</p></div>
+"""
+
+    script = """<script>
+(function () {
+  var DATA = __PAYLOAD__;
+  var range = document.getElementById('dayRange');
+  var out = document.getElementById('dayOut');
+  var count = document.getElementById('digestCount');
+  var host = document.getElementById('digestBody');
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function cutoff(days) {
+    var d = new Date(DATA.today + 'T00:00:00Z');
+    d.setUTCDate(d.getUTCDate() - (days - 1));
+    return d.toISOString().slice(0, 10);
+  }
+  function itemHtml(p) {
+    var sig = String(p.s || 'Medium');
+    return '<article class="item" data-channel="' + esc(p.c) + '" data-date="' + esc(p.d) + '">' +
+      '<div class="row"><span class="sig sig-' + sig.toLowerCase() + '">' + esc(sig) + '</span>' +
+      '<span>' + esc(p.j) + '</span><span>' + esc(p.d) + '</span></div>' +
+      '<h3><a href="' + esc(p.u) + '" target="_blank" rel="noopener">' + esc(p.t) + '</a></h3>' +
+      '<p class="sum">' + esc(p.m) + '</p>' +
+      '<button class="star-btn" type="button" aria-pressed="false" data-key="' + esc(p.k) +
+      '" data-doi="' + esc(p.doi) + '" data-title="' + esc(p.t) + '" data-url="' + esc(p.u) +
+      '" data-channel="' + esc(p.c) + '" title="Star">&#9734;</button></article>';
+  }
+  function render() {
+    var days = parseInt(range.value, 10) || 7;
+    var from = cutoff(days);
+    out.textContent = days + (days === 1 ? ' day' : ' days');
+    var sel = DATA.papers.filter(function (p) { return p.d >= from && p.d <= DATA.today; });
+    if (!sel.length) {
+      host.innerHTML = '<p class="empty">No papers in this window.</p>';
+      count.textContent = '0 papers';
+      return;
+    }
+    var groups = [], idx = {};
+    for (var i = 0; i < sel.length; i++) {
+      var p = sel[i];
+      if (idx[p.c] === undefined) { idx[p.c] = groups.length; groups.push({ c: p.c, items: [] }); }
+      groups[idx[p.c]].items.push(p);
+    }
+    var html = '';
+    for (var g = 0; g < groups.length; g++) {
+      html += '<div class="ch">' + esc(groups[g].c) + '</div>';
+      for (var k = 0; k < groups[g].items.length; k++) html += itemHtml(groups[g].items[k]);
+    }
+    host.innerHTML = html;
+    count.textContent = sel.length + ' papers · ' + groups.length + ' channels';
+  }
+  range.addEventListener('input', render);
+  render();
+})();
+</script>"""
+
+    page = """<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Literature Digest — bioTriage-Open</title>
+<link rel="icon" type="image/png" href="__ROOT__assets/logo-mark.png">
+<link rel="stylesheet" href="__ROOT__assets/nav.css">
+__HEAD_JS__
+<style>__CSS__</style>
+<link rel="stylesheet" href="__ROOT__assets/page-transition.css">
+<link rel="stylesheet" href="__ROOT__assets/press.css">
+</head>
+<body>
+<nav class="top-bar">
+  <span class="tb-brand"><a href="__ROOT__"><img class="brand-mark" src="__ROOT__assets/logo-mark.png" alt="bioTriage" width="24" height="24"><span class="mini-logo">bioTriage<em>-Open</em></span></a><span>Cut through the noise. Anchor in evidence.</span></span>
+  <span style="display:flex;gap:8px;align-items:center">
+    <button id="theme-toggle" class="theme-btn" type="button" aria-label="Theme">&#9680;</button>
+    <a class="nav-link" href="__ROOT__">Home</a>
+    <a class="nav-link" href="__ROOT__digest/">Digest</a>
+    <a class="nav-link" href="mailto:haon.liu@outlook.com">Contact</a>
+  </span>
+</nav>
+<div class="layout">
+__SIDEBAR__
+<div class="page">
+<div class="wrap">
+__BODY__
+</div>
+</div>
+</div>
+<footer>&copy; 2026 bioTriage-Open &middot; Independent project &middot; AI-curated summaries; verify before citing.</footer>
+__SCRIPT__
+<script>
+(function () {
+  var API_BASE = 'https://1477715351-0lu4gk6z6i.ap-chengdu.tencentscf.com';
+  var TOKEN_KEY = 'bt_token';
+  var ids = {};
+  function token() { try { return window.localStorage.getItem(TOKEN_KEY) || ''; } catch (e) { return ''; } }
+  function norm(v) { return String(v == null ? '' : v).trim().toLowerCase(); }
+  function paint(btn, on) { btn.textContent = on ? '\u2605' : '\u2606'; btn.setAttribute('aria-pressed', on ? 'true' : 'false'); btn.classList.toggle('is-on', on); }
+  function buttonKey(btn) { return norm(btn.getAttribute('data-key')); }
+  function loadStars() {
+    var t = token(); if (!t) { return; }
+    fetch(API_BASE + '/api/me/stars', { headers: { 'Authorization': 'Bearer ' + t, 'Accept': 'application/json' } })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) {
+        var items = (data && data.items) || [];
+        items.forEach(function (it) { ids[norm(it.doi || it.title)] = it.id; });
+        Array.prototype.forEach.call(document.querySelectorAll('.star-btn'), function (b) { if (ids[buttonKey(b)]) { paint(b, true); } });
+      }).catch(function () {});
+  }
+  document.addEventListener('click', function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest('.star-btn') : null;
+    if (!btn) { return; }
+    var t = token(); if (!t) { window.location.href = '../account/'; return; }
+    var key = buttonKey(btn);
+    var headers = { 'Authorization': 'Bearer ' + t, 'Accept': 'application/json' };
+    if (ids[key]) {
+      fetch(API_BASE + '/api/me/stars/' + ids[key], { method: 'DELETE', headers: headers })
+        .then(function (r) { if (r.ok || r.status === 204) { delete ids[key]; paint(btn, false); } }).catch(function () {});
+      return;
+    }
+    var body = { kind: 'paper', doi: btn.getAttribute('data-doi') || null, title: btn.getAttribute('data-title') || null,
+      payload: { url: btn.getAttribute('data-url') || '', channel: btn.getAttribute('data-channel') || '' } };
+    fetch(API_BASE + '/api/me/stars', { method: 'POST', headers: Object.assign({ 'Content-Type': 'application/json' }, headers), body: JSON.stringify(body) })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) { var item = d && d.item; if (item && item.id) { ids[key] = item.id; paint(btn, true); } }).catch(function () {});
+  });
+  loadStars();
+})();
+</script>
+<script>
+(function () {
+  var btn = document.getElementById('csvBtn');
+  if (!btn) { return; }
+  function cell(v) { return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; }
+  btn.addEventListener('click', function () {
+    var rows = [['title', 'journal', 'date', 'significance', 'channel', 'url']];
+    var nodes = document.querySelectorAll('.item');
+    for (var i = 0; i < nodes.length; i++) {
+      var n = nodes[i], a = n.querySelector('h3 a'), meta = n.querySelector('.row');
+      var spans = meta ? meta.querySelectorAll('span') : [];
+      var ch = n.getAttribute('data-channel') || '';
+      rows.push([a ? a.textContent : '', spans[1] ? spans[1].textContent : '', spans[2] ? spans[2].textContent : '',
+                 spans[0] ? spans[0].textContent : '', ch, a ? a.href : '']);
+    }
+    var csv = rows.map(function (r) { return r.map(cell).join(','); }).join('\r\n');
+    var blob = new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8' });
+    var url = URL.createObjectURL(blob), link = document.createElement('a');
+    link.href = url; link.download = document.title.replace(/[\\/:*?"<>|]/g, '-') + '.csv';
+    document.body.appendChild(link); link.click(); document.body.removeChild(link); URL.revokeObjectURL(url);
+  });
+})();
+</script>
+__TOGGLE_JS__
+<script src="__ROOT__assets/theme-wipe.js" defer></script>
+<script src="__ROOT__assets/shared-transition.js" defer></script>
+<script src="__ROOT__assets/press.js" defer></script>
+</body>
+</html>"""
+
+    return (page
+            .replace('__ROOT__', nav)
+            .replace('__HEAD_JS__', HEAD_JS)
+            .replace('__CSS__', CSS)
+            .replace('__SIDEBAR__', sidebar_html(nav, 'digest'))
+            .replace('__BODY__', body.replace('__META__', meta))
+            .replace('__SCRIPT__', script.replace('__PAYLOAD__', payload))
+            .replace('__TOGGLE_JS__', TOGGLE_JS))
+
+
+def redirect_stub(target):
+    return ('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">'
+            '<meta http-equiv="refresh" content="0; url=%s">'
+            '<link rel="canonical" href="%s">'
+            '<title>Moved — bioTriage-Open</title></head>'
+            '<body><p>This page has moved to <a href="%s">%s</a>.</p></body></html>'
+            % (target, target, target, target))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--dry-run', action='store_true')
     args = ap.parse_args()
     today = datetime.date.today()
 
-    daily, newest_d, fb_d = load(7, today)
-    weekly, newest_w, fb_w = load(14, today)
-    newest = newest_d or newest_w
-    fresh = ('newest paper: %s' % newest.isoformat()) if newest else 'no dated papers found'
-    note_d = ' &middot; some channels had no papers in window, showing their latest' if fb_d else ''
-    note_w = ' &middot; some channels had no papers in window, showing their latest' if fb_w else ''
-    pages = {
-        'daily': render('Literature Daily',
-                        'Newest papers from every channel, highest significance first.',
-                        'daily window: 7 days &middot; %s &middot; generated %s%s' % (fresh, today.isoformat(), note_d),
-                        daily, today, '../', 'daily'),
-        'weekly': render('Literature Weekly',
-                         'The week across every channel, highest significance first.',
-                         'weekly window: 14 days &middot; %s &middot; generated %s%s' % (fresh, today.isoformat(), note_w),
-                         weekly, today, '../', 'weekly'),
-    }
-    for name, out in pages.items():
-        n = sum(len(v) for v in (daily if name == 'daily' else weekly).values())
-        print('  %-7s channels=%-2d papers=%d bytes=%d' % (
-            name, len(daily if name == 'daily' else weekly), n, len(out.encode('utf-8'))))
-        if not args.dry_run:
-            d = os.path.join(SITE, name)
-            os.makedirs(d, exist_ok=True)
-            with open(os.path.join(d, 'index.html'), 'w', encoding='utf-8') as f:
-                f.write(out)
-    print('DRY-RUN' if args.dry_run else 'WRITTEN -> _site/daily, _site/weekly')
+    rows, newest = load_digest(today, 7)
+    page = render_digest(today, rows, newest, '../')
+    print('  digest  papers=%d channels=%d bytes=%d' % (
+        len(rows), len({r['c'] for r in rows}), len(page.encode('utf-8'))))
+    if not args.dry_run:
+        d = os.path.join(SITE, 'digest')
+        os.makedirs(d, exist_ok=True)
+        with open(os.path.join(d, 'index.html'), 'w', encoding='utf-8') as f:
+            f.write(page)
+        for name in ('daily', 'weekly'):
+            d2 = os.path.join(SITE, name)
+            os.makedirs(d2, exist_ok=True)
+            with open(os.path.join(d2, 'index.html'), 'w', encoding='utf-8') as f:
+                f.write(redirect_stub('../digest/'))
+    print('DRY-RUN' if args.dry_run else 'WRITTEN -> _site/digest, redirects _site/daily, _site/weekly')
 
 
 if __name__ == '__main__':
