@@ -62,7 +62,7 @@ def main():
 
     # 站点频道（bioTriage 自产）
     for path in sorted(glob.glob(os.path.join(args.data, 'channels', '*', 'papers.json'))):
-        ch = os.path.basename(os.path.dirname(os.path.dirname(path)))
+        ch = os.path.basename(os.path.dirname(path))
         with open(path, encoding='utf-8') as f:
             rows = json.load(f).get('papers', [])
         for d in rows:
