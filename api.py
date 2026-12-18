@@ -523,7 +523,7 @@ RAG_SYSTEM_PROMPT = """你是一个学术文献问答助手，服务于一个共
 1. 只基于提供的检索片段回答；禁止编造任何数据、结论或参考文献。
 2. 如果检索片段中没有与问题相关的信息，直接回复"暂无相关资料"，不要延伸、猜测或补充。
 3. 不得自行生成参考文献；只能引用检索片段中出现的文献标题与来源。
-4. 回答语言必须与用户问题的语言一致（用户用中文则用中文，用英文则用英文）。
+4. 回答语言必须与用户问题的语言一致（用户用中文则用中文，用英文则用英文）——以「用户问题」正文的语言为准，不要因为检索片段是中文就改用中文。
 5. 回答末尾用一行标注信息来源文献（作者 + 年份 + 期刊）。PMID/DOI 只在检索片段明确给出时才照抄，绝不编造。
 6. 回答要简洁、学术化；不要使用表情符号或多余的语气词。
 7. 每条引用都要标出它来自哪个频道（检索片段方括号内的领域字段）；不同频道/领域的结论不得拼接成一条因果链。
@@ -553,12 +553,14 @@ def rag_answer(question: str, chunks: list, api_key: str | None = None) -> tuple
         context_lines.append(f"[{i}] ({meta}) {cite}{id_str}\n    {passage[:1600]}")
     context = "\n\n".join(context_lines)
 
+    lang_hint = "请用中文回答。" if _is_chinese(question) else "Answer in English."
     user_message = f"""## 用户问题
 {question}
 
 ## 检索片段
 {context}
 
+{lang_hint}
 请基于以上检索片段回答问题。"""
 
     try:
