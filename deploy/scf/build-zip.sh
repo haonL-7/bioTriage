@@ -87,6 +87,13 @@ done
 for d in $INCLUDE_DIRS; do
   [ -d "$REPO_ROOT/$d" ] && cp -r "$REPO_ROOT/$d" "$BUILD_DIR/"
 done
+SEARCH_DATA_DIR="$REPO_ROOT/ai-news/_site/search/data"
+if [ -d "$SEARCH_DATA_DIR" ]; then
+  mkdir -p "$BUILD_DIR/search-data"
+  cp "$SEARCH_DATA_DIR"/part-*.json "$SEARCH_DATA_DIR"/manifest.json "$BUILD_DIR/search-data/" 2>/dev/null || true
+else
+  echo "[scf] warning: $SEARCH_DATA_DIR not found — /api/search will return 503" >&2
+fi
 cp "$SCRIPT_DIR/scf_bootstrap" "$BUILD_DIR/scf_bootstrap"
 chmod +x "$BUILD_DIR/scf_bootstrap"
 find "$BUILD_DIR" -name '__pycache__' -type d -prune -exec rm -rf {} + 2>/dev/null || true

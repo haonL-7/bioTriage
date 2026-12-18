@@ -79,6 +79,8 @@ unzip -l dist/scf-biotriage-py310.zip | head -30
 6. 发布后验证：
    - `GET https://<id>.ap-<region>.tencentscf.com/api/auth/me` → `{"authenticated": false, ...}`
    - `GET .../api/auth/login` → 302 跳到 ORCID 授权页
+   - `GET .../api/auth/github/login` → 302 跳到 GitHub 授权页（需先配 GITHUB_CLIENT_ID / GITHUB_CLIENT_SECRET）
+   - `GET .../api/search?q=gut+microbiome&limit=5` → 200，返回 JSON 检索结果（索引来自打包时的 `ai-news/_site/search/data` → 包内 `search-data/`）
    - `GET .../account` → 200 账户页
 
 ---

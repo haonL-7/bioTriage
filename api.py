@@ -1054,6 +1054,80 @@ async def rag_chat(request: Request, q: str = Query(..., description="用户提�
     }
 
 
+# ==================== 公开只读文献检索 /api/search ====================
+SEARCH_DATA_DIR = os.path.join(BASE_DIR, "search-data")
+_SEARCH_DOCS = None
+
+
+def _load_search_docs():
+    """随包发布的 search-data/part-*.json（scripts/build_search_index.py 的产物）。"""
+    global _SEARCH_DOCS
+    if _SEARCH_DOCS is not None:
+        return _SEARCH_DOCS
+    docs = []
+    try:
+        for name in sorted(os.listdir(SEARCH_DATA_DIR)):
+            if name.startswith("part-") and name.endswith(".json"):
+                with open(os.path.join(SEARCH_DATA_DIR, name), encoding="utf-8") as f:
+                    docs.extend(json.load(f))
+    except OSError:
+        pass
+    _SEARCH_DOCS = docs
+    print(f"[search] index loaded: {len(docs)} docs from {SEARCH_DATA_DIR}")
+    return docs
+
+
+@app.get("/api/search")
+async def api_search(
+    request: Request,
+    q: str = Query(..., min_length=1, max_length=200, description="query terms (all must match)"),
+    domain: str = Query("", max_length=64, description="optional domain filter"),
+    source: str = Query("", max_length=32, description="aella | biortriage | evidence"),
+    limit: int = Query(20, ge=1, le=50),
+):
+    """公开只读检索：不需要账号、不调用 LLM、不写数据库（全局 60 次/分钟/IP 限流）。"""
+    docs = _load_search_docs()
+    if not docs:
+        return JSONResponse(status_code=503, content={"detail": "search index not available"})
+    terms = [x for x in q.lower().split() if x][:8]
+    if not terms:
+        return JSONResponse(status_code=400, content={"detail": "query is empty"})
+    scored = []
+    for d in docs:
+        if domain and d.get("d") != domain:
+            continue
+        if source and d.get("s") != source:
+            continue
+        title = str(d.get("t") or "").lower()
+        body = (str(d.get("a") or "") + " " + str(d.get("g") or "")).lower()
+        score = 0
+        ok = True
+        for term in terms:
+            in_t = term in title
+            in_b = term in body
+            if not in_t and not in_b:
+                ok = False
+                break
+            if in_t:
+                score += 5
+            if in_b:
+                score += 1
+        if ok:
+            scored.append((score, d))
+    scored.sort(key=lambda item: (item[0], str(item[1].get("y") or "")), reverse=True)
+    results = [{
+        "id": d.get("i") or "", "title": d.get("t") or "", "year": d.get("y") or "",
+        "domain": d.get("d") or "", "journal": d.get("g") or "", "snippet": d.get("a") or "",
+        "source": d.get("s") or "", "url": d.get("u") or "",
+    } for _, d in scored[:limit]]
+    origin = request.headers.get("origin") or ""
+    headers = {"Access-Control-Allow-Origin": "*"} if origin and origin not in ALLOWED_ORIGINS else {}
+    return JSONResponse({
+        "query": q, "total": len(scored), "returned": len(results),
+        "domain": domain or None, "source": source or None, "results": results,
+    }, headers=headers)
+
+
 @app.get("/api/knowledge_base")
 async def list_knowledge_base(
     category: Optional[str] = Query(None, description="筛选类别: probiotics / metabolites")

@@ -86,6 +86,15 @@ function Get-PackageItems {
             }
         }
     }
+    # 公开检索索引（供 /api/search 使用）：站点构建产物 ai-news/_site/search/data -> search-data/
+    $searchData = Join-Path $RepoRoot 'ai-news\_site\search\data'
+    if (Test-Path -LiteralPath $searchData -PathType Container) {
+        Get-ChildItem -LiteralPath $searchData -File | ForEach-Object {
+            $items.Add([pscustomobject]@{ Source = $_.FullName; Target = ('search-data/' + $_.Name) })
+        }
+    } else {
+        Write-Warning "[scf] 未找到 $searchData —— /api/search 将返回 503（先运行 python scripts/build_search_index.py）"
+    }
     $bootstrap = Join-Path $ScriptDir 'scf_bootstrap'
     if (-not (Test-Path -LiteralPath $bootstrap -PathType Leaf)) {
         throw "[scf] 缺少 deploy/scf/scf_bootstrap，无法构建代码包"

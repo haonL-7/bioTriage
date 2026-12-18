@@ -1027,6 +1027,12 @@ def create_llms():
         "- [Static API v1](" + base + "api/v1/index.json): precomputed JSON — news.json, featured.json, daily.json, weekly.json, stats.json.",
         "- [Sitemap](" + base + "sitemap.xml) · [RSS feed](" + base + "feed.xml)",
         "",
+        "",
+        "## API",
+        "",
+        "- [Search API](https://1477715351-0lu4gk6z6i.ap-chengdu.tencentscf.com/api/search?q=gut+microbiome&limit=20): read-only JSON search over the same 30,501-paper index. Query params: `q` (required), `domain`, `source` (aella | biortriage | evidence), `limit` (1-50, default 20). Returns `{query, total, returned, results: [{id, title, year, domain, journal, snippet, source, url}]}`. No account, no LLM call, rate-limited per IP; read-only.",
+        "- [Search API for a single question](https://1477715351-0lu4gk6z6i.ap-chengdu.tencentscf.com/api/search?q=single-cell+trajectory&limit=10): same endpoint, example query.",
+        "",
         "## Channels",
         "",
     ]
