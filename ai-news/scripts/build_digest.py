@@ -65,6 +65,7 @@ h1 { font-family:var(--serif); font-size:26px; font-weight:400; margin-bottom:6p
 .item h3 a { color:var(--ink); }
 .item h3 a:hover { color:var(--accent); }
 .row { display:flex; gap:10px; align-items:center; font-size:11.5px; color:var(--ink-xlt); margin-bottom:4px; }
+.conf { padding:1px 7px; border-radius:999px; font-size:10.5px; font-weight:600; background:#eef2f7; color:#35506b; letter-spacing:.02em; }
 .sig { padding:1px 7px; border-radius:2px; font-size:10px; text-transform:uppercase; letter-spacing:.4px; }
 .sig-high { background:#e8f5e9; color:#1a6b3c; } .sig-medium { background:#f2f3f5; color:#4a5058; }
 .sig-low { background:#faf1f1; color:#a09090; }
@@ -411,6 +412,7 @@ def load_digest(today, days=7):
                 continue
             rows.append({
                 'c': label, 'd': d.isoformat(), 's': str(r.get('significance') or 'Medium'),
+                'f': str(r.get('confidence') or ''),
                 'j': str(r.get('journal') or ''), 't': str(r.get('title') or ''),
                 'u': str(r.get('url') or '#'), 'm': str(r.get('summary') or '')[:320],
                 'k': str(r.get('doi') or r.get('title') or ''), 'doi': str(r.get('doi') or ''),
@@ -434,6 +436,7 @@ def load_digest(today, days=7):
             rows.append({
                 'c': 'Gut Microbiome Co-Metabolism', 'd': d.isoformat(),
                 's': str(r.get('significance') or 'Medium'),
+                'f': str(r.get('confidence') or ''),
                 'j': str(r.get('journal') or ''), 't': str(r.get('title') or ''),
                 'u': str(r.get('url') or '#'),
                 'm': str(r.get('summary') or r.get('abstract') or '')[:320],
@@ -483,6 +486,7 @@ def render_digest(today, rows, newest, nav='../'):
     var sig = String(p.s || 'Medium');
     return '<article class="item" data-channel="' + esc(p.c) + '" data-date="' + esc(p.d) + '">' +
       '<div class="row"><span class="sig sig-' + sig.toLowerCase() + '">' + esc(sig) + '</span>' +
+      (p.f ? '<span class="conf">' + esc(p.f) + '</span>' : '') +
       '<span>' + esc(p.j) + '</span><span>' + esc(p.d) + '</span></div>' +
       '<h3><a href="' + esc(p.u) + '" target="_blank" rel="noopener">' + esc(p.t) + '</a></h3>' +
       '<p class="sum">' + esc(p.m) + '</p>' +

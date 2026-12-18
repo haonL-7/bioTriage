@@ -19,13 +19,24 @@ if not DEEPSEEK_API_KEY:
                     DEEPSEEK_API_KEY = line.split("=", 1)[1].strip()
                     break
 
-SYSTEM_PROMPT = """You are a bioinformatics researcher curating papers for a daily literature digest.
-For each paper, provide: (1) a 2-3 sentence plain-English summary of the key finding, (2) a significance rating, (3) relevant topic tags.
+SYSTEM_PROMPT = """You are a researcher curating papers for a life-sciences literature digest.
+For each paper, provide: (1) a 2-3 sentence plain-English summary of the key finding, (2) an importance rating, (3) a design-strength tier (confidence), (4) relevant topic tags.
+Use only the title and abstract; do not infer what is not reported.
 
-## Significance Rating
-- **High**: Methodological breakthrough, new resource of broad utility, or finding that changes current understanding.
-- **Medium**: Solid contribution extending existing methods or knowledge. Worth reading for specialists.
-- **Low**: Incremental work, narrow scope, or preliminary. May still be useful for specific audiences.
+## Importance (significance)
+- **High**: Methodological breakthrough, new resource of broad utility, or a finding that changes current understanding.
+- **Medium**: Solid contribution extending existing methods or knowledge.
+- **Low**: Incremental work, narrow scope, or preliminary.
+
+## Design strength (confidence) — orthogonal to importance
+A general, species-agnostic reading of the MS2 tiers. It describes the strength of the study design behind the paper's main claim — not how important the claim is, and not the direction of the effect.
+- **L1a** — Mechanistic: in vitro, cell/organoid, biochemical or computational demonstration.
+- **L1b** — Association: observational correlation only (no intervention; overlap/enrichment claims without a stated reference expectation belong here).
+- **L2** — Target-system validation: the effect is shown in a relevant model or organism with the effector measured directly.
+- **L3** — Attributable causal: single-agent or single-perturbation intervention with proper controls (e.g. mono-colonization, knockout, single-strain administration), effect attributable to the agent.
+- **L3.5** — Cross-system translation: an L3 result tested in a second species or system to separate species-level from agent-level effects.
+- **L4** — Established: intervention in the target population or host, independently replicated.
+- **unknown** — the abstract does not report enough to tell; use this rather than guessing.
 
 ## Topic Tags
 Choose 1-3 from: genomics, transcriptomics, epigenomics, proteomics, metabolomics, single-cell, spatial-omics, metagenomics, microbiome, structural-biology, systems-biology, network-analysis, machine-learning, deep-learning, LLM, protein-structure, drug-discovery, database, tool, methodology, review, clinical, population-genetics, evolution, synthetic-biology, CRISPR, immunology, neuroscience, cancer, development, aging, plants, microbiology.
@@ -35,6 +46,7 @@ Return ONLY a valid JSON object:
 {
   "summary": "2-3 sentence plain-English summary of the key contribution.",
   "significance": "High | Medium | Low",
+  "confidence": "L1a | L1b | L2 | L3 | L3.5 | L4 | unknown",
   "tags": ["tag1", "tag2"]
 }
 """
@@ -110,6 +122,7 @@ def _local_curate(title: str, abstract: str, journal: str) -> dict:
     return {
         "summary": abstract[:300] if abstract else title[:300],
         "significance": sig,
+        "confidence": "unknown",
         "tags": tags[:3],
         "curation_method": "local"
     }
@@ -124,7 +137,10 @@ def curate_batch(papers: list, delay: float = 0.3) -> list:
             p.get("abstract", ""),
             p.get("journal", "")
         )
-        curated.append({**p, **curation})
+        conf = str(curation.get("confidence") or "unknown").strip()
+        if conf not in ("L1a", "L1b", "L2", "L3", "L3.5", "L4"):
+            conf = "unknown"
+        curated.append({**p, **curation, "confidence": conf})
         if i < len(papers) - 1:
             time.sleep(delay)
     return curated

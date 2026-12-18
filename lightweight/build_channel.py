@@ -155,12 +155,15 @@ def generate_channel_html(channel_key: str, meta: dict, papers: list) -> str:
     for p in papers:
         sig = p.get("significance", "Medium")
         sig_class = sig.lower()
+        conf = str(p.get("confidence") or "unknown")
+        conf_html = f'<span class="conf" title="Design strength (MS2 tier)">{conf}</span>' if conf != "unknown" else ""
         tags_html = "".join(f'<span class="tag">{t}</span>' for t in p.get("tags", [])[:3])
         cards += f'''<article class="paper-item">
             <div class="paper-meta">
                 <span class="journal">{p.get("journal", "")}</span>
                 <span class="date">{p.get("pub_date", "")}</span>
                 <span class="sig sig-{sig_class}">{sig}</span>
+                {conf_html}
             </div>
             <h3 class="paper-title"><a href="{p.get("url", "#")}" target="_blank" rel="noopener">{p.get("title", "")}</a></h3>
             <p class="paper-summary">{p.get("summary", "")}</p>
@@ -194,6 +197,7 @@ h1 {{ font-family: var(--font-serif); font-size: 24px; font-weight: 400; margin-
 .sig-high {{ background: #e8f5e9; color: #1a6b3c; }}
 .sig-medium {{ background: #f5f5f5; color: #4a4a4a; }}
 .sig-low {{ background: #fff5f5; color: #a0a0a0; }}
+.paper-meta .conf {{ font-size: 10px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: #eef2f7; color: #35506b; letter-spacing: 0.3px; }}
 .paper-title {{ font-family: var(--font-serif); font-size: 15px; font-weight: 400; margin-bottom: 4px; line-height: 1.5; }}
 .paper-title a {{ color: var(--text); text-decoration: none; }}
 .paper-title a:hover {{ color: var(--accent); text-decoration: underline; }}
