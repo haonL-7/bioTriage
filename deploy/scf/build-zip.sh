@@ -39,7 +39,7 @@ PKG_DIR="$BUILD_DIR/pkg"
 [ -n "$OUTPUT" ] || OUTPUT="$REPO_ROOT/dist/scf-biotriage-py${PYTHON_VERSION//./}.zip"
 
 INCLUDE_FILES="api.py account.html index.html knowledge_base.json precomputed_ai.json requirements.txt documents.json"
-INCLUDE_DIRS="accounts assets lightweight"
+INCLUDE_DIRS="accounts assets lightweight rag corpus"
 EXCLUDES='-x */__pycache__/* -x */.venv/* -x *.db -x *.pyc -x *.db-journal -x pkg/bin/* -x *.exe'
 
 # 目标版本补丁依赖（不写进 requirements.txt：Python 3.11+ 不需要它）。
