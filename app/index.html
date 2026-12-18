@@ -87,7 +87,7 @@ ul.req span { flex:1; color:var(--ink-md); }
 .modal[hidden] { display:none; }
 .modal { position:fixed; inset:0; z-index:200; display:flex; align-items:center; justify-content:center; padding:20px; }
 .modal-back { position:absolute; inset:0; background:rgba(11,16,38,.45); }
-.modal-card { position:relative; width:min(440px, 100%); background:var(--bg); border:1px solid var(--border); border-radius:16px; padding:20px 20px 16px; box-shadow:0 20px 50px rgba(0,0,0,.25); }
+.modal-card { position:relative; max-height:86vh; overflow-y:auto; width:min(440px, 100%); background:var(--bg); border:1px solid var(--border); border-radius:16px; padding:20px 20px 16px; box-shadow:0 20px 50px rgba(0,0,0,.25); }
 :root[data-theme="dark"] .modal-card { background:#1c2026; }
 .modal-card h3 { font-family:var(--serif); font-size:19px; font-weight:400; margin-bottom:2px; }
 .tm-sub { font-size:12.5px; color:var(--ink-xlt); margin-bottom:12px; }
@@ -249,24 +249,41 @@ ul.req span { flex:1; color:var(--ink-md); }
 (function () {
   var APK = 'https://github.com/haonL-7/biotriage-assistant-app/releases/download/apk-latest/xingnian-android.apk';
   var SE = 'https://github.com/haonL-7/biotriage-assistant-app/releases/download/se100m-v1/se100m_selective_int8.onnx';
+  var M1 = 'https://ghfast.top/', M2 = 'https://gh-proxy.com/';
   var M = {
     lite: {
-      zh: { title: '星辇 轻量版', sub: '不装模型 · Android APK', links: [{ t: '下载 APK（约 213 MB）', h: APK }], note: '装好即用：文献记忆、星图、文库、抽取式问答。' },
-      en: { title: 'XingNian Lite', sub: 'No models · Android APK', links: [{ t: 'Download APK (~213 MB)', h: APK }], note: 'Works out of the box: literature memory, star map, library, extractive Q&A.' }
+      zh: { title: '星辇 轻量版', sub: '不装模型 · Android APK', links: [
+        { t: '下载 APK（约 213 MB）', h: APK },
+        { t: '镜像 1（ghfast.top）', h: M1 + APK },
+        { t: '镜像 2（gh-proxy.com）', h: M2 + APK } ],
+        note: '装好即用：文献记忆、星图、文库、抽取式问答。直连慢时用镜像（第三方加速）。' },
+      en: { title: 'XingNian Lite', sub: 'No models · Android APK', links: [
+        { t: 'Download APK (~213 MB)', h: APK },
+        { t: 'Mirror 1 (ghfast.top)', h: M1 + APK },
+        { t: 'Mirror 2 (gh-proxy.com)', h: M2 + APK } ],
+        note: 'Works out of the box: literature memory, star map, library, extractive Q&A. Use a mirror (third-party proxy) if GitHub is slow.' }
     },
     full: {
       zh: { title: '星辇 完整版', sub: 'APK + 端侧模型', links: [
         { t: '下载 APK（约 213 MB）', h: APK },
+        { t: 'APK 镜像 1（ghfast.top）', h: M1 + APK },
+        { t: 'APK 镜像 2（gh-proxy.com）', h: M2 + APK },
         { t: 'Qwen3 0.6B GGUF（378 MB）', h: 'https://huggingface.co/unsloth/Qwen3-0.6B-GGUF/resolve/main/Qwen3-0.6B-Q4_K_M.gguf' },
         { t: 'Qwen3 1.7B GGUF（1 GB）', h: 'https://huggingface.co/unsloth/Qwen3-1.7B-GGUF/resolve/main/Qwen3-1.7B-Q4_K_M.gguf' },
-        { t: 'STATE SE-100M ONNX（460 MB）', h: SE } ],
-        note: '先装 APK；模型在「端侧模型」「细胞」里按需下载，或传到手机导入。' },
+        { t: 'STATE SE-100M ONNX（460 MB）', h: SE },
+        { t: 'SE-100M 镜像 1（ghfast.top）', h: M1 + SE },
+        { t: 'SE-100M 镜像 2（gh-proxy.com）', h: M2 + SE } ],
+        note: '先装 APK；模型在「端侧模型」「细胞」里按需下载，或传到手机导入。直连慢时用镜像（第三方加速）。' },
       en: { title: 'XingNian Full', sub: 'APK + on-device models', links: [
         { t: 'Download APK (~213 MB)', h: APK },
+        { t: 'APK Mirror 1 (ghfast.top)', h: M1 + APK },
+        { t: 'APK Mirror 2 (gh-proxy.com)', h: M2 + APK },
         { t: 'Qwen3 0.6B GGUF (378 MB)', h: 'https://huggingface.co/unsloth/Qwen3-0.6B-GGUF/resolve/main/Qwen3-0.6B-Q4_K_M.gguf' },
         { t: 'Qwen3 1.7B GGUF (1 GB)', h: 'https://huggingface.co/unsloth/Qwen3-1.7B-GGUF/resolve/main/Qwen3-1.7B-Q4_K_M.gguf' },
-        { t: 'STATE SE-100M ONNX (460 MB)', h: SE } ],
-        note: 'Install the APK first; download models on demand in the on-device model / cell screens, or side-load them.' }
+        { t: 'STATE SE-100M ONNX (460 MB)', h: SE },
+        { t: 'SE-100M Mirror 1 (ghfast.top)', h: M1 + SE },
+        { t: 'SE-100M Mirror 2 (gh-proxy.com)', h: M2 + SE } ],
+        note: 'Install the APK first; download models on demand in the on-device model / cell screens, or side-load them. Use a mirror (third-party proxy) if GitHub is slow.' }
     },
     desktop: {
       zh: { title: '星辇 桌面版', sub: 'SE-600M · 电脑', links: [
@@ -281,6 +298,7 @@ ul.req span { flex:1; color:var(--ink-md); }
         note: 'Python 3.11–3.12; pip install arc-state;\nstate emb transform --model-folder SE-600M --input X.h5ad --output Y.h5ad' }
     }
   };
+
   function lang() { try { return localStorage.getItem('bt-lang') === 'en' ? 'en' : 'zh'; } catch (e) { return 'zh'; } }
   var modal = document.getElementById('tier-modal');
   function open(tier) {
