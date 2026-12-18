@@ -52,6 +52,25 @@ a { color:var(--accent); }
 .feat b { flex:0 0 88px; font-size:13.5px; color:var(--ink); font-weight:600; }
 .feat span { font-size:13.5px; color:var(--ink-md); }
 .about-meta { font-size:12px; color:var(--ink-xlt); line-height:1.8; }
+.tier { border:1px solid var(--border); border-radius:14px; padding:16px 18px; margin:14px 0; background:rgba(255,255,255,.55); }
+:root[data-theme="dark"] .tier { background:rgba(30,34,40,.5); }
+.tier-full { border-color:#e6d3a1; }
+.tier-head { display:flex; align-items:center; gap:8px; margin-bottom:6px; }
+.tier-head b { font-size:15px; }
+.tier-tag { font-size:11.5px; padding:2px 8px; border-radius:999px; background:#eef1f6; color:#4a5058; }
+.tier-tag-gold { background:#fbf3de; color:#8a6208; }
+.tier p { font-size:13.5px; color:var(--ink-md); line-height:1.8; margin-bottom:8px; }
+ul.req { list-style:none; margin:0; padding:0; }
+ul.req li { display:flex; gap:10px; padding:6px 0; border-top:1px solid var(--border); font-size:13px; }
+ul.req li:first-child { border-top:none; }
+ul.req b { flex:0 0 64px; font-weight:600; color:var(--ink); }
+ul.req span { flex:1; color:var(--ink-md); }
+.pf-row { display:flex; flex-wrap:wrap; gap:10px; margin:14px 0 8px; }
+.pf { display:inline-flex; align-items:center; gap:8px; font-size:13px; padding:8px 14px; border-radius:999px; border:1px solid var(--border); }
+.pf em { font-style:normal; font-size:11.5px; color:var(--ink-xlt); }
+.pf-on { border-color:#b9d8c2; background:#f0faf3; color:#166534; }
+.pf-on em { color:#357a4e; }
+.pf-soon { color:var(--ink-md); }
 </style>
 <link rel="stylesheet" href="../assets/nav.css?v=20260512m">
 <link rel="stylesheet" href="../assets/page-transition.css?v=20260512n">
@@ -98,12 +117,45 @@ a { color:var(--accent); }
     <div class="feat"><b data-zh="文献星图" data-en="Star map">文献星图</b><span data-zh="19 个领域各成一个 3D 星系；搜索论文 → 镜头飞过去；选中论文后自动把同领域里相关的文献连成星座，可继续飞过去、直接「就此提问」或展开摘要。" data-en="19 domains as 3D galaxies; search a paper and the camera flies to it; selecting a paper links its closest neighbours into a constellation — fly along it, ask about that paper, or read the abstract.">19 个领域各成一个 3D 星系；搜索论文 → 镜头飞过去；选中论文后自动把同领域里相关的文献连成星座，可继续飞过去、直接「就此提问」或展开摘要。</span></div>
     <div class="feat"><b data-zh="端侧模型" data-en="On-device LLM">端侧模型</b><span data-zh="可选加载 Qwen3 GGUF（llama.rn）在手机本地生成回答；未启用或失败时自动回退到抽取式回答。全部在本机运行，不需要账号。" data-en="Optionally load a Qwen3 GGUF model (llama.rn) to generate answers on the phone; falls back to extractive answers when off or unavailable. Runs locally, no account.">可选加载 Qwen3 GGUF（llama.rn）在手机本地生成回答；未启用或失败时自动回退到抽取式回答。全部在本机运行，不需要账号。</span></div>
     <div class="feat"><b data-zh="语料更新" data-en="Corpus updates">语料更新</b><span data-zh="文库页可一键从 bioTriage-data 数据仓拉取最新摘要（jsDelivr / GitHub 镜像）。" data-en="Pull the latest abstracts from the bioTriage-data repository (jsDelivr / GitHub mirror) with one tap.">文库页可一键从 bioTriage-data 数据仓拉取最新摘要（jsDelivr / GitHub 镜像）。</span></div>
-    <div class="feat"><b data-zh="下一步" data-en="Next">下一步</b><span data-zh="STATE 模型：把 Arc Institute 的 State 嵌入模型带到手机上，让细胞状态也「掌上生信」。" data-en="STATE model: bringing the Arc Institute State embedding model to the phone — cellular state analysis in your pocket.">STATE 模型：把 Arc Institute 的 State 嵌入模型带到手机上，让细胞状态也「掌上生信」。</span></div>
+    <div class="feat"><b data-zh="STATE · 细胞" data-en="STATE cells">STATE · 细胞</b><span data-zh="SE-100M 细胞状态嵌入已可在「细胞」页本地运行（选择性 int8 ONNX，460.5 MB）——Arc Institute State 模型（非商用许可）；SE-600M 走电脑端。" data-en="SE-100M cell-state embeddings now run locally on the 细胞 tab (selective int8 ONNX, 460.5 MB) — Arc Institute State, non-commercial license; SE-600M stays on the desktop.">SE-100M 细胞状态嵌入已可在「细胞」页本地运行（选择性 int8 ONNX，460.5 MB）——Arc Institute State 模型（非商用许可）；SE-600M 走电脑端。</span></div>
+  </section>
+
+  <section class="about-block" id="requirements">
+    <h2 data-zh="版本与设备要求" data-en="Editions &amp; device requirements">版本与设备要求</h2>
+
+    <div class="tier">
+      <div class="tier-head"><b data-zh="星辇（轻量版）" data-en="XingNian (Lite)">星辇（轻量版）</b><span class="tier-tag" data-zh="不装模型" data-en="No models">不装模型</span></div>
+      <p data-zh="不下载任何模型，开箱即用：离线文献记忆 30,501 篇 + 抽取式问答（附出处）+ 3D 星图 + 文库 + 我的记忆导入。轻量、快、全程离线。" data-en="No models to download — works out of the box: 30,501-paper offline literature memory with extractive cited answers, the 3D star map, the library, and your own notes. Light, fast, fully offline.">不下载任何模型，开箱即用：离线文献记忆 30,501 篇 + 抽取式问答（附出处）+ 3D 星图 + 文库 + 我的记忆导入。轻量、快、全程离线。</p>
+      <ul class="req">
+        <li><b data-zh="系统" data-en="OS">系统</b><span data-zh="Android 8+（arm64） · iPhone（iOS）" data-en="Android 8+ (arm64) · iPhone (iOS)">Android 8+（arm64） · iPhone（iOS）</span></li>
+        <li><b data-zh="内存" data-en="RAM">内存</b><span data-zh="2 GB 及以上" data-en="2 GB or more">2 GB 及以上</span></li>
+        <li><b data-zh="存储" data-en="Storage">存储</b><span data-zh="约 200 MB（APK 88 MB + 少量数据）" data-en="About 200 MB (88 MB APK + a little data)">约 200 MB（APK 88 MB + 少量数据）</span></li>
+        <li><b data-zh="算力" data-en="Compute">算力</b><span data-zh="纯 CPU 即可，不需要 GPU" data-en="CPU only — no GPU needed">纯 CPU 即可，不需要 GPU</span></li>
+      </ul>
+    </div>
+
+    <div class="tier tier-full">
+      <div class="tier-head"><b data-zh="星辇 完整版" data-en="XingNian Full">星辇 完整版</b><span class="tier-tag tier-tag-gold" data-zh="含端侧模型" data-en="With on-device models">含端侧模型</span></div>
+      <p data-zh="在轻量版之上加装两个可选模型：Qwen3 GGUF（0.6B · 378 MB / 1.7B · 1 GB，本地生成回答）与 STATE SE-100M（选择性 int8 ONNX · 460.5 MB，本地细胞状态嵌入，输出 1024 维向量）。" data-en="Adds two optional on-device models on top of the Lite edition: Qwen3 GGUF (0.6B · 378 MB / 1.7B · 1 GB) for local answer generation, and STATE SE-100M (selective int8 ONNX · 460.5 MB) for local cell-state embeddings (1024-d vectors).">在轻量版之上加装两个可选模型：Qwen3 GGUF（0.6B · 378 MB / 1.7B · 1 GB，本地生成回答）与 STATE SE-100M（选择性 int8 ONNX · 460.5 MB，本地细胞状态嵌入，输出 1024 维向量）。</p>
+      <ul class="req">
+        <li><b data-zh="系统" data-en="OS">系统</b><span data-zh="Android 8+（arm64） · iPhone（iOS）；纯 CPU 推理" data-en="Android 8+ (arm64) · iPhone (iOS); CPU inference only">Android 8+（arm64） · iPhone（iOS）；纯 CPU 推理</span></li>
+        <li><b data-zh="内存" data-en="RAM">内存</b><span data-zh="6 GB 及以上（SE-100M 推理峰值约 1.0 GB；4 GB 机型不建议）" data-en="6 GB or more (SE-100M inference peaks around 1.0 GB; 4 GB phones not recommended)">6 GB 及以上（SE-100M 推理峰值约 1.0 GB；4 GB 机型不建议）</span></li>
+        <li><b data-zh="存储" data-en="Storage">存储</b><span data-zh="约 1–1.5 GB（APK 88 MB + SE-100M 460.5 MB + Qwen3 0.4–1 GB）" data-en="About 1–1.5 GB (88 MB APK + 460.5 MB SE-100M + 0.4–1 GB Qwen3)">约 1–1.5 GB（APK 88 MB + SE-100M 460.5 MB + Qwen3 0.4–1 GB）</span></li>
+        <li><b data-zh="速度" data-en="Speed">速度</b><span data-zh="SE-100M：几秒 / 细胞（PC 实测 1.7 s / 细胞）；Qwen3 0.6B：手机本地逐字生成" data-en="SE-100M: a few seconds per cell (1.7 s / cell measured on PC); Qwen3 0.6B: streams locally on the phone">SE-100M：几秒 / 细胞（PC 实测 1.7 s / 细胞）；Qwen3 0.6B：手机本地逐字生成</span></li>
+        <li><b data-zh="不支持" data-en="Not supported">不支持</b><span data-zh="SE-600M 不在手机范围：需 16 GB 显存或 32 GB 内存的电脑" data-en="SE-600M is not a phone model: it needs a PC with 16 GB VRAM or 32 GB RAM">SE-600M 不在手机范围：需 16 GB 显存或 32 GB 内存的电脑</span></li>
+      </ul>
+    </div>
+
+    <div class="pf-row">
+      <span class="pf pf-on">Android <em data-zh="已可下载" data-en="available">已可下载</em></span>
+      <span class="pf pf-soon">iPhone · iOS <em data-zh="同一套代码，打包准备中" data-en="same codebase, iOS build in preparation">同一套代码，打包准备中</em></span>
+    </div>
+    <p class="about-meta" data-zh="模型文件不随 APK 分发：首次在「细胞」/「端侧模型」里按需下载，或把 .onnx 传到手机导入。SE-100M © Arc Institute，非商用许可。" data-en="Model files are not bundled in the APK: download them on demand from the 细胞 / on-device model screens, or side-load the .onnx. SE-100M © Arc Institute, non-commercial license.">模型文件不随 APK 分发：首次在「细胞」/「端侧模型」里按需下载，或把 .onnx 传到手机导入。SE-100M © Arc Institute，非商用许可。</p>
   </section>
 
   <section class="about-block">
     <h2 data-zh="安装" data-en="Install">安装</h2>
-    <p data-zh="1）打开上面的 Actions 链接，选最新一次成功的运行；2）在页面底部 Artifacts 下载 biotriage-local-release-apk.zip 并解压；3）把 APK 传到手机，允许「安装未知来源应用」后安装。要求 Android 8+、arm64。" data-en="1) Open the Actions link above and pick the latest successful run; 2) download biotriage-local-release-apk.zip from Artifacts and unzip; 3) transfer the APK to your phone and allow installing from unknown sources. Android 8+, arm64.">1）打开上面的 Actions 链接，选最新一次成功的运行；2）在页面底部 Artifacts 下载 biotriage-local-release-apk.zip 并解压；3）把 APK 传到手机，允许「安装未知来源应用」后安装。要求 Android 8+、arm64。</p>
+    <p data-zh="1）打开上面的 Actions 链接，选最新一次成功的运行；2）在页面底部 Artifacts 下载 biotriage-local-release-apk.zip 并解压；3）把 APK 传到手机，允许「安装未知来源应用」后安装。要求 Android 8+、arm64。iPhone（iOS）版与 Android 同一套代码，正在准备打包，发布后在此更新。" data-en="1) Open the Actions link above and pick the latest successful run; 2) download biotriage-local-release-apk.zip from Artifacts and unzip; 3) transfer the APK to your phone and allow installing from unknown sources. Android 8+, arm64. The iPhone (iOS) build shares the same codebase and is being prepared — this page will be updated when it ships.">1）打开上面的 Actions 链接，选最新一次成功的运行；2）在页面底部 Artifacts 下载 biotriage-local-release-apk.zip 并解压；3）把 APK 传到手机，允许「安装未知来源应用」后安装。要求 Android 8+、arm64。</p>
   </section>
 
   </div>
