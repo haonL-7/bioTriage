@@ -187,6 +187,7 @@ def sidebar_html(root, active):
     items = [
         ('Home', root, 'home'),
         ('Literature Digest', root + 'digest/', 'digest'),
+        ('Search', root + 'search/', 'search'),
         ('Methodology', root + 'ms1/', 'method'),
         ('My Stars', root + 'account/', 'stars'),
         ('About', root + 'about/', 'about'),

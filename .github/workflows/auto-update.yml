@@ -182,6 +182,13 @@ jobs:
         working-directory: .
         run: python scripts/build_rag_corpus.py
 
+      - name: Build literature search index
+        working-directory: .
+        run: |
+          rm -rf /tmp/bt-data
+          git clone --depth 1 https://github.com/haonL-7/bioTriage-data.git /tmp/bt-data
+          python scripts/build_search_index.py --data /tmp/bt-data
+
       - name: Publish corpus with the site
         working-directory: .
         run: |
