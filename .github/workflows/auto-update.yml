@@ -21,9 +21,13 @@ on:
   # 跳过爬取/AI评估/轻频道策展，不必等每日 18:37 UTC 的定时任务。
   push:
     branches: [ main ]
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
+      - '.dsh/**'
 
 concurrency:
-  group: pages
+  group: daily-update-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
