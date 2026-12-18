@@ -4,7 +4,11 @@
 """
 import json
 import os
+import sys
 import time
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "lightweight"))
+from design_tier import classify_design
 from collections import defaultdict
 from fastapi import Depends, FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
@@ -519,22 +523,29 @@ RAG_SYSTEM_PROMPT = """你是一个学术文献问答助手，服务于一个共
 5. 回答末尾用一行标注信息来源文献（作者 + 年份 + 期刊）。PMID/DOI 只在检索片段明确给出时才照抄，绝不编造。
 6. 回答要简洁、学术化；不要使用表情符号或多余的语气词。
 7. 每条引用都要标出它来自哪个频道（检索片段方括号内的领域字段）；不同频道/领域的结论不得拼接成一条因果链。
-8. 若检索片段只覆盖问题的一部分，明确指出缺口，不要用常识补全。"""
+8. 若检索片段只覆盖问题的一部分，明确指出缺口，不要用常识补全。
+9. 检索片段里的 "design L1a–L4" 是规则脚本按研究设计给出的强度层级（不是模型判断，unknown 表示无足够线索）；引用该文献时照抄这个层级即可，不要自己另定层级。"""
 
 
 def rag_answer(question: str, chunks: list, api_key: str | None = None) -> tuple:
     """调用 DeepSeek，基于检索片段生成带来源的答案。返回 (answer, sources)。"""
     context_lines = []
+    tiers = {}
     for i, doc in enumerate(chunks, 1):
         cite = doc.get("cite", "")
         passage = doc.get("passage", "")
+        tier = str(doc.get("confidence") or "")
+        if not tier:
+            tier, _cue = classify_design(str(doc.get("title") or ""), str(doc.get("abstract") or passage))
+        tiers[i] = tier
         ids = []
         if doc.get("pmid"):
             ids.append(f"PMID: {doc['pmid']}")
         if doc.get("doi"):
             ids.append(f"DOI: {doc['doi']}")
         id_str = (" | " + " | ".join(ids)) if ids else ""
-        meta = " | ".join(x for x in (doc.get("domain", ""), doc.get("evidence_level", "")) if x)
+        meta = " | ".join(x for x in (doc.get("domain", ""), doc.get("evidence_level", ""),
+                                      ("design " + tier if tier and tier != "unknown" else "")) if x)
         context_lines.append(f"[{i}] ({meta}) {cite}{id_str}\n    {passage[:1600]}")
     context = "\n\n".join(context_lines)
 
@@ -567,7 +578,11 @@ def rag_answer(question: str, chunks: list, api_key: str | None = None) -> tuple
             answer = f"AI 服务暂时不可用，请稍后重试。（错误：{e}）"
 
     sources = []
-    for doc in chunks:
+    for idx, doc in enumerate(chunks, 1):
+        tier = tiers.get(idx) or str(doc.get("confidence") or "")
+        cue = str(doc.get("confidence_cue") or "")
+        if not tier:
+            tier, cue = classify_design(str(doc.get("title") or ""), str(doc.get("abstract") or doc.get("passage") or ""))
         src = {
             "cite": doc.get("cite", ""),
             "title": doc.get("title", ""),
@@ -578,6 +593,8 @@ def rag_answer(question: str, chunks: list, api_key: str | None = None) -> tuple
             "significance": doc.get("significance", ""),
             "url": doc.get("url", ""),
             "quality": doc.get("quality", 0),
+            "confidence": tier,
+            "confidence_cue": cue,
         }
         if doc.get("pmid"):
             src["pmid"] = doc["pmid"]

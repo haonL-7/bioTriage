@@ -1326,8 +1326,9 @@ body, .top-bar, .sidebar, .side-item, .entry-card, .chip, .planning-note, .metho
             el.className = 'src';
             var html = '';
             var grade = s.evidence_level || s.significance || '';
+            var conf = (s.confidence && s.confidence !== 'unknown') ? s.confidence : '';
             if (s.domain) {
-                html += '<span class="src-dom">' + escHtml(s.domain) + (grade ? ' &middot; ' + escHtml(grade) : '') + '</span>';
+                html += '<span class="src-dom">' + escHtml(s.domain) + (grade ? ' &middot; ' + escHtml(grade) : '') + (conf ? ' &middot; ' + escHtml(conf) : '') + '</span>';
             }
             html += '<strong>' + escHtml(s.cite || s.title || '') + '</strong>';
             if (s.url) html += ' &middot; <a href="' + escHtml(s.url) + '" target="_blank" rel="noopener">Link</a>';

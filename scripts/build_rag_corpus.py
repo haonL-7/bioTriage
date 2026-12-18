@@ -11,8 +11,11 @@ import hashlib
 import json
 import os
 import re
+import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, 'lightweight'))
+from design_tier import classify_design
 SITE = os.path.join(ROOT, 'ai-news', '_site')
 OUT = os.path.join(ROOT, 'corpus')
 NOISE = re.compile(r'erratum|corrigendum|correction|retract|editorial|comment on|reply to|book review|in this issue', re.I)
@@ -77,6 +80,10 @@ def build(write=True, today=None):
         key = re.sub(r'\W+', '', title.lower())[:80] or hashlib.md5(title.encode('utf-8')).hexdigest()
         ingested = parse_date(previous.get(key)) or pub or today
         bonus = {'High': 15, 'Medium': 5, 'Low': -8}.get(str(row.get('significance')), 0)
+        conf_tier = str(row.get('confidence') or '')
+        conf_cue = str(row.get('confidence_cue') or '')
+        if not conf_tier:
+            conf_tier, conf_cue = classify_design(title, abstract)
         candidate = {
             'id': key, 'domain': domain, 'source': source, 'title': title, 'abstract': abstract,
             'authors': authors[:160],
@@ -84,6 +91,7 @@ def build(write=True, today=None):
             'journal': str(row.get('journal') or ''), 'doi': doi, 'pmid': pmid, 'url': url,
             'evidence_level': str(row.get('evidenceLevel') or ''),
             'significance': str(row.get('significance') or ''),
+            'confidence': conf_tier, 'confidence_cue': conf_cue,
             'year': pub.year if pub else None,
             'ingested_at': ingested.isoformat(), 'pool': pool_of(ingested, today),
         }
