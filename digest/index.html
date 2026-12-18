@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Literature Digest — bioTriage-Open</title>
+<link rel="icon" type="image/png" href="../assets/logo-mark.png">
+<link rel="stylesheet" href="../assets/nav.css">
+<script>(function(){try{var s=localStorage.getItem('bt-theme');var sys=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.dataset.theme=(s==='dark'||s==='light')?s:(sys?'dark':'light');}catch(e){}})();</script>
+<style>:root { --bg:#fff; --bg-alt:#f7f8fa; --ink:#16181c; --ink-md:#4a5058; --ink-xlt:#8a9199;
+  --border:#e3e6ea; --accent:#1a4d80; --max:820px; --serif: Georgia,'Times New Roman',serif;
+  --sans: -apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif; }
+:root[data-theme="dark"] { color-scheme: dark; --bg:#14161a; --bg-alt:#191c21; --ink:#e9e7e2;
+  --ink-md:#b8b5ae; --ink-xlt:#6e6b66; --border:#2a2e35; --accent:#9cc6ea; }
+* { box-sizing:border-box; margin:0; padding:0; }
+html.theme-anim, html.theme-anim * { transition: background-color .45s cubic-bezier(.4,0,.2,1),
+  color .45s cubic-bezier(.4,0,.2,1), border-color .45s cubic-bezier(.4,0,.2,1) !important; }
+body { font-family:var(--sans); background:var(--bg); color:var(--ink); line-height:1.65; font-size:15px; }
+a { color:var(--accent); text-decoration:none; }
+.top-bar { display:flex; justify-content:space-between; align-items:center; gap:12px;
+  padding:10px 20px; border-bottom:1px solid var(--border); font-size:13px; }
+.tb-brand { display:flex; align-items:center; gap:10px; color:var(--ink-md); }
+.mini-logo { font-family:var(--serif); font-size:15px; color:var(--ink); }
+.mini-logo em { font-style:normal; color:var(--accent); }
+.wrap { max-width:var(--max); margin:0 auto; padding:32px 20px 60px; }
+h1 { font-family:var(--serif); font-size:26px; font-weight:400; margin-bottom:6px; }
+.lede { color:var(--ink-md); font-size:14px; margin-bottom:4px; }
+.meta { color:var(--ink-xlt); font-size:12px; margin-bottom:28px; }
+.ch { font-family:var(--sans); font-size:12px; letter-spacing:.6px; text-transform:uppercase;
+  color:var(--ink-xlt); border-top:1px solid var(--border); padding-top:14px; margin:28px 0 12px; }
+.item { padding:14px 0; border-bottom:1px solid var(--border); }
+.item h3 { font-family:var(--serif); font-size:15px; font-weight:400; line-height:1.45; margin-bottom:4px; }
+.item h3 a { color:var(--ink); }
+.item h3 a:hover { color:var(--accent); }
+.row { display:flex; gap:10px; align-items:center; font-size:11.5px; color:var(--ink-xlt); margin-bottom:4px; }
+.sig { padding:1px 7px; border-radius:2px; font-size:10px; text-transform:uppercase; letter-spacing:.4px; }
+.sig-high { background:#e8f5e9; color:#1a6b3c; } .sig-medium { background:#f2f3f5; color:#4a5058; }
+.sig-low { background:#faf1f1; color:#a09090; }
+.sum { font-size:13px; color:var(--ink-md); }
+.theme-btn, .nav-link { font-family:var(--sans); font-size:12px; color:var(--ink-xlt);
+  background:transparent; border:1px solid var(--border); border-radius:999px; padding:4px 10px; cursor:pointer; }
+footer { border-top:1px solid var(--border); color:var(--ink-xlt); font-size:11.5px; text-align:center;
+  padding:22px 20px; }
+.empty { color:var(--ink-xlt); font-size:13px; padding:20px 0; }
+.layout { display: flex; align-items: flex-start; max-width: 1100px; margin: 0 auto; }
+.sidebar { position: sticky; top: 60px; width: 200px; flex: 0 0 200px; padding: 28px 12px 28px 20px; }
+.side-nav { display: flex; flex-direction: column; gap: 2px; }
+.side-label { font-size: 10.5px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--ink-xlt); padding: 0 10px 8px; }
+.side-item { display: block; padding: 8px 10px; border-radius: 4px; font-size: 13px; color: var(--ink-md); }
+.side-item:hover { background: var(--bg-alt); color: var(--ink); }
+.side-item.is-active { background: var(--accent); color: #fff; }
+.page { flex: 1; min-width: 0; }
+@media (max-width: 900px) {
+  .layout { display: block; }
+  .sidebar { position: static; width: 100%; flex: none; padding: 16px 20px 0; }
+}
+
+.brand-mark {
+    width: 24px; height: 24px; border-radius: 6px;
+    object-fit: cover; display: inline-block; vertical-align: -6px;
+    margin-right: 8px; box-shadow: 0 1px 3px rgba(0,0,0,.18);
+}
+.item { position: relative; padding-right: 36px; }
+.star-btn {
+  position: absolute; top: 12px; right: 0; width: 28px; height: 28px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; line-height: 1; cursor: pointer;
+  color: var(--ink-xlt); background: transparent;
+  border: 1px solid var(--border); border-radius: 50%;
+  transition: color .2s, border-color .2s, background-color .2s;
+}
+.star-btn:hover { color: #b08d2f; border-color: #b08d2f; }
+.star-btn.is-on { color: #b08d2f; border-color: #b08d2f; background: rgba(176,141,47,.08); }
+.csv-btn { margin-left: 10px; font: inherit; font-size: 12px; padding: 3px 10px;
+  border: 1px solid var(--border); border-radius: 999px; background: transparent;
+  color: var(--ink-xlt); cursor: pointer; }
+.csv-btn:hover { color: var(--accent); border-color: var(--accent); }
+@media (max-width:640px) { h1 { font-size:21px; } }
+.digest-ctl { display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin:20px 0 10px;
+  padding:14px 16px; border:1px solid var(--border); border-radius:10px; background:var(--bg-alt); }
+.digest-ctl label { font-size:12.5px; color:var(--ink-md); }
+#dayRange { flex:1 1 220px; accent-color:var(--accent); cursor:pointer; }
+#dayOut { font-variant-numeric:tabular-nums; font-size:13px; color:var(--ink); min-width:70px; }
+.digest-count { font-size:12px; color:var(--ink-xlt); margin-left:auto; }
+</style>
+<link rel="stylesheet" href="../assets/page-transition.css">
+<link rel="stylesheet" href="../assets/press.css">
+</head>
+<body>
+<nav class="top-bar">
+  <span class="tb-brand"><a href="../"><img class="brand-mark" src="../assets/logo-mark.png" alt="bioTriage" width="24" height="24"><span class="mini-logo">bioTriage<em>-Open</em></span></a><span>Cut through the noise. Anchor in evidence.</span></span>
+  <span style="display:flex;gap:8px;align-items:center">
+    <button id="theme-toggle" class="theme-btn" type="button" aria-label="Theme">&#9680;</button>
+    <a class="nav-link" href="../">Home</a>
+    <a class="nav-link" href="../digest/">Digest</a>
+    <a class="nav-link" href="mailto:haon.liu@outlook.com">Contact</a>
+  </span>
+</nav>
+<div class="layout">
+<aside class="sidebar"><nav class="side-nav">
+<span class="side-label">Navigate</span>
+<a class="side-item" href="../">Home</a>
+<a class="side-item is-active" href="../digest/">Literature Digest</a>
+<a class="side-item" href="../ms1/">Methodology</a>
+<a class="side-item" href="../account/">My Stars</a>
+<a class="side-item" href="../about/">About</a>
+<a class="side-item" href="mailto:haon.liu@outlook.com">Contact</a>
+</nav></aside>
+<div class="page">
+<div class="wrap">
+  <h1>Literature Digest</h1>
+  <p class="lede">Every channel in one list. Slide the window from 1 to 7 days.</p>
+  <div class="digest-ctl">
+    <label for="dayRange">Window</label>
+    <input id="dayRange" type="range" min="1" max="7" step="1" value="7">
+    <output id="dayOut">7 days</output>
+    <span class="digest-count" id="digestCount"></span>
+  </div>
+  <p class="meta">window: 1&ndash;7 days &middot; newest paper: 2026-12-17 &middot; generated 2026-12-18 <button id="csvBtn" class="csv-btn" type="button">Export CSV</button></p>
+  <div id="digestBody"><p class="empty">Loading&hellip;</p></div>
+
+</div>
+</div>
+</div>
+<footer>&copy; 2026 bioTriage-Open &middot; Independent project &middot; AI-curated summaries; verify before citing.</footer>
+<script>
+(function () {
+  var DATA = {"today": "2026-12-18", "papers": [{"c": "Systems Biology & Network Analysis", "d": "2026-12-17", "s": "Medium", "j": "Molecular therapy. Oncology", "t": "XPO1 as a druggable target in adult T-cell leukemia: systems biology links NFκB activity, tumor clonality, and long-term survival.", "u": "https://doi.org/10.1016%2Fj.omton.2026.201374", "m": "This study uses multi-omics data from three independent ATL patient cohorts plus in vitro validation to show that the nuclear export protein XPO1 is overexpressed and differentially spliced in acute adult T-cell leukemia, where it sits at the center of a pro-proliferative gene module linked to NFκB activity, tumor clon", "k": "10.1016/j.omton.2026.201374", "doi": "10.1016/j.omton.2026.201374"}, {"c": "Systems Biology & Network Analysis", "d": "2026-12-16", "s": "Medium", "j": "eLife", "t": "A surviving beta cell subpopulation enriched in patients with T1D.", "u": "https://doi.org/10.7554%2FeLife.112006", "m": "Using gene regulatory network-based clustering of existing islet scRNA-seq data from cadaveric donors, the authors identified a distinct subpopulation of beta cells that persists in patients with established type 1 diabetes. This surviving subpopulation is enriched in T1D donors and may represent cells that escape auto", "k": "10.7554/eLife.112006", "doi": "10.7554/eLife.112006"}, {"c": "Systems Biology & Network Analysis", "d": "2026-12-16", "s": "Medium", "j": "Cell systems", "t": "Multi-omics-constrained kinetic models quantify pathway rewiring and predict metabolic vulnerabilities in BRCA1-deficient ovarian cancer.", "u": "https://doi.org/10.1016%2Fj.cels.2026.101781", "m": "The authors built near-genome-scale kinetic metabolic models for isogenic BRCA1 wild-type and BRCA1-mutant ovarian cancer cells, constrained by multi-omics data and covering over 2,100 reactions. Using these ensembles, they simulated nutrient, metabolite, and enzyme perturbations with uncertainty quantification and ide", "k": "10.1016/j.cels.2026.101781", "doi": "10.1016/j.cels.2026.101781"}, {"c": "Single-Cell & Spatial Omics", "d": "2026-12-16", "s": "Medium", "j": "Cell systems", "t": "Categorization and analysis of 16 computational methods for estimating cell potency from single-cell RNA-seq data.", "u": "https://doi.org/10.1016%2Fj.cels.2026.101762", "m": "This review categorizes 16 computational methods for estimating cell potency (differentiation potential) from static single-cell RNA-seq data into average-based, entropy-based, and knowledge-based approaches. The authors compare these methods under a unified mathematical framework, highlighting how differing assumption", "k": "10.1016/j.cels.2026.101762", "doi": "10.1016/j.cels.2026.101762"}, {"c": "Biological Databases & Knowledge Graphs", "d": "2026-12-16", "s": "Medium", "j": "Cell systems", "t": "Multi-omics-constrained kinetic models quantify pathway rewiring and predict metabolic vulnerabilities in BRCA1-deficient ovarian cancer.", "u": "https://doi.org/10.1016%2Fj.cels.2026.101781", "m": "The authors built near-genome-scale kinetic metabolic models (over 2,100 reactions) constrained by multi-omics data for isogenic BRCA1 wild-type and BRCA1-mutant ovarian cancer cells. These ensembles enabled uncertainty-quantified simulations of nutrient, metabolite, and enzyme perturbations, revealing pathway rewiring", "k": "10.1016/j.cels.2026.101781", "doi": "10.1016/j.cels.2026.101781"}, {"c": "AI-Driven Drug Discovery", "d": "2026-12-16", "s": "Low", "j": "RSC advances", "t": "Toxicological profiling of widely used insecticides (BHC, fenthion oxon, permethrin, deltamethrin, dichlorvos, propoxur, and fenitrothion): an assessment of carbamates, pyrethroids, organochlorines, and organophosphates.", "u": "https://doi.org/10.1039%2Fd6ra07969e", "m": "This study profiles the physicochemical and electronic properties of seven widely used insecticides spanning carbamate, pyrethroid, organochlorine, and organophosphate classes, including the fenthion degradation product fenthion oxon. The work aims to characterize these compounds' toxicological and environmental behavi", "k": "10.1039/d6ra07969e", "doi": "10.1039/d6ra07969e"}, {"c": "Systems Biology & Network Analysis", "d": "2026-12-15", "s": "High", "j": "Proceedings of the National Academy of Sciences of the United States of America", "t": "Metabolic network modeling of heterotrophic bacteria for ocean biogeochemistry.", "u": "https://doi.org/10.1073%2Fpnas.2600085123", "m": "This paper introduces a multiscale modeling framework that links ocean biogeochemical conditions and dissolved organic matter supply to genome-scale metabolic models of marine heterotrophic bacteria via a bidirectional metabolic translator. The approach aims to better represent bacterial carbon routing (growth, respira", "k": "10.1073/pnas.2600085123", "doi": "10.1073/pnas.2600085123"}, {"c": "Machine Learning for Biological Data", "d": "2026-12-15", "s": "Medium", "j": "NPJ systems biology and applications", "t": "SOORENA: Self-lOOp containing or autoREgulatory Nodes in biological network Analysis.", "u": "https://doi.org/10.1038%2Fs41540-026-00862-5", "m": "SOORENA is a searchable database and two-stage transformer-based literature-mining pipeline that detects and classifies protein autoregulation events from PubMed abstracts. Trained on 1,332 experimentally validated abstracts, the models achieved 96.0% accuracy and 97.8% precision in the first stage on held-out test set", "k": "10.1038/s41540-026-00862-5", "doi": "10.1038/s41540-026-00862-5"}, {"c": "AI-Driven Drug Discovery", "d": "2026-12-15", "s": "Medium", "j": "Experimental hematology & oncology", "t": "Advanced strategies for disease modelling and therapeutic discovery in acute myeloid leukaemia.", "u": "https://doi.org/10.1186%2Fs40164-026-00873-2", "m": "This review discusses how bioengineering advances—such as 3D cultures, organoids, and microfluidic bone marrow-on-chip systems—can better model the acute myeloid leukaemia bone marrow niche than traditional 2D cultures or animal models. It emphasizes the role of the niche in supporting therapy-resistant leukaemic stem ", "k": "10.1186/s40164-026-00873-2", "doi": "10.1186/s40164-026-00873-2"}, {"c": "Computational Genomics & Epigenomics", "d": "2026-12-15", "s": "Low", "j": "Medeniyet medical journal", "t": "Clinicopathological Features and Molecular Characterization of POLE Variants in Endometrial Cancer with Identification of Novel Alterations.", "u": "https://doi.org/10.4274%2FMMJ.galenos.2026.75460", "m": "This single-center study characterizes the clinicopathological features and prognosis of POLE-mutated endometrial cancer and uses bioinformatic analyses to identify novel POLE variants. It adds to the growing evidence on POLE as a molecular classifier and potential prognostic marker in endometrial cancer.", "k": "10.4274/MMJ.galenos.2026.75460", "doi": "10.4274/MMJ.galenos.2026.75460"}, {"c": "AI-Driven Drug Discovery", "d": "2026-12-14", "s": "Medium", "j": "Journal of cheminformatics", "t": "Pgfs++: molecular property improvement under synthesis and diversity constraints.", "u": "https://doi.org/10.1186%2Fs13321-026-01353-9", "m": "This paper introduces PGFS++, an improved synthesis-aware reinforcement learning method for molecular optimization that addresses limitations in the original PGFS approach. By replacing indirect reactant embedding prediction with more direct representations of reaction templates and second reactants, the method enables", "k": "10.1186/s13321-026-01353-9", "doi": "10.1186/s13321-026-01353-9"}, {"c": "AI-Driven Drug Discovery", "d": "2026-12-14", "s": "Medium", "j": "Journal of chemical information and modeling", "t": "Allostery in Protein-Nucleic Acid Complexes: Computational Approaches and Opportunities for Drug Discovery.", "u": "https://doi.org/10.1021%2Facs.jcim.6c03361", "m": "This review surveys computational approaches for studying allosteric regulation in protein-nucleic acid complexes, a less-explored area compared to protein-only allostery. It covers methods such as elastic network models and graph-theoretic analyses, and discusses opportunities for targeting these complexes in drug dis", "k": "10.1021/acs.jcim.6c03361", "doi": "10.1021/acs.jcim.6c03361"}, {"c": "AI-Driven Drug Discovery", "d": "2026-12-14", "s": "Medium", "j": "Journal of chemical information and modeling", "t": "Multiscale Topological Transcriptomic Analysis for Alzheimer's Disease Drug Repurposing.", "u": "https://doi.org/10.1021%2Facs.jcim.6c03396", "m": "The authors present a computational drug-repurposing framework for Alzheimer's disease that combines transcriptomic analysis of eight independent AD datasets with protein-protein interaction network construction, multiscale topological characterization, machine learning, and structure-based evaluation. The approach aim", "k": "10.1021/acs.jcim.6c03396", "doi": "10.1021/acs.jcim.6c03396"}, {"c": "Structural Bioinformatics & Protein Science", "d": "2026-12-14", "s": "Low", "j": "RSC advances", "t": "Tetrazolo[1,5-α]quinoline Schiff base derivatives as potential dual-acting antidiabetic and anti-Alzheimer's agents: in vitro and computational studies.", "u": "https://doi.org/10.1039%2Fd6ra08113d", "m": "This study synthesized a series of tetrazolo[1,5-α]quinoline Schiff base derivatives and evaluated their inhibitory activity against acetylcholinesterase, butyrylcholinesterase, α-amylase, and α-glycosidase, alongside antioxidant capacity assays. Compound 4 showed the strongest AChE inhibition (IC50 = 0.32 µM) and comp", "k": "10.1039/d6ra08113d", "doi": "10.1039/d6ra08113d"}, {"c": "AI-Driven Drug Discovery", "d": "2026-12-14", "s": "Low", "j": "RSC advances", "t": "Tetrazolo[1,5-α]quinoline Schiff base derivatives as potential dual-acting antidiabetic and anti-Alzheimer's agents: in vitro and computational studies.", "u": "https://doi.org/10.1039%2Fd6ra08113d", "m": "The authors synthesized a series of tetrazolo[1,5-α]quinoline Schiff base derivatives and screened them for dual activity against enzymes relevant to diabetes (α-amylase, α-glycosidase) and Alzheimer's disease (acetylcholinesterase, butyrylcholinesterase), alongside antioxidant capacity assays. Compound 4 showed the st", "k": "10.1039/d6ra08113d", "doi": "10.1039/d6ra08113d"}, {"c": "Computational Genomics & Epigenomics", "d": "2026-12-12", "s": "Medium", "j": "Molecular genetics and genomics : MGG", "t": "Integrative functional annotation of GWAS-identified variants highlights NOD1/2 signaling as an enriched pathway in leprosy susceptibility.", "u": "https://doi.org/10.1007%2Fs00438-026-02550-9", "m": "This study integrates functional annotation of 56 genome-wide significant leprosy-associated variants from eight GWAS, most of which are non-coding, to interpret their regulatory and pathway-level effects. The analysis highlights NOD1/2 signaling as an enriched pathway in leprosy susceptibility, providing a functional ", "k": "10.1007/s00438-026-02550-9", "doi": "10.1007/s00438-026-02550-9"}, {"c": "Structural Bioinformatics & Protein Science", "d": "2026-12-12", "s": "Medium", "j": "Infection, genetics and evolution : journal of molecular epidemiology and evolutionary genetics in infectious diseases", "t": "Structural and evolutionary profiling of PBP2B missense variants associated with β-lactam resistance in Streptococcus pneumoniae.", "u": "https://doi.org/10.1016%2Fj.meegid.2026.106073", "m": "This study profiles missense variants in the penicillin-binding protein PBP2B of Streptococcus pneumoniae, linking substitutions near the catalytic pocket to altered β-lactam binding and more distant substitutions to potential effects on enzyme stability or fitness. By integrating structural and evolutionary analyses a", "k": "10.1016/j.meegid.2026.106073", "doi": "10.1016/j.meegid.2026.106073"}, {"c": "Machine Learning for Biological Data", "d": "2026-12-12", "s": "Medium", "j": "Clinica chimica acta; international journal of clinical chemistry", "t": "Explainable AI-guided reflex immunosubtraction for serum protein electrophoresis: Development and prospective validation.", "u": "https://doi.org/10.1016%2Fj.cca.2026.123028", "m": "This study develops and prospectively validates an explainable AI decision-support tool to classify serum protein electrophoresis electropherograms and flag those requiring reflex immunosubtraction. Given that most SPE results are negative, the tool aims to reduce subjective, labor-intensive manual interpretation in hi", "k": "10.1016/j.cca.2026.123028", "doi": "10.1016/j.cca.2026.123028"}, {"c": "Machine Learning for Biological Data", "d": "2026-12-12", "s": "Medium", "j": "GigaScience", "t": "PanVariants: Best Practice for Pangenome-based Variant Calling Pipeline and Framework.", "u": "https://doi.org/10.1093%2Fgigascience%2Fgiag105", "m": "PanVariants is a new pangenome-based variant calling pipeline that detects both known variants stored in the graph and novel variants not present in the reference, addressing a key limitation of existing pangenome-aware callers. The authors benchmarked it against linear alignment (BWA+GATK/Manta) and existing pangenome", "k": "10.1093/gigascience/giag105", "doi": "10.1093/gigascience/giag105"}, {"c": "Machine Learning for Biological Data", "d": "2026-12-12", "s": "Medium", "j": "STAR protocols", "t": "Protocol for constructing a large language model benchmark from human aging omics and clinical data.", "u": "https://doi.org/10.1016%2Fj.xpro.2026.105061", "m": "This protocol describes how to build LongevityBench, a benchmark for evaluating large language models on human aging data rather than text alone. It outlines steps for curating clinical, methylation, transcriptomic, proteomic, and genetic datasets, partitioning them on biologically meaningful units, generating source-d", "k": "10.1016/j.xpro.2026.105061", "doi": "10.1016/j.xpro.2026.105061"}, {"c": "Single-Cell & Spatial Omics", "d": "2026-12-12", "s": "Medium", "j": "Protein & cell", "t": "CardioVerse: An AI-Assisted Integrative Cardiac Multi-Omics Database.", "u": "https://doi.org/10.1093%2Fprocel%2Fpwag086", "m": "CardioVerse is an AI-assisted database that integrates eight cardiac multi-omics modalities—including single-cell and bulk RNA-seq, spatial transcriptomics, ChIP-seq, ATAC-seq, proteomics, and metabolomics—across four species into a single platform. It enables unified exploration and analysis of cardiac regulatory prog", "k": "10.1093/procel/pwag086", "doi": "10.1093/procel/pwag086"}, {"c": "Structural Bioinformatics & Protein Science", "d": "2026-12-12", "s": "Low", "j": "Plant physiology and biochemistry : PPB", "t": "Grapevine CYP734A13 and CYP734A15 inactivate brassinosteroids with distinct organ-specific preferences.", "u": "https://doi.org/10.1016%2Fj.plaphy.2026.112073", "m": "This study characterizes CYP734A13, a second grapevine cytochrome P450 homolog alongside the previously identified CYP734A15, showing both enzymes inactivate brassinosteroid hormones but with distinct organ-specific expression preferences. Sequence alignment and structure prediction support their conserved BR-inactivat", "k": "10.1016/j.plaphy.2026.112073", "doi": "10.1016/j.plaphy.2026.112073"}]};
+  var range = document.getElementById('dayRange');
+  var out = document.getElementById('dayOut');
+  var count = document.getElementById('digestCount');
+  var host = document.getElementById('digestBody');
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function cutoff(days) {
+    var d = new Date(DATA.today + 'T00:00:00Z');
+    d.setUTCDate(d.getUTCDate() - (days - 1));
+    return d.toISOString().slice(0, 10);
+  }
+  function itemHtml(p) {
+    var sig = String(p.s || 'Medium');
+    return '<article class="item" data-channel="' + esc(p.c) + '" data-date="' + esc(p.d) + '">' +
+      '<div class="row"><span class="sig sig-' + sig.toLowerCase() + '">' + esc(sig) + '</span>' +
+      '<span>' + esc(p.j) + '</span><span>' + esc(p.d) + '</span></div>' +
+      '<h3><a href="' + esc(p.u) + '" target="_blank" rel="noopener">' + esc(p.t) + '</a></h3>' +
+      '<p class="sum">' + esc(p.m) + '</p>' +
+      '<button class="star-btn" type="button" aria-pressed="false" data-key="' + esc(p.k) +
+      '" data-doi="' + esc(p.doi) + '" data-title="' + esc(p.t) + '" data-url="' + esc(p.u) +
+      '" data-channel="' + esc(p.c) + '" title="Star">&#9734;</button></article>';
+  }
+  function render() {
+    var days = parseInt(range.value, 10) || 7;
+    var from = cutoff(days);
+    out.textContent = days + (days === 1 ? ' day' : ' days');
+    var sel = DATA.papers.filter(function (p) { return p.d >= from && p.d <= DATA.today; });
+    if (!sel.length) {
+      host.innerHTML = '<p class="empty">No papers in this window.</p>';
+      count.textContent = '0 papers';
+      return;
+    }
+    var groups = [], idx = {};
+    for (var i = 0; i < sel.length; i++) {
+      var p = sel[i];
+      if (idx[p.c] === undefined) { idx[p.c] = groups.length; groups.push({ c: p.c, items: [] }); }
+      groups[idx[p.c]].items.push(p);
+    }
+    var html = '';
+    for (var g = 0; g < groups.length; g++) {
+      html += '<div class="ch">' + esc(groups[g].c) + '</div>';
+      for (var k = 0; k < groups[g].items.length; k++) html += itemHtml(groups[g].items[k]);
+    }
+    host.innerHTML = html;
+    count.textContent = sel.length + ' papers · ' + groups.length + ' channels';
+  }
+  range.addEventListener('input', render);
+  render();
+})();
+</script>
+<script>
+(function () {
+  var API_BASE = 'https://1477715351-0lu4gk6z6i.ap-chengdu.tencentscf.com';
+  var TOKEN_KEY = 'bt_token';
+  var ids = {};
+  function token() { try { return window.localStorage.getItem(TOKEN_KEY) || ''; } catch (e) { return ''; } }
+  function norm(v) { return String(v == null ? '' : v).trim().toLowerCase(); }
+  function paint(btn, on) { btn.textContent = on ? '★' : '☆'; btn.setAttribute('aria-pressed', on ? 'true' : 'false'); btn.classList.toggle('is-on', on); }
+  function buttonKey(btn) { return norm(btn.getAttribute('data-key')); }
+  function loadStars() {
+    var t = token(); if (!t) { return; }
+    fetch(API_BASE + '/api/me/stars', { headers: { 'Authorization': 'Bearer ' + t, 'Accept': 'application/json' } })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) {
+        var items = (data && data.items) || [];
+        items.forEach(function (it) { ids[norm(it.doi || it.title)] = it.id; });
+        Array.prototype.forEach.call(document.querySelectorAll('.star-btn'), function (b) { if (ids[buttonKey(b)]) { paint(b, true); } });
+      }).catch(function () {});
+  }
+  document.addEventListener('click', function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest('.star-btn') : null;
+    if (!btn) { return; }
+    var t = token(); if (!t) { window.location.href = '../account/'; return; }
+    var key = buttonKey(btn);
+    var headers = { 'Authorization': 'Bearer ' + t, 'Accept': 'application/json' };
+    if (ids[key]) {
+      fetch(API_BASE + '/api/me/stars/' + ids[key], { method: 'DELETE', headers: headers })
+        .then(function (r) { if (r.ok || r.status === 204) { delete ids[key]; paint(btn, false); } }).catch(function () {});
+      return;
+    }
+    var body = { kind: 'paper', doi: btn.getAttribute('data-doi') || null, title: btn.getAttribute('data-title') || null,
+      payload: { url: btn.getAttribute('data-url') || '', channel: btn.getAttribute('data-channel') || '' } };
+    fetch(API_BASE + '/api/me/stars', { method: 'POST', headers: Object.assign({ 'Content-Type': 'application/json' }, headers), body: JSON.stringify(body) })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) { var item = d && d.item; if (item && item.id) { ids[key] = item.id; paint(btn, true); } }).catch(function () {});
+  });
+  loadStars();
+})();
+</script>
+<script>
+(function () {
+  var btn = document.getElementById('csvBtn');
+  if (!btn) { return; }
+  function cell(v) { return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; }
+  btn.addEventListener('click', function () {
+    var rows = [['title', 'journal', 'date', 'significance', 'channel', 'url']];
+    var nodes = document.querySelectorAll('.item');
+    for (var i = 0; i < nodes.length; i++) {
+      var n = nodes[i], a = n.querySelector('h3 a'), meta = n.querySelector('.row');
+      var spans = meta ? meta.querySelectorAll('span') : [];
+      var ch = n.getAttribute('data-channel') || '';
+      rows.push([a ? a.textContent : '', spans[1] ? spans[1].textContent : '', spans[2] ? spans[2].textContent : '',
+                 spans[0] ? spans[0].textContent : '', ch, a ? a.href : '']);
+    }
+    var csv = rows.map(function (r) { return r.map(cell).join(','); }).join('
+');
+    var blob = new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8' });
+    var url = URL.createObjectURL(blob), link = document.createElement('a');
+    link.href = url; link.download = document.title.replace(/[\/:*?"<>|]/g, '-') + '.csv';
+    document.body.appendChild(link); link.click(); document.body.removeChild(link); URL.revokeObjectURL(url);
+  });
+})();
+</script>
+<script>
+(function () {
+  var btn = document.getElementById('theme-toggle');
+  if (!btn) { return; }
+  var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  var ICONS = { light: '\u2600', dark: '\u263e', auto: '\u25d0' };
+  function stored() { try { var v = localStorage.getItem('bt-theme'); return (v === 'dark' || v === 'light') ? v : 'auto'; } catch (e) { return 'auto'; } }
+  function resolve(m) { return (m === 'dark' || m === 'light') ? m : ((mq && mq.matches) ? 'dark' : 'light'); }
+  function paint(mode, soft) {
+    var root = document.documentElement;
+    if (soft) { root.classList.add('theme-anim'); window.setTimeout(function () { root.classList.remove('theme-anim'); }, 620); }
+    root.dataset.theme = resolve(mode);
+    btn.textContent = ICONS[mode] || ICONS.auto;
+  }
+  btn.addEventListener('click', function () {
+    var order = ['light', 'dark', 'auto'];
+    var next = order[(order.indexOf(stored()) + 1) % order.length];
+    try { if (next === 'auto') { localStorage.removeItem('bt-theme'); } else { localStorage.setItem('bt-theme', next); } } catch (e) {}
+    paint(next, true);
+  });
+  if (mq && mq.addEventListener) { mq.addEventListener('change', function () { if (stored() === 'auto') { paint('auto', true); } }); }
+  paint(stored());
+})();
+</script>
+<script src="../assets/theme-wipe.js" defer></script>
+<script src="../assets/shared-transition.js" defer></script>
+<script src="../assets/press.js" defer></script>
+</body>
+</html>
