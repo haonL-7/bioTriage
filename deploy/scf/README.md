@@ -112,6 +112,8 @@ unzip -l dist/scf-biotriage-py310.zip | head -30
 | `DATABASE_URL` | **是**（生产必须 Postgres） | `sqlite:///./biotriage.db` | accounts/db.py:25 | 云函数没有持久磁盘，见第 5 节；写成 `postgresql://user:pass@host:5432/db` 即可，代码会自动改成 `postgresql+psycopg2://` |
 | `ORCID_CLIENT_ID` | **是** | 空 | accounts/orcid.py:21 | ORCID 开发者后台的 Client ID |
 | `ORCID_CLIENT_SECRET` | **是** | 空 | accounts/orcid.py:25 | 同上，Secret 只显示一次 |
+| `GITHUB_CLIENT_ID` | 仅在启用 GitHub 登录时必填 | 空 | accounts/github.py | GitHub OAuth App 的 Client ID |
+| `GITHUB_CLIENT_SECRET` | 仅在启用 GitHub 登录时必填 | 空 | accounts/github.py | 同上 Secret |
 | `ORCID_BASE_URL` | 建议显式设 | `https://sandbox.orcid.org` | accounts/orcid.py:17 | **生产必须设 `https://orcid.org`**，否则会用沙箱（沙箱 iD 与生产不互通） |
 | `APP_BASE_URL` | **是** | 空 | accounts/router.py:113、accounts/session.py:80 | 必须是函数公网域名 `https://1477715351-0lu4gk6z6i.ap-chengdu.tencentscf.com`；决定 `redirect_uri` 与 cookie 的 `Secure` |
 | `SESSION_SECRET` | **是** | 进程内随机密钥 | accounts/session.py:32 | 缺失时每次冷启动/每个实例密钥都不同 → 用户登录态随机失效 |
@@ -127,6 +129,11 @@ unzip -l dist/scf-biotriage-py310.zip | head -30
 
 另需在 ORCID 开发者后台把 Redirect URI 登记为 `APP_BASE_URL + /api/auth/callback`
 （本函数即 `https://1477715351-0lu4gk6z6i.ap-chengdu.tencentscf.com/api/auth/callback`），逐字符匹配。
+
+GitHub 登录需要单独建一个 **OAuth App**（Settings → Developer settings → OAuth Apps），
+Authorization callback URL 填 `APP_BASE_URL + /api/auth/github/callback`，并把
+`GITHUB_CLIENT_ID` / `GITHUB_CLIENT_SECRET` 配到函数环境变量；未配置时
+`/api/auth/github/login` 返回 503 且 `configured:false`，不影响 ORCID 登录。
 
 ---
 

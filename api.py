@@ -8,7 +8,11 @@ import sys
 import time
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "lightweight"))
-from design_tier import classify_design
+try:
+    from design_tier import classify_design
+except Exception:  # 部署包缺 lightweight/ 时不能让整个函数起不来
+    def classify_design(title, abstract=""):
+        return "unknown", ""
 from collections import defaultdict
 from fastapi import Depends, FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
