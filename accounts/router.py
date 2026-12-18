@@ -17,7 +17,7 @@ from pydantic import BaseModel
 from sqlalchemy import func, select, update
 from sqlalchemy.orm import Session
 
-from . import orcid, session
+from . import github as github_oauth, orcid, session
 from .db import account_db_status, ensure_schema, get_db
 from .models import AuthToken, Evaluation, Star, UsageCounter, User, utcnow
 
@@ -197,6 +197,13 @@ def _redirect_uri(request: Request) -> str:
     return str(request.base_url).rstrip("/") + "/api/auth/callback"
 
 
+def _github_redirect_uri(request: Request) -> str:
+    base = (os.getenv("APP_BASE_URL") or "").strip().rstrip("/")
+    if base:
+        return f"{base}/api/auth/github/callback"
+    return str(request.base_url).rstrip("/") + "/api/auth/github/callback"
+
+
 def _unauthorized(invalid_token: bool = False) -> JSONResponse:
     if not invalid_token:
         return JSONResponse(status_code=401, content={"detail": "未登录", "authenticated": False})
@@ -255,8 +262,12 @@ DB_DOWN_NEEDS_WRITE = "账户数据库暂不可用，暂时无法完成该操作
 
 
 def _public_user(user: User) -> dict:
+    uid = str(user.orcid_id or "")
+    is_github = uid.startswith("github:")
     return {
-        "orcid_id": user.orcid_id,
+        "orcid_id": uid,
+        "provider": "github" if is_github else "orcid",
+        "provider_id": uid.split(":", 1)[1] if is_github else uid,
         "name": user.name or "",
         "created_at": user.created_at.isoformat() if user.created_at else None,
     }
@@ -401,6 +412,100 @@ async def auth_callback(
         started = time.perf_counter()
         if pages:
             # 账户页在 GitHub Pages（跨站），cookie 会被浏览器当第三方 cookie 拦掉，改用 Bearer token
+            token = _issue_token(db, user.orcid_id)
+            response = RedirectResponse(f"{_pages_account_url()}#t={token}", status_code=302)
+        else:
+            response = RedirectResponse("/account", status_code=302)
+            session.set_session_cookie(response, session.create_session_token(user.orcid_id))
+        _log_auth_step(step, True, started)
+
+        step = "redirect"
+        started = time.perf_counter()
+        for cookie_name in (session.STATE_COOKIE_NAME, session.STATE_COOKIE_ALIAS):
+            response.delete_cookie(cookie_name, path="/")
+        _log_auth_step(step, True, started)
+        return response
+    except Exception as exc:  # noqa: BLE001 - 任何异常都必须变成可读响应
+        return _callback_failure(step, exc)
+
+
+@router.get("/auth/github/login")
+async def auth_github_login(request: Request, mode: str | None = None):
+    """GitHub OAuth 登录入口；mode=pages 时回调改发 Bearer token（与 ORCID 相同）。"""
+    state = session.create_state((mode or "").strip().lower() or None)
+    try:
+        authorize_url = github_oauth.build_authorize_url(state, _github_redirect_uri(request))
+    except github_oauth.GithubError as exc:
+        return JSONResponse(status_code=503, content={"detail": str(exc), "configured": False})
+
+    response = RedirectResponse(authorize_url, status_code=302)
+    for cookie_name in (session.STATE_COOKIE_NAME, session.STATE_COOKIE_ALIAS):
+        response.set_cookie(
+            cookie_name,
+            state,
+            max_age=session.STATE_MAX_AGE,
+            path="/",
+            httponly=True,
+            samesite="lax",
+            secure=session.cookie_secure(),
+        )
+    return response
+
+
+@router.get("/auth/github/callback")
+async def auth_github_callback(
+    request: Request,
+    code: str | None = None,
+    state: str | None = None,
+    error: str | None = None,
+    db: Session = Depends(get_db),
+):
+    expected = request.cookies.get(session.STATE_COOKIE_NAME) or request.cookies.get(session.STATE_COOKIE_ALIAS)
+    mode = session.read_state_mode(state)
+    cookie_ok = bool(state and expected and secrets.compare_digest(state, expected))
+    if not state or not (cookie_ok or mode):
+        return JSONResponse(status_code=400, content={"detail": "state 校验失败，请重新登录"})
+    pages = mode == PAGES_MODE
+    if error:
+        return JSONResponse(status_code=400, content={"detail": f"GitHub 授权失败：{error}"})
+    if not code:
+        return JSONResponse(status_code=400, content={"detail": "缺少 code 参数"})
+
+    step = "token"
+    started = time.perf_counter()
+    try:
+        profile = github_oauth.fake_profile()
+        if profile is None:
+            access_token = github_oauth.exchange_code(code, _github_redirect_uri(request))
+            _log_auth_step(step, True, started)
+            step = "userinfo"
+            started = time.perf_counter()
+            profile = github_oauth.fetch_profile(access_token)
+        _log_auth_step(step, True, started)
+
+        step = "db_upsert"
+        started = time.perf_counter()
+        if db is None or not ensure_schema():
+            raise RuntimeError("账户数据库不可用，无法写入用户")
+        try:
+            user = db.get(User, profile["identity"])
+            if user is None:
+                user = User(orcid_id=profile["identity"], name=profile.get("name") or "")
+                db.add(user)
+            elif profile.get("name"):
+                user.name = profile["name"]
+            db.commit()
+        except Exception as exc:  # 驱动原文可能含主机/库名/用户名，只暴露类名
+            raise RuntimeError(f"写入用户失败（{type(exc).__name__}）") from exc
+        _log_auth_step(step, True, started)
+
+        if _is_banned(user):
+            print("[auth] step=ban_check ok=0 banned=1")
+            return JSONResponse(status_code=403, content={"detail": "账号已被封禁", "auth": "banned"})
+
+        step = "session"
+        started = time.perf_counter()
+        if pages:
             token = _issue_token(db, user.orcid_id)
             response = RedirectResponse(f"{_pages_account_url()}#t={token}", status_code=302)
         else:
