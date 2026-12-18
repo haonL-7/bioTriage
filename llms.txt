@@ -1,0 +1,60 @@
+# bioTriage-Open
+
+> Evidence-graded life-sciences literature: 30,501 papers searchable in the browser —
+> the Aella biomedical subset plus this site's curated channels and gut evidence monitor —
+> with AI summaries, an importance rating (High/Medium/Low) and, where the abstract states
+> the design, a deterministic design-strength tier (L1a, L1b, L2, L3, L3.5, L4).
+
+bioTriage-Open is an independent, free, ad-free, tracker-free literature monitor.
+Grading rules are public in the MS1-MS3 methodology pages. Each paper is graded with an
+explicit rubric; only the importance rating is a model judgement, the design tier is a
+keyword rule. Verify before citing; research assistance only, not medical advice.
+
+## Search
+
+- [Search & Ask](https://haonl-7.github.io/bioTriage/search/): full-text search over 30,501 papers (title + abstract snippet); filter by domain or source, or press Ask AI for a cited answer.
+- [Search URL template](https://haonl-7.github.io/bioTriage/search/?q=gut+microbiome): https://haonl-7.github.io/bioTriage/search/?q=<query> — append &ask=1 to also ask the assistant.
+- [Search index manifest](https://haonl-7.github.io/bioTriage/search/data/manifest.json): JSON — total, shard list, counts per domain and source; shards are part-000.json … part-015.json in the same directory.
+- [Search index shard example](https://haonl-7.github.io/bioTriage/search/data/part-000.json): a JSON array of {`i`, `t`, `y`, `d`, `g`, `a`, `s`} = id, title, year, domain, journal, abstract snippet (180 chars), source.
+
+## Data
+
+- [bioTriage-data](https://github.com/haonL-7/bioTriage-data): daily snapshots — `channels/<slug>/papers.json` (latest 60 per channel: title, abstract, summary, significance, confidence, tags), `aella/part-000.json` … (29,998 papers), `evidence/news.json`, `snapshots/` (last 90 days).
+- [Aella manifest](https://raw.githubusercontent.com/haonL-7/bioTriage-data/main/aella/manifest.json): counts, sha256 per shard, domain list.
+- [Static API v1](https://haonl-7.github.io/bioTriage/api/v1/index.json): precomputed JSON — news.json, featured.json, daily.json, weekly.json, stats.json.
+- [Sitemap](https://haonl-7.github.io/bioTriage/sitemap.xml) · [RSS feed](https://haonl-7.github.io/bioTriage/feed.xml)
+
+## Channels
+
+- [Computational Genomics & Epigenomics](https://haonl-7.github.io/bioTriage/computational-genomics/)
+- [Metagenomics & Microbiome Informatics](https://haonl-7.github.io/bioTriage/metagenomics-informatics/)
+- [Structural Bioinformatics & Protein Science](https://haonl-7.github.io/bioTriage/structural-bioinformatics/)
+- [Systems Biology & Network Analysis](https://haonl-7.github.io/bioTriage/systems-biology/)
+- [Single-Cell & Spatial Omics](https://haonl-7.github.io/bioTriage/single-cell-omics/)
+- [Machine Learning for Biological Data](https://haonl-7.github.io/bioTriage/ml-biology/)
+- [Biological Databases & Knowledge Graphs](https://haonl-7.github.io/bioTriage/databases-knowledge-graphs/)
+- [AI-Driven Drug Discovery](https://haonl-7.github.io/bioTriage/ai-drug-discovery/)
+- [Molecular & Cellular Biology](https://haonl-7.github.io/bioTriage/molecular-cellular-biology/)
+- [Immunology & Host-Microbe Interactions](https://haonl-7.github.io/bioTriage/immunology-host-microbe/)
+- [Neuroscience & Neural Circuits](https://haonl-7.github.io/bioTriage/neuroscience-circuits/)
+- [Cancer Biology & Tumor Microenvironment](https://haonl-7.github.io/bioTriage/cancer-biology/)
+- [Developmental & Stem Cell Biology](https://haonl-7.github.io/bioTriage/developmental-stem-cells/)
+- [Microbiology & Infectious Disease](https://haonl-7.github.io/bioTriage/microbiology-infectious-disease/)
+- [Physiology & Systemic Metabolism](https://haonl-7.github.io/bioTriage/physiology-metabolism/)
+- [Pharmacology & Chemical Biology](https://haonl-7.github.io/bioTriage/pharmacology-chemical-biology/)
+- [Gut Microbiome Co-Metabolism](https://haonl-7.github.io/bioTriage/scfa/daily/)
+
+## Methodology
+
+- [MS1 — Four-dimensional evidence matrix](https://haonl-7.github.io/bioTriage/ms1/): D I forward, D II reverse, D III coupling, D IV measurement depth; association claims need a stated reference expectation.
+- [MS2 — Six-tier evidence framework](https://haonl-7.github.io/bioTriage/ms2/): L1a, L1b, L2, L2s, L3, L3.5, L4; the same tiers read species-agnostically as the per-paper design-strength tier.
+- [MS3 — Bayesian evidence synthesis](https://haonl-7.github.io/bioTriage/ms3/): compound-edge conjunction, expected information gain, experiment prioritization.
+
+## About
+
+- [About the project](https://haonl-7.github.io/bioTriage/about/) · [Account sign-in](https://haonl-7.github.io/bioTriage/account/) (ORCID or GitHub)
+
+## Notes
+
+- AI summaries, importance ratings and design tiers are machine-generated; verify before citing.
+- Research assistance only, not medical advice.

@@ -24,7 +24,27 @@
       "url": "https://haonl-7.github.io/bioTriage/",
       "description": "AI-graded life-sciences literature across discipline channels, from genomics to drug discovery.",
       "inLanguage": ["en", "zh-CN"],
-      "publisher": { "@type": "Organization", "name": "bioTriage-Open" }
+      "publisher": { "@type": "Organization", "name": "bioTriage-Open" },
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://haonl-7.github.io/bioTriage/search/?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Dataset",
+      "name": "bioTriage-Open literature library",
+      "description": "30,501 life-sciences papers: the Aella biomedical subset plus bioTriage-Open's curated channels and gut evidence monitor, with title, abstract snippet, year, domain, journal and source. Some records carry an importance rating and a rule-based design-strength tier (L1a-L4).",
+      "url": "https://haonl-7.github.io/bioTriage/search/",
+      "isAccessibleForFree": true,
+      "creator": { "@type": "Organization", "name": "bioTriage-Open" },
+      "distribution": [
+        { "@type": "DataDownload", "contentUrl": "https://haonl-7.github.io/bioTriage/search/data/manifest.json", "encodingFormat": "application/json" },
+        { "@type": "DataDownload", "contentUrl": "https://github.com/haonL-7/bioTriage-data", "encodingFormat": "application/json" }
+      ]
     }
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">

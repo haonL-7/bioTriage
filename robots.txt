@@ -1,11 +1,26 @@
 # bioTriage-Open
+# Retrieval and answer-time AI agents are welcome, including the JSON data.
+# Training-only crawlers stay disallowed.
+
 User-agent: *
 Allow: /
-Disallow: /api/
 Disallow: /evidence/data/
 Disallow: /*/data/
 
-# 训练型 / 批量采集型爬虫（自愿协议，不具强制力）
+# Answer-time / search crawlers: full access (incl. /search/data and /api/v1)
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: Claude-User
+User-agent: Claude-SearchBot
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Googlebot
+User-agent: bingbot
+User-agent: DuckDuckBot
+User-agent: Applebot
+Allow: /
+
+# Training-type / bulk crawlers (voluntary opt-out)
 User-agent: GPTBot
 Disallow: /
 
@@ -22,9 +37,6 @@ User-agent: Amazonbot
 Disallow: /
 
 User-agent: ClaudeBot
-Disallow: /
-
-User-agent: PerplexityBot
 Disallow: /
 
 Sitemap: https://haonl-7.github.io/bioTriage/sitemap.xml
