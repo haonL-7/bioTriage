@@ -14,8 +14,12 @@ import html
 import json
 import os
 import re
+import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+_REPO = os.path.dirname(ROOT)
+sys.path.insert(0, os.path.join(_REPO, 'lightweight'))
+from design_tier import classify_design
 SITE = os.path.join(ROOT, '_site')
 CHANNELS = [
     ('computational-genomics', 'Computational Genomics & Epigenomics'),
@@ -412,7 +416,7 @@ def load_digest(today, days=7):
                 continue
             rows.append({
                 'c': label, 'd': d.isoformat(), 's': str(r.get('significance') or 'Medium'),
-                'f': str(r.get('confidence') or ''),
+                'f': str(r.get('confidence') or classify_design(str(r.get('title') or ''), str(r.get('abstract') or r.get('summary') or ''))[0]),
                 'j': str(r.get('journal') or ''), 't': str(r.get('title') or ''),
                 'u': str(r.get('url') or '#'), 'm': str(r.get('summary') or '')[:320],
                 'k': str(r.get('doi') or r.get('title') or ''), 'doi': str(r.get('doi') or ''),
@@ -436,7 +440,7 @@ def load_digest(today, days=7):
             rows.append({
                 'c': 'Gut Microbiome Co-Metabolism', 'd': d.isoformat(),
                 's': str(r.get('significance') or 'Medium'),
-                'f': str(r.get('confidence') or ''),
+                'f': str(r.get('confidence') or classify_design(str(r.get('title') or ''), str(r.get('abstract') or '') or '')[0]),
                 'j': str(r.get('journal') or ''), 't': str(r.get('title') or ''),
                 'u': str(r.get('url') or '#'),
                 'm': str(r.get('summary') or r.get('abstract') or '')[:320],

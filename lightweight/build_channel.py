@@ -4,6 +4,7 @@ Build a lightweight channel page: crawl -> curate -> generate static HTML.
 Each channel is a self-contained directory under _site with its own index.html.
 """
 import json, os, sys, time, shutil
+from design_tier import classify_design
 from datetime import datetime
 import sys as _sys
 _script_dir = os.path.dirname(os.path.abspath(__file__))
@@ -155,8 +156,10 @@ def generate_channel_html(channel_key: str, meta: dict, papers: list) -> str:
     for p in papers:
         sig = p.get("significance", "Medium")
         sig_class = sig.lower()
-        conf = str(p.get("confidence") or "unknown")
-        conf_html = f'<span class="conf" title="Design strength (MS2 tier)">{conf}</span>' if conf != "unknown" else ""
+        conf = str(p.get("confidence") or "")
+        if not conf:
+            conf, _cue = classify_design(p.get("title", ""), p.get("abstract", ""))
+        conf_html = f'<span class="conf" title="Design strength (MS2 tier)">{conf}</span>' if conf and conf != "unknown" else ""
         tags_html = "".join(f'<span class="tag">{t}</span>' for t in p.get("tags", [])[:3])
         cards += f'''<article class="paper-item">
             <div class="paper-meta">

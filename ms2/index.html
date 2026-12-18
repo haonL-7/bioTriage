@@ -316,7 +316,7 @@ body, .top-bar, .sidebar, .side-item, .paper-item, .ref, table, th, td, .site-fo
 <li><strong>Significance</strong> (High / Medium / Low) is an <em>importance</em> judgement: is this a breakthrough, a solid incremental step, or preliminary?</li>
 <li><strong>Confidence</strong> (L1a – L4, or <em>unknown</em>) is <em>design strength</em>: the same six tiers read in a species-agnostic way. L1a mechanistic, L1b association (overlap or enrichment claims without a stated reference expectation sit here), L2 validation in a relevant model with the effector measured, L3 attributable causal intervention, L3.5 cross-system translation, L4 independently replicated in the target population or host. When the abstract does not report enough to tell, it is recorded as unknown rather than guessed.</li>
 </ul>
-<p>Both are produced by the same model call, from the title and abstract only, and neither is weighted by the other.</p>
+<p>Only significance is a model judgement. Confidence is assigned by a deterministic keyword screen over the title and abstract (<code>lightweight/design_tier.py</code>) — no model call is involved. The screen is deliberately conservative: reviews are left unknown, L4 needs an explicit randomised-trial or independent-replication cue, L3 only counts when an in-vivo cue is present, and when no cue is found the tier stays <em>unknown</em> rather than guessed. Neither label is weighted by the other.</p>
 
 <h2 id="references">8. Methodology References</h2>
 <p>The six-tier framework is anchored to established evidence-grading and probiotic-evaluation standards rather than to ad hoc criteria.</p>
