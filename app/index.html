@@ -152,6 +152,39 @@ footer a:hover{color:var(--ink)}
 .js .reveal{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.22,.61,.36,1),transform .8s cubic-bezier(.22,.61,.36,1)}
 .js .reveal.in{opacity:1;transform:none}
 .hero-inner.reveal{transform:translateY(14px)}
+
+/* real screenshots */
+.screen img{display:block;width:100%;height:auto}
+.shots{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;align-items:start}
+@media (max-width:980px){ .shots{grid-template-columns:repeat(2,1fr)} }
+@media (max-width:560px){ .shots{grid-template-columns:1fr} }
+.shot{display:flex;flex-direction:column;align-items:center;gap:12px;margin:0}
+.shot .device{width:100%;max-width:228px;padding:8px;border-radius:30px}
+.shot .screen{border-radius:22px}
+.shot figcaption{font-size:12.5px;color:var(--mute);letter-spacing:.04em}
+
+/* dynamic interactions */
+.btn-primary,.btn-ghost,.nav-links a,.nav-links .pill{transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .25s,background .25s,border-color .25s,color .2s}
+.btn-primary{position:relative;overflow:hidden}
+.btn-primary::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 30%,rgba(127,178,223,.65) 50%,transparent 70%);transform:translateX(-120%);transition:transform .65s ease}
+.btn-primary:hover::before{transform:translateX(120%)}
+.btn-primary:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 14px 34px rgba(127,178,223,.35)}
+.btn-primary:active{transform:translateY(0) scale(.97)}
+.btn-ghost:hover{transform:translateY(-2px);border-color:rgba(127,178,223,.55);background:rgba(127,178,223,.12);box-shadow:0 10px 26px rgba(0,0,0,.3)}
+.btn-ghost:active{transform:scale(.97)}
+.nav-links a:hover,.nav-links .pill:hover{transform:translateY(-1px)}
+.card{position:relative;overflow:hidden;transition:transform .28s cubic-bezier(.2,.8,.2,1),border-color .25s,box-shadow .25s}
+.card> *{position:relative;z-index:1}
+.card::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;z-index:0;
+  background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%),rgba(127,178,223,.16),transparent 62%)}
+.card:hover::before{opacity:1}
+.card:hover{transform:translateY(-3px);border-color:#33517a;box-shadow:0 18px 42px rgba(0,0,0,.35)}
+.card .ico{transition:transform .32s cubic-bezier(.2,.8,.2,1),background .25s,border-color .25s}
+.card:hover .ico{transform:scale(1.12) rotate(-6deg);background:rgba(58,118,184,.3);border-color:rgba(127,178,223,.45)}
+.tier .go{transition:transform .25s}
+.tier:hover .go{transform:translateX(4px)}
+.ripple{position:absolute;border-radius:50%;background:rgba(127,178,223,.38);transform:scale(0);animation:ripple .62s ease-out forwards;pointer-events:none;z-index:2}
+@keyframes ripple{to{transform:scale(1);opacity:0}}
 </style>
 </head>
 <body>
@@ -174,7 +207,7 @@ footer a:hover{color:var(--ink)}
   <canvas id="sf-bg-canvas"></canvas>
   <canvas id="sf-canvas"></canvas>
   <div class="hero-inner container reveal">
-    <h1><span data-zh="拜文" data-en="Baiwen">Baiwen</span><span class="l2" data-zh="掌上生信，以意驭形" data-en="Bioinformatics in your palm. Form follows intent.">Bioinformatics in your palm. Form follows intent.</span></h1>
+    <h1><span data-zh="拜文" data-en="Baiwen">Baiwen</span><span class="l2" data-zh="掌上生信 以意驭形" data-en="Bioinformatics in your palm and form follows intent">Bioinformatics in your palm and form follows intent</span></h1>
     <div class="hero-cta">
       <button type="button" class="btn-primary" data-tier="lite" data-zh="↓ 下载 APK" data-en="↓ Download APK">↓ Download APK</button>
       <a class="btn-ghost" href="https://github.com/haonL-7/biotriage-assistant-app" target="_blank" rel="noopener">GitHub</a>
@@ -186,35 +219,13 @@ footer a:hover{color:var(--ink)}
 
 <div class="hero-shot reveal" aria-hidden="true">
   <div class="device">
-    <div class="screen">
-      <div class="scr-top"><b>拜文</b><span>离线 · 30,501 篇</span></div>
-      <div class="scr-search">Search papers / ask…</div>
-      <div class="scr-tabs"><span class="on">文献记忆</span><span>星图</span><span>细胞</span></div>
-      <svg class="scr-map" viewBox="0 0 300 170" xmlns="http://www.w3.org/2000/svg">
-        <rect width="300" height="170" fill="#0a0d12"/>
-        <g stroke="#2a4665" stroke-width="0.8" opacity="0.9">
-          <line x1="54" y1="46" x2="118" y2="72"/><line x1="118" y1="72" x2="170" y2="44"/>
-          <line x1="118" y1="72" x2="96" y2="122"/><line x1="170" y1="44" x2="232" y2="66"/>
-          <line x1="232" y1="66" x2="252" y2="118"/><line x1="252" y1="118" x2="196" y2="134"/>
-          <line x1="96" y1="122" x2="196" y2="134"/>
-        </g>
-        <g fill="#cfe3f7">
-          <circle cx="54" cy="46" r="2.2"/><circle cx="118" cy="72" r="3.4"/><circle cx="170" cy="44" r="2.6"/>
-          <circle cx="96" cy="122" r="2.2"/><circle cx="232" cy="66" r="2"/><circle cx="252" cy="118" r="2.4"/>
-          <circle cx="196" cy="134" r="2.8"/><circle cx="146" cy="96" r="1.6"/><circle cx="78" cy="92" r="1.4"/>
-          <circle cx="208" cy="88" r="1.5"/><circle cx="40" cy="118" r="1.3"/><circle cx="270" cy="50" r="1.3"/>
-        </g>
-      </svg>
-      <div class="scr-item"><b>Gut microbiome and body symptoms covary with lifestyle</b><span>mSystems · 2026 · High</span></div>
-      <div class="scr-item"><b>Single-cell transcriptomic atlas of vaccine responses</b><span>Nature · 2026 · Medium</span></div>
-      <div class="scr-foot"><i></i></div>
-    </div>
+    <div class="screen"><img src="../assets/app/en/shot-ask.jpg" data-src-zh="../assets/app/zh/shot-ask.jpg" data-src-en="../assets/app/en/shot-ask.jpg" alt="" width="640" height="1385" loading="eager"></div>
   </div>
 </div>
 
 <section class="sec" id="features">
   <div class="sec-head reveal">
-    <h2 data-zh="一个口袋里的文献台。" data-en="A literature desk in your pocket.">A literature desk in your pocket.</h2>
+    <h2 data-zh="一个口袋里的文献台" data-en="A literature desk in your pocket">A literature desk in your pocket</h2>
     <p data-zh="离线为先：文献记忆、星图、端侧模型、细胞嵌入；联网时可一键更新语料。" data-en="Offline-first: literature memory, star map, on-device models, cell embeddings. Sync the corpus when online.">Offline-first: literature memory, star map, on-device models, cell embeddings. Sync the corpus when online.</p>
   </div>
   <div class="grid3">
@@ -227,9 +238,22 @@ footer a:hover{color:var(--ink)}
   </div>
 </section>
 
+<section class="sec" id="screens">
+  <div class="sec-head reveal">
+    <h2 data-zh="实机界面" data-en="A look inside">A look inside</h2>
+    <p data-zh="星图、细胞、文库、我的 —— 直接截自 App 的界面。" data-en="Star map, cells, library, profile — screens captured from the app.">Star map, cells, library, profile — screens captured from the app.</p>
+  </div>
+  <div class="shots">
+    <figure class="shot reveal"><div class="device sm"><div class="screen"><img src="../assets/app/en/shot-galaxy.jpg" data-src-zh="../assets/app/zh/shot-galaxy.jpg" data-src-en="../assets/app/en/shot-galaxy.jpg" alt="Star map screen" width="640" height="1385" loading="lazy"></div></div><figcaption data-zh="星图" data-en="Star map">Star map</figcaption></figure>
+    <figure class="shot reveal"><div class="device sm"><div class="screen"><img src="../assets/app/en/shot-cell.jpg" data-src-zh="../assets/app/zh/shot-cell.jpg" data-src-en="../assets/app/en/shot-cell.jpg" alt="Cell state screen" width="640" height="1385" loading="lazy"></div></div><figcaption data-zh="细胞" data-en="Cells">Cells</figcaption></figure>
+    <figure class="shot reveal"><div class="device sm"><div class="screen"><img src="../assets/app/en/shot-library.jpg" data-src-zh="../assets/app/zh/shot-library.jpg" data-src-en="../assets/app/en/shot-library.jpg" alt="Library screen" width="640" height="1385" loading="lazy"></div></div><figcaption data-zh="文库" data-en="Library">Library</figcaption></figure>
+    <figure class="shot reveal"><div class="device sm"><div class="screen"><img src="../assets/app/en/shot-profile.jpg" data-src-zh="../assets/app/zh/shot-profile.jpg" data-src-en="../assets/app/en/shot-profile.jpg" alt="Profile screen" width="640" height="1385" loading="lazy"></div></div><figcaption data-zh="我的" data-en="Profile">Profile</figcaption></figure>
+  </div>
+</section>
+
 <section class="sec" id="requirements">
   <div class="sec-head reveal">
-    <h2 data-zh="选一个版本。" data-en="Pick an edition.">Pick an edition.</h2>
+    <h2 data-zh="选一个版本" data-en="Pick an edition">Pick an edition</h2>
     <p data-zh="点卡片查看下载链接（含镜像）。" data-en="Tap a card for download links, mirrors included.">Tap a card for download links, mirrors included.</p>
   </div>
   <div class="grid3">
@@ -305,6 +329,10 @@ footer a:hover{color:var(--ink)}
     document.querySelectorAll('[data-zh][data-en]').forEach(function (n) {
       var v = n.getAttribute(l === 'en' ? 'data-en' : 'data-zh');
       if (v !== null) { n.textContent = v; }
+    });
+    document.querySelectorAll('img[data-src-zh][data-src-en]').forEach(function (im) {
+      var v = im.getAttribute(l === 'en' ? 'data-src-en' : 'data-src-zh');
+      if (v) { im.setAttribute('src', v); }
     });
     var lt = document.getElementById('lang-toggle');
     if (lt) { lt.textContent = l === 'en' ? '中文' : 'EN'; }
@@ -467,6 +495,35 @@ footer a:hover{color:var(--ink)}
     });
   }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
   els.forEach(function (e) { io.observe(e); });
+})();
+</script>
+<script>
+(function () {
+  Array.prototype.forEach.call(document.querySelectorAll('.card'), function (card) {
+    card.addEventListener('pointermove', function (e) {
+      var r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
+  function ripple(e) {
+    var el = e.currentTarget;
+    var r = el.getBoundingClientRect();
+    var d = Math.max(r.width, r.height) * 1.15;
+    var s = document.createElement('span');
+    s.className = 'ripple';
+    s.style.width = s.style.height = d + 'px';
+    s.style.left = (e.clientX - r.left - d / 2) + 'px';
+    s.style.top = (e.clientY - r.top - d / 2) + 'px';
+    el.appendChild(s);
+    setTimeout(function () { if (s.parentNode) { s.parentNode.removeChild(s); } }, 650);
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.btn-primary, .btn-ghost, .nav-links .pill, #lang-toggle'), function (b) {
+    var cs = window.getComputedStyle ? window.getComputedStyle(b) : null;
+    if (!cs || cs.position === 'static') { b.style.position = 'relative'; }
+    if (!cs || cs.overflow !== 'hidden') { b.style.overflow = 'hidden'; }
+    b.addEventListener('pointerdown', ripple);
+  });
 })();
 </script>
 </body>
