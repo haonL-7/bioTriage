@@ -1,200 +1,294 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>拜文 App — bioTriage-Open</title>
-<meta name="description" content="拜文 — bioTriage-Open 的 Android 应用：离线文献记忆、星图、端侧模型。">
+<title>Baiwen App — bioTriage-Open</title>
+<meta name="description" content="Baiwen — the Android app of bioTriage-Open: offline search over 30,501 papers, a star map of the literature, on-device models and cell-state embeddings.">
 <link rel="canonical" href="https://haonl-7.github.io/bioTriage/app/">
 <link rel="icon" type="image/png" href="../assets/logo-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/starfield.css?v=20260512m">
 <link rel="stylesheet" href="../assets/starfield-hero.css?v=20260512m">
-<script>(function(){try{var s=localStorage.getItem('bt-theme');var sys=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.dataset.theme=(s==='dark'||s==='light')?s:(sys?'dark':'light');}catch(e){}})();</script>
+<script>(function(){try{document.documentElement.classList.add('js')}catch(e){}})();</script>
 <style>
-:root { --bg:#fff; --ink:#16181c; --ink-md:#4a5058; --ink-xlt:#8a9199; --border:#e3e6ea;
-  --accent:#1a4d80; --max:640px; --serif:Georgia,'Times New Roman',serif;
-  --sans:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif; }
-:root[data-theme="dark"] { color-scheme:dark; --bg:#14161a; --ink:#e9e7e2; --ink-md:#b8b5ae;
-  --ink-xlt:#6e6b66; --border:#2a2e35; --accent:#9cc6ea; }
-* { box-sizing:border-box; margin:0; padding:0; }
-html.theme-anim, html.theme-anim * { transition:background-color .45s cubic-bezier(.4,0,.2,1),
-  color .45s cubic-bezier(.4,0,.2,1), border-color .45s cubic-bezier(.4,0,.2,1) !important; }
-body { font-family:var(--sans); background:var(--bg); color:var(--ink); line-height:1.75; font-size:15px; }
-a { color:var(--accent); }
-.top-bar { display:flex; justify-content:space-between; align-items:center; gap:12px;
-  position:sticky; top:0; z-index:100; padding:10px 20px; font-size:13px;
-  background:rgba(255,255,255,0.45); -webkit-backdrop-filter:blur(18px) saturate(200%);
-  backdrop-filter:blur(18px) saturate(200%); border-bottom:1px solid rgba(0,0,0,.07); }
-.top-bar, .top-bar * { color:#16181c !important; }
-.mini-logo { font-family:var(--serif); font-size:15px; }
-.mini-logo em { font-style:normal; color:#1a4d80; }
-.brand-mark { width:24px; height:24px; border-radius:6px; object-fit:cover; vertical-align:-6px; margin-right:8px; }
-.nav-link { font-size:12px; color:#16181c; background:transparent; border:1px solid rgba(0,0,0,.18);
-  border-radius:999px; padding:4px 10px; font-family:inherit; cursor:pointer; text-decoration:none; }
-.wrap { max-width:var(--max); margin:0 auto; padding:36px 20px 80px; }
-.app-card { padding:24px 26px; border-radius:16px; border:1px solid var(--border);
-  background:rgba(255,255,255,.62); box-shadow:0 8px 26px rgba(18,58,99,.06); }
-:root[data-theme="dark"] .app-card { background:rgba(30,34,40,.55); box-shadow:0 8px 26px rgba(0,0,0,.35); }
-.app-card h2 { font-family:var(--serif); font-size:22px; font-weight:400; margin-bottom:6px; }
-.app-card .tag { color:var(--ink-md); font-size:14px; margin-bottom:18px; }
-.btn-row { display:flex; flex-wrap:wrap; gap:10px; }
-.btn { display:inline-flex; align-items:center; gap:6px; font-size:14px; padding:10px 18px;
-  border-radius:999px; text-decoration:none; border:1px solid var(--accent); transition:transform .15s ease, opacity .15s ease; }
-.btn:active { transform:scale(.97); }
-.btn-primary { background:var(--accent); color:#fff; }
-.btn-ghost { color:var(--accent); background:transparent; }
-.hint { margin-top:12px; font-size:12.5px; color:var(--ink-xlt); line-height:1.7; }
-.about-block { margin:26px 0 34px; }
-.about-block h2 { font-family:var(--serif); font-size:17px; font-weight:400; margin-bottom:10px; letter-spacing:.01em; }
-.about-block p { font-size:14px; line-height:1.85; color:var(--ink-md); margin-bottom:10px; }
-.feat { display:flex; gap:12px; padding:12px 0; border-top:1px solid var(--border); }
-.feat:first-of-type { border-top:none; }
-.feat b { flex:0 0 88px; font-size:13.5px; color:var(--ink); font-weight:600; }
-.feat span { font-size:13.5px; color:var(--ink-md); }
-.about-meta { font-size:12px; color:var(--ink-xlt); line-height:1.8; }
-.tier { border:1px solid var(--border); border-radius:14px; padding:16px 18px; margin:14px 0; background:rgba(255,255,255,.55); }
-:root[data-theme="dark"] .tier { background:rgba(30,34,40,.5); }
-.tier-full { border-color:#e6d3a1; }
-.tier-head { display:flex; align-items:center; gap:8px; margin-bottom:6px; }
-.tier-head b { font-size:15px; }
-.tier-tag { font-size:11.5px; padding:2px 8px; border-radius:999px; background:#eef1f6; color:#4a5058; }
-.tier-tag-gold { background:#fbf3de; color:#8a6208; }
-.tier p { font-size:13.5px; color:var(--ink-md); line-height:1.8; margin-bottom:8px; }
-ul.req { list-style:none; margin:0; padding:0; }
-ul.req li { display:flex; gap:10px; padding:6px 0; border-top:1px solid var(--border); font-size:13px; }
-ul.req li:first-child { border-top:none; }
-ul.req b { flex:0 0 64px; font-weight:600; color:var(--ink); }
-ul.req span { flex:1; color:var(--ink-md); }
-.pf-row { display:flex; flex-wrap:wrap; gap:10px; margin:14px 0 8px; }
-.pf { display:inline-flex; align-items:center; gap:8px; font-size:13px; padding:8px 14px; border-radius:999px; border:1px solid var(--border); }
-.pf em { font-style:normal; font-size:11.5px; color:var(--ink-xlt); }
-.pf-on { border-color:#b9d8c2; background:#f0faf3; color:#166534; }
-.pf-on em { color:#357a4e; }
-.pf-soon { color:var(--ink-md); }
-.wrap { max-width: 980px; }
-.tiers { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:12px; margin: 12px 0 14px; }
-@media (max-width: 760px) { .tiers { grid-template-columns:1fr; } }
-.tiers .tier { margin:0; padding:14px 14px 12px; cursor:pointer; transition:border-color .15s, box-shadow .15s, transform .15s; }
-.tiers .tier:hover, .tiers .tier:focus-visible { border-color: var(--accent); box-shadow: 0 8px 20px rgba(18,58,99,.10); transform: translateY(-1px); outline:none; }
-:root[data-theme="dark"] .tiers .tier:hover { box-shadow: 0 8px 20px rgba(0,0,0,.4); }
-.tiers .tier-head { flex-wrap:wrap; }
-.tiers .tier-head b { font-size:14px; }
-.tiers .tier-tag { font-size:10.5px; padding:1px 7px; }
-.tiers ul.req li { font-size:12px; padding:5px 0; gap:8px; }
-.tiers ul.req b { flex:0 0 42px; font-size:12px; }
-.tiers ul.req span { font-size:12px; }
-.tiers .go { margin-top:8px; font-size:12px; font-weight:600; color:var(--accent); }
-.modal[hidden] { display:none; }
-.modal { position:fixed; inset:0; z-index:200; display:flex; align-items:center; justify-content:center; padding:20px; }
-.modal-back { position:absolute; inset:0; background:rgba(11,16,38,.45); }
-.modal-card { position:relative; max-height:86vh; overflow-y:auto; width:min(440px, 100%); background:var(--bg); border:1px solid var(--border); border-radius:16px; padding:20px 20px 16px; box-shadow:0 20px 50px rgba(0,0,0,.25); }
-:root[data-theme="dark"] .modal-card { background:#1c2026; }
-.modal-card h3 { font-family:var(--serif); font-size:19px; font-weight:400; margin-bottom:2px; }
-.tm-sub { font-size:12.5px; color:var(--ink-xlt); margin-bottom:12px; }
-.tm-links { display:flex; flex-direction:column; gap:8px; }
-.tm-link { display:block; font-size:13.5px; padding:10px 14px; border-radius:999px; border:1px solid var(--accent); color:var(--accent); text-decoration:none; text-align:center; }
-.tm-link:first-child { background:var(--accent); color:#fff; }
-.tm-note { font-size:12px; color:var(--ink-xlt); line-height:1.7; margin-top:12px; white-space:pre-line; }
-.modal-x { position:absolute; top:10px; right:12px; border:none; background:transparent; font-size:22px; line-height:1; color:var(--ink-xlt); cursor:pointer; }
+:root{
+  --bg:#06080c; --card:#101319; --card2:#141821;
+  --line:#1f2530; --line2:#2a3341;
+  --ink:#eef2f7; --dim:#b6c2d2; --mute:#8a95a6;
+  --blue:#7fb2df; --blue-d:#3a76b8;
+  --font-zh:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+  --font-en:"Inter","Segoe UI",system-ui,-apple-system,sans-serif;
+  --font-display:"Georgia","Times New Roman","Songti SC",serif;
+  --max:1100px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{color-scheme:dark;scroll-behavior:smooth}
+body{font-family:var(--font-en),var(--font-zh);font-size:15px;line-height:1.65;color:var(--ink);
+  background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:6px}
+
+/* ---------- floating pill nav ---------- */
+.nav{position:fixed;top:14px;left:0;right:0;z-index:100;display:flex;justify-content:center;padding:0 14px;pointer-events:none}
+.nav-inner{pointer-events:auto;display:flex;align-items:center;justify-content:space-between;gap:18px;
+  width:min(1040px,100%);padding:8px 10px 8px 14px;border-radius:999px;
+  background:rgba(11,14,20,.72);border:1px solid rgba(255,255,255,.09);
+  -webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);
+  box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.brand{display:flex;align-items:center;gap:9px;font-size:13.5px;font-weight:600;white-space:nowrap}
+.brand img{width:22px;height:22px;border-radius:6px;display:block}
+.brand .bn{font-family:var(--font-display);font-weight:700}
+.brand .bn em{font-style:normal;color:var(--blue)}
+.chip{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  padding:2px 8px;border-radius:999px;border:1px solid var(--line2);color:var(--dim);font-family:var(--font-en)}
+.nav-links{display:flex;align-items:center;gap:4px;font-size:12.5px;color:var(--dim)}
+.nav-links a{padding:6px 10px;border-radius:999px}
+.nav-links a:hover{color:var(--ink);background:rgba(255,255,255,.06)}
+.nav-links .pill{padding:6px 12px;border:1px solid var(--line2);border-radius:999px;color:var(--ink);background:transparent;cursor:pointer;font-size:12px}
+.nav-links .pill:hover{background:rgba(255,255,255,.08)}
+@media (max-width:860px){ .nav-links .hide-s{display:none} }
+@media (max-width:520px){ .brand .chip{display:none} .brand .bn{display:none} }
+
+/* ---------- hero (starfield) ---------- */
+.hero.starfield-header{height:auto;width:100%;min-height:600px;padding:172px 20px 170px;overflow:hidden;
+  background:linear-gradient(to bottom,#050e19 0%,#0a1c32 34%,#0f2a4a 64%,#153f65 100%)}
+.hero.starfield-header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:190px;z-index:2;pointer-events:none;
+  background:linear-gradient(to bottom,rgba(6,8,12,0),#06080c 92%)}
+.hero.starfield-header .hero-inner{position:relative;z-index:5;max-width:860px;margin:0 auto;text-align:center}
+h1{margin-top:22px;font-family:var(--font-display);font-weight:700;font-size:clamp(46px,8vw,88px);line-height:1.02;letter-spacing:-.03em;color:#fff}
+h1 .l2{display:block;margin-top:10px;font-size:clamp(16px,2vw,20px);font-family:var(--font-display);font-weight:400;font-style:italic;color:#c9dcef;letter-spacing:0}
+html[lang="zh-CN"] h1,html[lang="zh-CN"] h1 .l2,html[lang="zh-CN"] h2,html[lang="zh-CN"] .card h3,html[lang="zh-CN"] .tier-head b,html[lang="zh-CN"] .modal-card h3{font-family:var(--font-zh);letter-spacing:-.01em}
+.hero-cta{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:30px}
+.btn-primary{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#0a0d12;font-weight:600;
+  font-size:14.5px;padding:12px 26px;border-radius:999px;border:0;cursor:pointer;transition:transform .15s, box-shadow .15s}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(127,178,223,.25)}
+.btn-ghost{display:inline-flex;align-items:center;gap:8px;font-size:14px;padding:12px 22px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.22);color:#fff;background:rgba(255,255,255,.04)}
+.btn-ghost:hover{background:rgba(255,255,255,.1)}
+.hero-meta{margin-top:18px;font-size:12.5px;color:#a9bdd2;letter-spacing:.02em}
+
+/* phone mock — sits under the hero, overlaps the fade */
+.hero-shot{position:relative;z-index:6;display:flex;justify-content:center;margin-top:-112px;padding:0 20px}
+.device{width:298px;padding:11px;border-radius:42px;background:linear-gradient(180deg,#1b212b,#0c0f15);
+  border:1px solid #2b3444;box-shadow:0 36px 70px rgba(0,0,0,.65),0 0 0 1px rgba(127,178,223,.06) inset}
+.screen{border-radius:32px;overflow:hidden;background:#0a0d12;border:1px solid #1a2029}
+.scr-top{display:flex;justify-content:space-between;align-items:center;padding:12px 16px 6px;font-size:11.5px;color:var(--mute)}
+.scr-top b{font-size:13px;color:var(--ink);font-weight:600}
+.scr-search{margin:6px 14px 0;padding:9px 12px;border-radius:12px;background:#12161e;border:1px solid #1e2531;font-size:11.5px;color:#8ea0b6}
+.scr-tabs{display:flex;gap:6px;padding:12px 14px 4px;font-size:11px;color:var(--mute)}
+.scr-tabs span{padding:3px 9px;border-radius:999px;border:1px solid #1e2531}
+.scr-tabs span.on{background:rgba(58,118,184,.22);border-color:#2e5e93;color:#bfd8f0}
+.scr-map{display:block;width:100%;height:auto}
+.scr-item{margin:4px 14px;padding:10px 12px;border-radius:12px;background:#11151c;border:1px solid #1b222d}
+.scr-item b{display:block;font-size:11.5px;font-weight:600;color:#dbe6f2;line-height:1.35}
+.scr-item span{font-size:11px;color:var(--mute)}
+.scr-foot{display:flex;justify-content:center;padding:14px 0 16px}
+.scr-foot i{width:96px;height:4px;border-radius:2px;background:#263041}
+
+/* ---------- sections ---------- */
+.sec{max-width:var(--max);margin:0 auto;padding:110px 20px 0}
+.sec-head{text-align:center;margin-bottom:40px}
+.sec-head h2{font-family:var(--font-display);font-size:clamp(30px,4.4vw,46px);font-weight:700;line-height:1.12;letter-spacing:-.02em}
+.sec-head p{margin-top:12px;color:var(--mute);font-size:14.5px;max-width:620px;margin-left:auto;margin-right:auto}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:900px){ .grid3{grid-template-columns:repeat(2,1fr)} }
+@media (max-width:620px){ .grid3{grid-template-columns:1fr} .grid2{grid-template-columns:1fr} }
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;display:block}
+.card .ico{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+  background:rgba(58,118,184,.16);border:1px solid rgba(127,178,223,.2);margin-bottom:16px;color:#cfe3f7}
+.card h3{font-family:var(--font-display);font-size:19px;font-weight:700;margin-bottom:6px;letter-spacing:-.01em}
+.card p{font-size:13.5px;color:var(--mute);line-height:1.75}
+
+/* editions */
+.tier{cursor:pointer;transition:border-color .2s, transform .2s}
+.tier:hover{border-color:#3a5b86;transform:translateY(-2px)}
+.tier-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.tier-head b{font-family:var(--font-display);font-size:19px;font-weight:700}
+.tier-tag{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;border-radius:999px;
+  border:1px solid var(--line2);color:var(--mute);white-space:nowrap;font-family:var(--font-en)}
+.tier-tag-gold{border-color:#6b5a2e;color:#d7b96a}
+.req{list-style:none;display:flex;flex-direction:column;gap:7px;font-size:13px}
+.req li{display:flex;gap:10px;align-items:baseline}
+.req li b{flex:0 0 46px;color:var(--mute);font-weight:500;font-size:12px;font-family:var(--font-en)}
+.req li span{color:var(--dim)}
+.go{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:13.5px;font-weight:600;color:var(--blue)}
+
+.pf-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.pf{display:inline-flex;align-items:center;gap:8px;padding:6px 13px;border-radius:999px;border:1px solid var(--line);font-size:12.5px;color:var(--dim)}
+.pf em{font-style:normal;font-size:11px;padding:1px 7px;border-radius:999px}
+.pf-on em{background:rgba(63,185,80,.16);color:#7fd88f}
+.pf-soon em{background:rgba(255,255,255,.06);color:var(--mute)}
+.credits h3{font-family:var(--font-en);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);font-weight:600;margin-bottom:8px}
+.credits p{font-size:12.5px}
+
+footer{padding:70px 20px 60px;text-align:center;font-size:12.5px;color:var(--mute)}
+footer a{color:var(--dim)}
+footer a:hover{color:var(--ink)}
+
+/* ---------- modal ---------- */
+.modal{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;padding:20px}
+.modal[hidden]{display:none}
+.modal-back{position:absolute;inset:0;background:rgba(3,5,8,.72);backdrop-filter:blur(6px)}
+.modal-card{position:relative;width:min(560px,96vw);max-height:82vh;overflow:auto;background:#111419;border:1px solid var(--line2);
+  border-radius:20px;padding:26px 26px 22px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.modal-x{position:absolute;top:12px;right:14px;width:32px;height:32px;border-radius:50%;border:1px solid var(--line2);
+  background:transparent;color:var(--dim);font-size:18px;line-height:1;cursor:pointer}
+.modal-x:hover{color:#fff;border-color:#4b5c74}
+.modal-card h3{font-family:var(--font-display);font-size:22px;font-weight:700;margin-bottom:4px}
+.tm-sub{font-size:12.5px;color:var(--mute);margin-bottom:16px}
+.tm-links{display:flex;flex-direction:column;gap:8px}
+.tm-link{display:block;padding:10px 14px;border:1px solid var(--line);border-radius:11px;font-size:13.5px;color:var(--ink);background:#0d1015}
+.tm-link:hover{border-color:var(--blue-d);background:#101722}
+.tm-note{margin-top:16px;font-size:12.5px;color:var(--mute);line-height:1.75;white-space:pre-line}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+
+/* ---------- scroll reveal (fade + rise) ---------- */
+.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.22,.61,.36,1),transform .8s cubic-bezier(.22,.61,.36,1)}
+.js .reveal.in{opacity:1;transform:none}
+.hero-inner.reveal{transform:translateY(14px)}
+@media (prefers-reduced-motion: reduce){ .js .reveal{opacity:1 !important;transform:none !important;transition:none !important} }
 </style>
-<link rel="stylesheet" href="../assets/nav.css?v=20260512m">
-<link rel="stylesheet" href="../assets/page-transition.css?v=20260512n">
-<link rel="stylesheet" href="../assets/press.css?v=20260513c">
 </head>
 <body>
-<nav class="top-bar">
-  <span><img class="brand-mark" src="../assets/logo-mark.png" alt="bioTriage"><a href="../"><span class="mini-logo">bioTriage<em>-Open</em></span></a></span>
-  <span style="display:flex;gap:8px;align-items:center">
-    <a class="nav-link" href="../" data-zh="首页" data-en="Home">首页</a>
-    <a class="nav-link" href="../channels/" data-zh="频道" data-en="Channels">频道</a>
-    <a class="nav-link" href="../privacy/" data-zh="隐私" data-en="Privacy">隐私</a>
-    <button id="lang-toggle" class="nav-link" type="button">EN</button>
-    <button id="theme-toggle" class="nav-link" type="button" aria-label="Theme">&#9680;</button>
-  </span>
-</nav>
 
-<section class="starfield-header" style="width:100%;height:300px;overflow:hidden;">
-  <div class="hero-fade" aria-hidden="true"></div>
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="../"><img src="../assets/logo-mark.png" alt="Baiwen"><span class="bn">bioTriage<em>-Open</em></span><span class="chip" data-zh="拜文 App" data-en="Baiwen App">Baiwen App</span></a>
+    <nav class="nav-links">
+      <a class="hide-s" href="../" data-zh="首页" data-en="Home">Home</a>
+      <a class="hide-s" href="../channels/" data-zh="频道" data-en="Channels">Channels</a>
+      <a class="hide-s" href="../privacy/" data-zh="隐私" data-en="Privacy">Privacy</a>
+      <a class="pill" href="https://github.com/haonL-7/biotriage-assistant-app" target="_blank" rel="noopener">GitHub</a>
+      <button id="lang-toggle" class="pill" type="button">中文</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero starfield-header" id="top">
   <canvas id="sf-bg-canvas"></canvas>
   <canvas id="sf-canvas"></canvas>
-  <div class="container">
-    <h1 data-zh="拜文 App" data-en="Baiwen App">拜文 App</h1>
-    <p data-zh="以意驭形 · 离线文献问答与细胞状态嵌入。" data-en="Form follows intent. Offline literature Q&amp;A and cell-state embeddings.">以意驭形 · 离线文献问答与细胞状态嵌入。</p>
+  <div class="hero-inner container reveal">
+    <h1><span data-zh="拜文" data-en="Baiwen">Baiwen</span><span class="l2" data-zh="掌上生信，以意驭形" data-en="Bioinformatics in your palm. Form follows intent.">Bioinformatics in your palm. Form follows intent.</span></h1>
+    <div class="hero-cta">
+      <button type="button" class="btn-primary" data-tier="lite" data-zh="↓ 下载 APK" data-en="↓ Download APK">↓ Download APK</button>
+      <a class="btn-ghost" href="https://github.com/haonL-7/biotriage-assistant-app" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn-ghost" href="https://github.com/haonL-7/bioTriage-data" target="_blank" rel="noopener" data-zh="数据仓" data-en="Data repo">Data repo</a>
+    </div>
+    <p class="hero-meta" data-zh="Android 8+ · arm64 · 免费 · 离线 · 无广告" data-en="Android 8+ · arm64 · Free · Offline · No ads">Android 8+ · arm64 · Free · Offline · No ads</p>
   </div>
 </section>
 
-<div class="wrap">
-
-  <section class="app-card">
-    <h2 data-zh="拜文 · 以意驭形" data-en="Baiwen · Form follows intent">拜文 · 以意驭形</h2>
-    <p class="tag" data-zh="bioTriage-Open 的 Android 应用。" data-en="The Android app for bioTriage-Open.">bioTriage-Open 的 Android 应用。</p>
-    <div class="btn-row">
-      <a class="btn btn-primary" href="https://github.com/haonL-7/biotriage-assistant-app/releases/download/apk-latest/xingnian-android.apk" data-zh="下载 APK" data-en="Download APK">下载 APK</a>
-      <a class="btn btn-ghost" href="https://github.com/haonL-7/biotriage-assistant-app" target="_blank" rel="noopener">GitHub</a>
-      <a class="btn btn-ghost" href="https://github.com/haonL-7/bioTriage-data" target="_blank" rel="noopener" data-zh="数据仓" data-en="Data">数据仓</a>
+<div class="hero-shot reveal" aria-hidden="true">
+  <div class="device">
+    <div class="screen">
+      <div class="scr-top"><b>拜文</b><span>离线 · 30,501 篇</span></div>
+      <div class="scr-search">Search papers / ask…</div>
+      <div class="scr-tabs"><span class="on">文献记忆</span><span>星图</span><span>细胞</span></div>
+      <svg class="scr-map" viewBox="0 0 300 170" xmlns="http://www.w3.org/2000/svg">
+        <rect width="300" height="170" fill="#0a0d12"/>
+        <g stroke="#2a4665" stroke-width="0.8" opacity="0.9">
+          <line x1="54" y1="46" x2="118" y2="72"/><line x1="118" y1="72" x2="170" y2="44"/>
+          <line x1="118" y1="72" x2="96" y2="122"/><line x1="170" y1="44" x2="232" y2="66"/>
+          <line x1="232" y1="66" x2="252" y2="118"/><line x1="252" y1="118" x2="196" y2="134"/>
+          <line x1="96" y1="122" x2="196" y2="134"/>
+        </g>
+        <g fill="#cfe3f7">
+          <circle cx="54" cy="46" r="2.2"/><circle cx="118" cy="72" r="3.4"/><circle cx="170" cy="44" r="2.6"/>
+          <circle cx="96" cy="122" r="2.2"/><circle cx="232" cy="66" r="2"/><circle cx="252" cy="118" r="2.4"/>
+          <circle cx="196" cy="134" r="2.8"/><circle cx="146" cy="96" r="1.6"/><circle cx="78" cy="92" r="1.4"/>
+          <circle cx="208" cy="88" r="1.5"/><circle cx="40" cy="118" r="1.3"/><circle cx="270" cy="50" r="1.3"/>
+        </g>
+      </svg>
+      <div class="scr-item"><b>Gut microbiome and body symptoms covary with lifestyle</b><span>mSystems · 2026 · High</span></div>
+      <div class="scr-item"><b>Single-cell transcriptomic atlas of vaccine responses</b><span>Nature · 2026 · Medium</span></div>
+      <div class="scr-foot"><i></i></div>
     </div>
-  </section>
-
-  <section class="about-block">
-    <h2 data-zh="功能" data-en="Features">功能</h2>
-    <div class="feat"><b data-zh="文献记忆" data-en="Literature">文献记忆</b><span data-zh="30,501 篇，离线检索，回答带出处。" data-en="30,501 papers. Offline search, cited answers.">30,501 篇，离线检索，回答带出处。</span></div>
-    <div class="feat"><b data-zh="星图" data-en="Star map">星图</b><span data-zh="19 个领域；相关文献连成星座。" data-en="19 domains; related papers linked as constellations.">19 个领域；相关文献连成星座。</span></div>
-    <div class="feat"><b data-zh="端侧 LLM" data-en="LLM">端侧 LLM</b><span data-zh="可选 Qwen3；默认抽取式。" data-en="Optional Qwen3; extractive by default.">可选 Qwen3；默认抽取式。</span></div>
-    <div class="feat"><b data-zh="细胞" data-en="Cells">细胞</b><span data-zh="STATE SE-100M 本地嵌入。" data-en="STATE SE-100M embeddings, on device.">STATE SE-100M 本地嵌入。</span></div>
-    <div class="feat"><b data-zh="语料更新" data-en="Corpus">语料更新</b><span data-zh="一键拉取最新摘要。" data-en="One-tap abstract updates.">一键拉取最新摘要。</span></div>
-  </section>
-
-    <section class="about-block" id="requirements">
-    <h2 data-zh="版本与要求" data-en="Editions">版本与要求</h2>
-    <div class="tiers">
-      <div class="tier" data-tier="lite" role="button" tabindex="0">
-        <div class="tier-head"><b data-zh="拜文（轻量版）" data-en="Baiwen Lite">拜文（轻量版）</b><span class="tier-tag" data-zh="不装模型" data-en="No models">不装模型</span></div>
-        <ul class="req">
-          <li><b data-zh="内容" data-en="Includes">内容</b><span data-zh="文献记忆、星图、文库、记忆导入、抽取式问答。" data-en="Literature memory, star map, library, note import, extractive Q&amp;A.">文献记忆、星图、文库、记忆导入、抽取式问答。</span></li>
-          <li><b data-zh="内存" data-en="RAM">内存</b><span data-zh="2 GB 及以上" data-en="2 GB+">2 GB 及以上</span></li>
-          <li><b data-zh="存储" data-en="Storage">存储</b><span data-zh="约 200 MB" data-en="~200 MB">约 200 MB</span></li>
-          <li><b data-zh="系统" data-en="OS">系统</b><span data-zh="Android 8+ · arm64" data-en="Android 8+, arm64">Android 8+ · arm64</span></li>
-        </ul>
-        <div class="go" data-zh="下载 APK →" data-en="Download APK →">下载 APK →</div>
-      </div>
-      <div class="tier tier-full" data-tier="full" role="button" tabindex="0">
-        <div class="tier-head"><b data-zh="拜文 完整版" data-en="Baiwen Full">拜文 完整版</b><span class="tier-tag tier-tag-gold" data-zh="含模型" data-en="With models">含模型</span></div>
-        <ul class="req">
-          <li><b data-zh="加装" data-en="Adds">加装</b><span data-zh="Qwen3 GGUF · STATE SE-100M" data-en="Qwen3 GGUF · STATE SE-100M">Qwen3 GGUF · STATE SE-100M</span></li>
-          <li><b data-zh="内存" data-en="RAM">内存</b><span data-zh="6 GB 及以上（4 GB 不建议）" data-en="6 GB+ (4 GB not recommended)">6 GB 及以上（4 GB 不建议）</span></li>
-          <li><b data-zh="存储" data-en="Storage">存储</b><span data-zh="约 1–1.5 GB" data-en="~1–1.5 GB">约 1–1.5 GB</span></li>
-          <li><b data-zh="系统" data-en="OS">系统</b><span data-zh="Android 8+ · arm64" data-en="Android 8+, arm64">Android 8+ · arm64</span></li>
-        </ul>
-        <div class="go" data-zh="APK + 模型 →" data-en="APK + models →">APK + 模型 →</div>
-      </div>
-      <div class="tier" data-tier="desktop" role="button" tabindex="0">
-        <div class="tier-head"><b data-zh="拜文 桌面版" data-en="Baiwen Desktop">拜文 桌面版</b><span class="tier-tag" data-zh="SE-600M" data-en="SE-600M">SE-600M</span></div>
-        <ul class="req">
-          <li><b data-zh="模型" data-en="Model">模型</b><span data-zh="STATE SE-600M（约 3.1 GB）" data-en="STATE SE-600M (~3.1 GB)">STATE SE-600M（约 3.1 GB）</span></li>
-          <li><b data-zh="内存" data-en="RAM">内存</b><span data-zh="16 GB 显存，或 32 GB 内存" data-en="16 GB VRAM, or 32 GB RAM">16 GB 显存，或 32 GB 内存</span></li>
-          <li><b data-zh="环境" data-en="Env">环境</b><span data-zh="电脑 · Python 3.11–3.12 · arc-state" data-en="Desktop · Python 3.11–3.12 · arc-state">电脑 · Python 3.11–3.12 · arc-state</span></li>
-          <li><b data-zh="手机" data-en="Phone">手机</b><span data-zh="不支持，仅电脑" data-en="Not on phones">不支持，仅电脑</span></li>
-        </ul>
-        <div class="go" data-zh="模型与工具 →" data-en="Model &amp; tools →">模型与工具 →</div>
-      </div>
-    </div>
-    <div class="pf-row">
-      <span class="pf pf-on">Android <em data-zh="已上线" data-en="available">已上线</em></span>
-      <span class="pf pf-soon">iPhone <em data-zh="暂未上线" data-en="not yet">暂未上线</em></span>
-    </div>
-    <p class="about-meta" data-zh="模型按需下载，不随 APK。SE-100M © Arc Institute（非商用）。" data-en="Models download on demand, not bundled in the APK. SE-100M © Arc Institute (non-commercial).">模型按需下载，不随 APK。SE-100M © Arc Institute（非商用）。</p>
-  </section>
-
-  <section class="about-block">
-    <h2 data-zh="致谢" data-en="Credits">致谢</h2>
-    <p class="about-meta" data-zh="bioTriage-Open · Aella（LAION / Inference.net，MIT）· Inter（SIL OFL）· ONNX Runtime（MIT）· Arc Institute STATE（非商用）。仅供研究辅助。" data-en="bioTriage-Open · Aella (LAION / Inference.net, MIT) · Inter (SIL OFL) · ONNX Runtime (MIT) · Arc Institute STATE (non-commercial). Research assistance only.">bioTriage-Open · Aella（LAION / Inference.net，MIT）· Inter（SIL OFL）· ONNX Runtime（MIT）· Arc Institute STATE（非商用）。仅供研究辅助。</p>
-  </section>
-
+  </div>
 </div>
+
+<section class="sec" id="features">
+  <div class="sec-head reveal">
+    <h2 data-zh="一个口袋里的文献台。" data-en="A literature desk in your pocket.">A literature desk in your pocket.</h2>
+    <p data-zh="离线为先：文献记忆、星图、端侧模型、细胞嵌入；联网时可一键更新语料。" data-en="Offline-first: literature memory, star map, on-device models, cell embeddings. Sync the corpus when online.">Offline-first: literature memory, star map, on-device models, cell embeddings. Sync the corpus when online.</p>
+  </div>
+  <div class="grid3">
+    <div class="card reveal"><div class="ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5C6.4 4.6 9 4.8 11 6.2v13c-2-1.4-4.6-1.6-7-.7V5.5z"/><path d="M20 5.5c-2.4-.9-5-.7-7 .7v13c2-1.4 4.6-1.6 7-.7V5.5z"/></svg></div><h3 data-zh="文献记忆" data-en="Literature memory">Literature memory</h3><p data-zh="30,501 篇，离线检索，回答带出处。" data-en="30,501 papers. Offline search, cited answers.">30,501 papers. Offline search, cited answers.</p></div>
+    <div class="card reveal"><div class="ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.5 5.4 5.9.7-4.3 4 1.1 5.8L12 16.6l-5.2 2.8 1.1-5.8-4.3-4 5.9-.7L12 3.5z"/></svg></div><h3 data-zh="星图" data-en="Star map">Star map</h3><p data-zh="19 个领域；相关文献连成星座。" data-en="19 domains; related papers linked as constellations.">19 domains; related papers linked as constellations.</p></div>
+    <div class="card reveal"><div class="ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.6"/><path d="M10 3v3M14 3v3M10 18v3M14 18v3M3 10h3M3 14h3M18 10h3M18 14h3"/></svg></div><h3 data-zh="端侧 LLM" data-en="On-device LLM">On-device LLM</h3><p data-zh="可选 Qwen3；默认抽取式。" data-en="Optional Qwen3; extractive by default.">Optional Qwen3; extractive by default.</p></div>
+    <div class="card reveal"><div class="ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.2"/><circle cx="12" cy="12" r="3"/></svg></div><h3 data-zh="细胞" data-en="Cells">Cells</h3><p data-zh="STATE SE-100M 本地嵌入。" data-en="STATE SE-100M embeddings, on device.">STATE SE-100M embeddings, on device.</p></div>
+    <div class="card reveal"><div class="ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4.5V9h-4.5"/></svg></div><h3 data-zh="语料更新" data-en="Corpus updates">Corpus updates</h3><p data-zh="联网时一键拉取最新摘要。" data-en="One-tap abstract updates when online.">One-tap abstract updates when online.</p></div>
+    <div class="card reveal"><div class="ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 8l-4 4 4 4M15 8l4 4-4 4M13.5 5.5l-3 13"/></svg></div><h3 data-zh="源码与数据" data-en="Source &amp; data">Source &amp; data</h3><p data-zh="代码与每日快照都在 GitHub。" data-en="Code, releases and daily snapshots on GitHub.">Code, releases and daily snapshots on GitHub.</p></div>
+  </div>
+</section>
+
+<section class="sec" id="requirements">
+  <div class="sec-head reveal">
+    <h2 data-zh="选一个版本。" data-en="Pick an edition.">Pick an edition.</h2>
+    <p data-zh="点卡片查看下载链接（含镜像）。" data-en="Tap a card for download links, mirrors included.">Tap a card for download links, mirrors included.</p>
+  </div>
+  <div class="grid3">
+    <div class="card tier reveal" data-tier="lite" role="button" tabindex="0">
+      <div class="tier-head"><b data-zh="拜文 轻量版" data-en="Baiwen Lite">Baiwen Lite</b><span class="tier-tag" data-zh="不装模型" data-en="No models">No models</span></div>
+      <ul class="req">
+        <li><b data-zh="内容" data-en="Includes">Includes</b><span data-zh="文献记忆、星图、文库、记忆导入、抽取式问答。" data-en="Literature memory, star map, library, note import, extractive Q&amp;A.">Literature memory, star map, library, note import, extractive Q&amp;A.</span></li>
+        <li><b data-zh="内存" data-en="RAM">RAM</b><span data-zh="2 GB 及以上" data-en="2 GB+">2 GB+</span></li>
+        <li><b data-zh="存储" data-en="Storage">Storage</b><span data-zh="约 250 MB（APK 约 213 MB）" data-en="~250 MB (APK ~213 MB)">~250 MB (APK ~213 MB)</span></li>
+        <li><b data-zh="系统" data-en="OS">OS</b><span data-zh="Android 8+ · arm64" data-en="Android 8+, arm64">Android 8+, arm64</span></li>
+      </ul>
+      <div class="go" data-zh="下载 APK →" data-en="Download APK →">Download APK →</div>
+    </div>
+    <div class="card tier reveal" data-tier="full" role="button" tabindex="0">
+      <div class="tier-head"><b data-zh="拜文 完整版" data-en="Baiwen Full">Baiwen Full</b><span class="tier-tag tier-tag-gold" data-zh="含模型" data-en="With models">With models</span></div>
+      <ul class="req">
+        <li><b data-zh="加装" data-en="Adds">Adds</b><span data-zh="Qwen3 GGUF · STATE SE-100M" data-en="Qwen3 GGUF · STATE SE-100M">Qwen3 GGUF · STATE SE-100M</span></li>
+        <li><b data-zh="内存" data-en="RAM">RAM</b><span data-zh="6 GB 及以上（4 GB 不建议）" data-en="6 GB+ (4 GB not recommended)">6 GB+ (4 GB not recommended)</span></li>
+        <li><b data-zh="存储" data-en="Storage">Storage</b><span data-zh="约 1–1.5 GB" data-en="~1–1.5 GB">~1–1.5 GB</span></li>
+        <li><b data-zh="系统" data-en="OS">OS</b><span data-zh="Android 8+ · arm64" data-en="Android 8+, arm64">Android 8+, arm64</span></li>
+      </ul>
+      <div class="go" data-zh="APK + 模型 →" data-en="APK + models →">APK + models →</div>
+    </div>
+    <div class="card tier reveal" data-tier="desktop" role="button" tabindex="0">
+      <div class="tier-head"><b data-zh="拜文 桌面版" data-en="Baiwen Desktop">Baiwen Desktop</b><span class="tier-tag" data-zh="SE-600M" data-en="SE-600M">SE-600M</span></div>
+      <ul class="req">
+        <li><b data-zh="模型" data-en="Model">Model</b><span data-zh="STATE SE-600M（约 3.1 GB）" data-en="STATE SE-600M (~3.1 GB)">STATE SE-600M (~3.1 GB)</span></li>
+        <li><b data-zh="内存" data-en="RAM">RAM</b><span data-zh="16 GB 显存，或 32 GB 内存" data-en="16 GB VRAM, or 32 GB RAM">16 GB VRAM, or 32 GB RAM</span></li>
+        <li><b data-zh="环境" data-en="Env">Env</b><span data-zh="电脑 · Python 3.11–3.12 · arc-state" data-en="Desktop · Python 3.11–3.12 · arc-state">Desktop · Python 3.11–3.12 · arc-state</span></li>
+        <li><b data-zh="手机" data-en="Phone">Phone</b><span data-zh="不支持，仅电脑" data-en="Not on phones">Not on phones</span></li>
+      </ul>
+      <div class="go" data-zh="模型与工具 →" data-en="Model &amp; tools →">Model &amp; tools →</div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="grid2">
+    <div class="card reveal">
+      <div class="pf-row">
+        <span class="pf pf-on">Android <em data-zh="已上线" data-en="available">available</em></span>
+        <span class="pf pf-soon">iPhone <em data-zh="暂未上线" data-en="not yet">not yet</em></span>
+      </div>
+      <p data-zh="模型按需下载，不随 APK。SE-100M © Arc Institute（非商用）。" data-en="Models download on demand, not bundled in the APK. SE-100M © Arc Institute (non-commercial).">Models download on demand, not bundled in the APK. SE-100M © Arc Institute (non-commercial).</p>
+    </div>
+    <div class="card credits reveal">
+      <h3 data-zh="致谢" data-en="Credits">Credits</h3>
+      <p data-zh="bioTriage-Open · Aella（LAION / Inference.net，MIT）· Inter（SIL OFL）· ONNX Runtime（MIT）· Arc Institute STATE（非商用）。仅供研究辅助。" data-en="bioTriage-Open · Aella (LAION / Inference.net, MIT) · Inter (SIL OFL) · ONNX Runtime (MIT) · Arc Institute STATE (non-commercial). Research assistance only.">bioTriage-Open · Aella (LAION / Inference.net, MIT) · Inter (SIL OFL) · ONNX Runtime (MIT) · Arc Institute STATE (non-commercial). Research assistance only.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>© 2026 bioTriage-Open · <a href="../" data-zh="首页" data-en="Home">Home</a> · <a href="../privacy/" data-zh="隐私" data-en="Privacy">Privacy</a> · <a href="https://github.com/haonL-7/biotriage-assistant-app" target="_blank" rel="noopener">GitHub</a></footer>
 
 <div class="modal" id="tier-modal" hidden>
   <div class="modal-back" data-close></div>
-  <div class="modal-card" role="dialog" aria-modal="true">
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="tm-title">
     <button class="modal-x" type="button" data-close aria-label="Close">×</button>
     <h3 id="tm-title"></h3>
     <p class="tm-sub" id="tm-sub"></p>
@@ -203,9 +297,10 @@ ul.req span { flex:1; color:var(--ink-md); }
   </div>
 </div>
 
+<script src="../assets/starfield-header.js?v=20260512m" defer></script>
 <script>
 (function () {
-  function lang() { try { return localStorage.getItem('bt-lang') === 'en' ? 'en' : 'zh'; } catch (e) { return 'zh'; } }
+  function lang() { try { return localStorage.getItem('bt-lang') === 'zh' ? 'zh' : 'en'; } catch (e) { return 'en'; } }
   var L = lang();
   function apply(l) {
     document.querySelectorAll('[data-zh][data-en]').forEach(function (n) {
@@ -216,6 +311,7 @@ ul.req span { flex:1; color:var(--ink-md); }
     if (lt) { lt.textContent = l === 'en' ? '中文' : 'EN'; }
     document.documentElement.lang = l === 'en' ? 'en' : 'zh-CN';
     document.title = l === 'en' ? 'Baiwen App — bioTriage-Open' : '拜文 App — bioTriage-Open';
+    document.dispatchEvent(new CustomEvent('langchange'));
   }
   apply(L);
   var lt = document.getElementById('lang-toggle');
@@ -226,23 +322,8 @@ ul.req span { flex:1; color:var(--ink-md); }
       apply(L);
     });
   }
-  document.addEventListener('click', function (e) {
-    var b = e.target.closest ? e.target.closest('#theme-toggle') : null;
-    if (!b) { return; }
-    var order = ['light', 'dark', 'auto'];
-    var cur = (function () { try { var v = localStorage.getItem('bt-theme'); return (v === 'dark' || v === 'light') ? v : 'auto'; } catch (err) { return 'auto'; } })();
-    var next = order[(order.indexOf(cur) + 1) % order.length];
-    try { if (next === 'auto') { localStorage.removeItem('bt-theme'); } else { localStorage.setItem('bt-theme', next); } } catch (err) {}
-    var root = document.documentElement;
-    root.classList.add('theme-anim');
-    setTimeout(function () { root.classList.remove('theme-anim'); }, 620);
-    root.dataset.theme = (next === 'auto')
-      ? ((window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light') : next;
-  });
 })();
 </script>
-<script src="../assets/starfield-header.js?v=20260512m" defer></script>
-<script src="../assets/theme-wipe.js?v=20260512m" defer></script>
 <script src="../assets/shared-transition.js?v=20260512n" defer></script>
 <script src="../assets/press.js?v=20260513c" defer></script>
 <script>
@@ -299,25 +380,95 @@ ul.req span { flex:1; color:var(--ink-md); }
     }
   };
 
-  function lang() { try { return localStorage.getItem('bt-lang') === 'en' ? 'en' : 'zh'; } catch (e) { return 'zh'; } }
+  function lang() { try { return localStorage.getItem('bt-lang') === 'zh' ? 'zh' : 'en'; } catch (e) { return 'en'; } }
   var modal = document.getElementById('tier-modal');
-  function open(tier) {
+  var lastFocus = null, currentTier = null;
+
+  function render(tier) {
     var d = M[tier]; if (!d) return;
-    var x = d[lang()] || d.zh;
+    var x = d[lang()] || d.en;
     document.getElementById('tm-title').textContent = x.title;
     document.getElementById('tm-sub').textContent = x.sub;
     document.getElementById('tm-note').textContent = x.note;
     var box = document.getElementById('tm-links'); box.innerHTML = '';
-    x.links.forEach(function (k) { var a = document.createElement('a'); a.className = 'tm-link'; a.href = k.h; a.target = '_blank'; a.rel = 'noopener'; a.textContent = k.t; box.appendChild(a); });
-    modal.hidden = false; document.body.style.overflow = 'hidden';
+    x.links.forEach(function (k) {
+      var a = document.createElement('a');
+      a.className = 'tm-link'; a.href = k.h; a.target = '_blank'; a.rel = 'noopener';
+      a.textContent = k.t; box.appendChild(a);
+    });
   }
-  function close() { modal.hidden = true; document.body.style.overflow = ''; }
+
+  function open(tier, opener) {
+    if (!M[tier]) return;
+    currentTier = tier;
+    if (opener) lastFocus = opener;
+    render(tier);
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    var x = modal.querySelector('.modal-x');
+    if (x) x.focus();
+  }
+
+  function close() {
+    if (modal.hidden) { return; }
+    modal.hidden = true;
+    document.body.style.overflow = '';
+    currentTier = null;
+    if (lastFocus && lastFocus.focus) { lastFocus.focus(); }
+    lastFocus = null;
+  }
+
   document.addEventListener('click', function (e) {
     var t = e.target.closest ? e.target.closest('[data-tier]') : null;
-    if (t) { open(t.getAttribute('data-tier')); return; }
+    if (t) { open(t.getAttribute('data-tier'), t); return; }
     if (e.target.closest && e.target.closest('[data-close]')) close();
   });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !modal.hidden) close(); });
+
+  document.addEventListener('keydown', function (e) {
+    if (modal.hidden) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        var t = e.target.closest ? e.target.closest('[data-tier]') : null;
+        if (t) { e.preventDefault(); open(t.getAttribute('data-tier'), t); }
+      }
+      return;
+    }
+    if (e.key === 'Escape') { close(); return; }
+    if (e.key === 'Tab') {
+      var f = modal.querySelectorAll('a[href], button, [tabindex]:not([tabindex="-1"])');
+      if (!f.length) { return; }
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+
+  document.addEventListener('langchange', function () {
+    if (!modal.hidden && currentTier) { render(currentTier); }
+  });
+})();
+</script>
+<script>
+(function () {
+  var els = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+  if (!els.length) { return; }
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !('IntersectionObserver' in window)) {
+    els.forEach(function (e) { e.classList.add('in'); });
+    return;
+  }
+  var counters = new WeakMap();
+  els.forEach(function (e) {
+    var par = e.parentNode;
+    var i = counters.get(par) || 0;
+    counters.set(par, i + 1);
+    if (i) { e.style.transitionDelay = (Math.min(i, 5) * 80) + 'ms'; }
+  });
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+  els.forEach(function (e) { io.observe(e); });
 })();
 </script>
 </body>
