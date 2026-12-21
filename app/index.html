@@ -185,6 +185,16 @@ footer a:hover{color:var(--ink)}
 .tier:hover .go{transform:translateX(4px)}
 .ripple{position:absolute;border-radius:50%;background:rgba(127,178,223,.38);transform:scale(0);animation:ripple .62s ease-out forwards;pointer-events:none;z-index:2}
 @keyframes ripple{to{transform:scale(1);opacity:0}}
+
+/* language switch: screenshot flip */
+.screen{perspective:900px}
+.screen img{backface-visibility:hidden;will-change:transform}
+.screen img.flip{animation:shotFlip .64s cubic-bezier(.4,0,.2,1)}
+@keyframes shotFlip{
+  0%{transform:rotateY(0deg)}
+  50%{transform:rotateY(90deg) scale(.94);filter:brightness(.75)}
+  100%{transform:rotateY(0deg)}
+}
 </style>
 </head>
 <body>
@@ -325,14 +335,20 @@ footer a:hover{color:var(--ink)}
 (function () {
   function lang() { try { return localStorage.getItem('bt-lang') === 'zh' ? 'zh' : 'en'; } catch (e) { return 'en'; } }
   var L = lang();
-  function apply(l) {
+  function apply(l, animate) {
     document.querySelectorAll('[data-zh][data-en]').forEach(function (n) {
       var v = n.getAttribute(l === 'en' ? 'data-en' : 'data-zh');
       if (v !== null) { n.textContent = v; }
     });
     document.querySelectorAll('img[data-src-zh][data-src-en]').forEach(function (im) {
       var v = im.getAttribute(l === 'en' ? 'data-src-en' : 'data-src-zh');
-      if (v) { im.setAttribute('src', v); }
+      if (!v || im.getAttribute('src') === v) { return; }
+      if (!animate) { im.setAttribute('src', v); return; }
+      im.classList.remove('flip');
+      void im.offsetWidth;
+      im.classList.add('flip');
+      setTimeout(function () { im.setAttribute('src', v); }, 300);
+      setTimeout(function () { im.classList.remove('flip'); }, 660);
     });
     var lt = document.getElementById('lang-toggle');
     if (lt) { lt.textContent = l === 'en' ? '中文' : 'EN'; }
@@ -346,7 +362,7 @@ footer a:hover{color:var(--ink)}
     lt.addEventListener('click', function () {
       L = (L === 'en') ? 'zh' : 'en';
       try { localStorage.setItem('bt-lang', L); } catch (e) {}
-      apply(L);
+      apply(L, true);
     });
   }
 })();
@@ -526,5 +542,6 @@ footer a:hover{color:var(--ink)}
   });
 })();
 </script>
+<script src="../assets/lang-fade.js?v=20261221a" defer></script>
 </body>
 </html>
