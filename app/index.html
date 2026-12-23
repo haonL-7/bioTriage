@@ -188,15 +188,12 @@ footer a:hover{color:var(--ink)}
 .ripple{position:absolute;border-radius:50%;background:rgba(127,178,223,.38);transform:scale(0);animation:ripple .62s ease-out forwards;pointer-events:none;z-index:2}
 @keyframes ripple{to{transform:scale(1);opacity:0}}
 
-/* language switch: screenshot flip */
-.screen{perspective:900px}
-.screen img{backface-visibility:hidden;will-change:transform}
-.screen img.flip{animation:shotFlip .64s cubic-bezier(.4,0,.2,1)}
-@keyframes shotFlip{
-  0%{transform:rotateY(0deg)}
-  50%{transform:rotateY(90deg) scale(.94);filter:brightness(.75)}
-  100%{transform:rotateY(0deg)}
-}
+/* language switch: true 180-degree screenshot flip (front/back faces, slower) */
+.screen{perspective:1200px}
+.flipcard{display:block;position:relative;transform-style:preserve-3d;transition:transform 1.05s cubic-bezier(.45,.05,.25,1);will-change:transform}
+.flipcard.flipping{transform:rotateY(180deg)}
+.flipcard .face{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.flipcard .face.back{position:absolute;top:0;left:0;width:100%;height:100%;transform:rotateY(180deg)}
 </style>
 </head>
 <body>
@@ -232,7 +229,7 @@ footer a:hover{color:var(--ink)}
 
 <div class="hero-shot reveal" aria-hidden="true">
   <div class="device">
-    <div class="screen"><img src="../assets/app/en/shot-ask.jpg" data-src-zh="../assets/app/zh/shot-ask.jpg" data-src-en="../assets/app/en/shot-ask.jpg" alt="" width="640" height="1385" loading="eager"></div>
+    <div class="screen"><span class="flipcard"><img class="face front" src="../assets/app/en/shot-ask.jpg" data-src-zh="../assets/app/zh/shot-ask.jpg" data-src-en="../assets/app/en/shot-ask.jpg" alt="" width="640" height="1385" loading="eager"><img class="face back" src="../assets/app/zh/shot-ask.jpg" alt="" aria-hidden="true" width="640" height="1385" loading="lazy"></span></div>
   </div>
 </div>
 
@@ -257,10 +254,10 @@ footer a:hover{color:var(--ink)}
     <p data-zh="星图、细胞、文库、我的 —— 直接截自 App 的界面。" data-en="Star map, cells, library, profile — screens captured from the app.">Star map, cells, library, profile — screens captured from the app.</p>
   </div>
   <div class="shots">
-    <figure class="shot reveal"><div class="device sm"><div class="screen"><img src="../assets/app/en/shot-galaxy.jpg" data-src-zh="../assets/app/zh/shot-galaxy.jpg" data-src-en="../assets/app/en/shot-galaxy.jpg" alt="Star map screen" width="640" height="1385" loading="lazy"></div></div><figcaption data-zh="星图" data-en="Star map">Star map</figcaption></figure>
-    <figure class="shot reveal"><div class="device sm"><div class="screen"><img src="../assets/app/en/shot-cell.jpg" data-src-zh="../assets/app/zh/shot-cell.jpg" data-src-en="../assets/app/en/shot-cell.jpg" alt="Cell state screen" width="640" height="1385" loading="lazy"></div></div><figcaption data-zh="细胞" data-en="Cells">Cells</figcaption></figure>
-    <figure class="shot reveal"><div class="device sm"><div class="screen"><img src="../assets/app/en/shot-library.jpg" data-src-zh="../assets/app/zh/shot-library.jpg" data-src-en="../assets/app/en/shot-library.jpg" alt="Library screen" width="640" height="1385" loading="lazy"></div></div><figcaption data-zh="文库" data-en="Library">Library</figcaption></figure>
-    <figure class="shot reveal"><div class="device sm"><div class="screen"><img src="../assets/app/en/shot-profile.jpg" data-src-zh="../assets/app/zh/shot-profile.jpg" data-src-en="../assets/app/en/shot-profile.jpg" alt="Profile screen" width="640" height="1385" loading="lazy"></div></div><figcaption data-zh="我的" data-en="Profile">Profile</figcaption></figure>
+    <figure class="shot reveal"><div class="device sm"><div class="screen"><span class="flipcard"><img class="face front" src="../assets/app/en/shot-galaxy.jpg" data-src-zh="../assets/app/zh/shot-galaxy.jpg" data-src-en="../assets/app/en/shot-galaxy.jpg" alt="Star map screen" width="640" height="1385" loading="lazy"><img class="face back" src="../assets/app/zh/shot-galaxy.jpg" alt="" aria-hidden="true" width="640" height="1385" loading="lazy"></span></div></div><figcaption data-zh="星图" data-en="Star map">Star map</figcaption></figure>
+    <figure class="shot reveal"><div class="device sm"><div class="screen"><span class="flipcard"><img class="face front" src="../assets/app/en/shot-cell.jpg" data-src-zh="../assets/app/zh/shot-cell.jpg" data-src-en="../assets/app/en/shot-cell.jpg" alt="Cell state screen" width="640" height="1385" loading="lazy"><img class="face back" src="../assets/app/zh/shot-cell.jpg" alt="" aria-hidden="true" width="640" height="1385" loading="lazy"></span></div></div><figcaption data-zh="细胞" data-en="Cells">Cells</figcaption></figure>
+    <figure class="shot reveal"><div class="device sm"><div class="screen"><span class="flipcard"><img class="face front" src="../assets/app/en/shot-library.jpg" data-src-zh="../assets/app/zh/shot-library.jpg" data-src-en="../assets/app/en/shot-library.jpg" alt="Library screen" width="640" height="1385" loading="lazy"><img class="face back" src="../assets/app/zh/shot-library.jpg" alt="" aria-hidden="true" width="640" height="1385" loading="lazy"></span></div></div><figcaption data-zh="文库" data-en="Library">Library</figcaption></figure>
+    <figure class="shot reveal"><div class="device sm"><div class="screen"><span class="flipcard"><img class="face front" src="../assets/app/en/shot-profile.jpg" data-src-zh="../assets/app/zh/shot-profile.jpg" data-src-en="../assets/app/en/shot-profile.jpg" alt="Profile screen" width="640" height="1385" loading="lazy"><img class="face back" src="../assets/app/zh/shot-profile.jpg" alt="" aria-hidden="true" width="640" height="1385" loading="lazy"></span></div></div><figcaption data-zh="我的" data-en="Profile">Profile</figcaption></figure>
   </div>
 </section>
 
@@ -345,15 +342,24 @@ footer a:hover{color:var(--ink)}
       var v = n.getAttribute(l === 'en' ? 'data-en' : 'data-zh');
       if (v !== null) { n.textContent = v; }
     });
-    document.querySelectorAll('img[data-src-zh][data-src-en]').forEach(function (im) {
-      var v = im.getAttribute(l === 'en' ? 'data-src-en' : 'data-src-zh');
-      if (!v || im.getAttribute('src') === v) { return; }
-      if (!animate) { im.setAttribute('src', v); return; }
-      im.classList.remove('flip');
-      void im.offsetWidth;
-      im.classList.add('flip');
-      setTimeout(function () { im.setAttribute('src', v); }, 300);
-      setTimeout(function () { im.classList.remove('flip'); }, 660);
+    document.querySelectorAll('.flipcard').forEach(function (card) {
+      var front = card.querySelector('img.front');
+      var back = card.querySelector('img.back');
+      if (!front || !back) { return; }
+      var v = front.getAttribute(l === 'en' ? 'data-src-en' : 'data-src-zh');
+      if (!v || front.getAttribute('src') === v) { return; }
+      if (!animate) { front.setAttribute('src', v); back.setAttribute('src', v); return; }
+      back.setAttribute('src', v);
+      card.classList.remove('flipping');
+      void card.offsetWidth;
+      card.classList.add('flipping');
+      setTimeout(function () {
+        card.style.transition = 'none';
+        front.setAttribute('src', v);
+        card.classList.remove('flipping');
+        void card.offsetWidth;
+        card.style.transition = '';
+      }, 1080);
     });
     var lt = document.getElementById('lang-toggle');
     if (lt) { lt.textContent = l === 'en' ? '中文' : 'EN'; }
