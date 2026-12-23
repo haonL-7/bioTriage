@@ -413,15 +413,19 @@ footer a:hover{color:var(--ink)}
     },
     desktop: {
       zh: { title: '拜文 桌面版', sub: 'SE-600M · 电脑', links: [
+        { t: 'Windows 一键安装（.ps1 脚本）', h: 'desktop/install.ps1', dl: true },
+        { t: 'macOS / Linux 一键安装（.sh 脚本）', h: 'desktop/install.sh', dl: true },
         { t: 'SE-600M 模型（Hugging Face）', h: 'https://huggingface.co/arcinstitute/SE-600M' },
         { t: 'SE-600M 镜像（hf-mirror）', h: 'https://hf-mirror.com/arcinstitute/SE-600M' },
         { t: 'arc-state（PyPI）', h: 'https://pypi.org/project/arc-state/' } ],
-        note: 'Python 3.11–3.12；pip install arc-state；\nstate emb transform --model-folder SE-600M --input X.h5ad --output Y.h5ad' },
+        note: '一键脚本会依次：建 venv → pip install arc-state → 下载 SE-600M（失败自动切 hf-mirror）。\n需要 Python 3.11–3.12；模型约 3 GB。\n装完运行：state emb transform --model-folder SE-600M --input X.h5ad --output Y.h5ad\nWindows 若提示执行策略：powershell -ExecutionPolicy Bypass -File install.ps1' },
       en: { title: 'Baiwen Desktop', sub: 'SE-600M · PC', links: [
+        { t: 'Windows one-click install (.ps1 script)', h: 'desktop/install.ps1', dl: true },
+        { t: 'macOS / Linux one-click install (.sh script)', h: 'desktop/install.sh', dl: true },
         { t: 'SE-600M model (Hugging Face)', h: 'https://huggingface.co/arcinstitute/SE-600M' },
         { t: 'SE-600M mirror (hf-mirror)', h: 'https://hf-mirror.com/arcinstitute/SE-600M' },
         { t: 'arc-state (PyPI)', h: 'https://pypi.org/project/arc-state/' } ],
-        note: 'Python 3.11–3.12; pip install arc-state;\nstate emb transform --model-folder SE-600M --input X.h5ad --output Y.h5ad' }
+        note: 'The script creates a venv, pip installs arc-state and downloads SE-600M (hf-mirror fallback).\nNeeds Python 3.11–3.12; the model download is about 3 GB.\nThen run: state emb transform --model-folder SE-600M --input X.h5ad --output Y.h5ad\nWindows execution policy: powershell -ExecutionPolicy Bypass -File install.ps1' }
     }
   };
 
@@ -438,7 +442,7 @@ footer a:hover{color:var(--ink)}
     var box = document.getElementById('tm-links'); box.innerHTML = '';
     x.links.forEach(function (k) {
       var a = document.createElement('a');
-      a.className = 'tm-link'; a.href = k.h; a.target = '_blank'; a.rel = 'noopener';
+      a.className = 'tm-link'; a.href = k.h; if (k.dl) { a.setAttribute('download', ''); } else { a.target = '_blank'; a.rel = 'noopener'; }
       a.textContent = k.t; box.appendChild(a);
     });
   }
