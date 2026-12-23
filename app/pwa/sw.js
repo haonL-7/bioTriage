@@ -1,5 +1,5 @@
 // 拜文 Web (PWA) service worker — cache-first for the hashed bundle, network-first for the shell.
-const CACHE = 'baiwen-pwa-v2';
+const CACHE = 'baiwen-pwa-v3';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 
 self.addEventListener('install', (e) => {
@@ -37,7 +37,7 @@ self.addEventListener('fetch', (e) => {
     caches.match(req).then((hit) => {
       if (hit) return hit;
       return fetch(req).then((res) => {
-        if (res && res.ok && (url.pathname.indexOf('/_expo/') !== -1 || url.pathname.indexOf('/assets/') !== -1)) {
+        if (res && res.ok && (url.pathname.indexOf('/_expo/') !== -1 || url.pathname.indexOf('/assets/') !== -1 || url.pathname.indexOf('/search/data/') !== -1)) {
           const copy = res.clone();
           caches.open(CACHE).then((c) => c.put(req, copy));
         }
