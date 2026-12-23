@@ -218,8 +218,9 @@ footer a:hover{color:var(--ink)}
   <div class="hero-inner container reveal">
     <h1><span data-zh="拜文" data-en="Baiwen">Baiwen</span><span class="l2" data-zh="掌上生信 以意驭形" data-en="Bioinformatics in your palm and form follows intent">Bioinformatics in your palm and form follows intent</span></h1>
     <div class="hero-cta">
-      <button type="button" class="btn-primary" data-tier="lite" data-zh="↓ 下载 APK" data-en="↓ Download APK">↓ Download APK</button>
+      <a class="btn-primary" href="https://github.com/haonL-7/biotriage-assistant-app/releases/download/apk-latest/xingnian-android.apk" download="xingnian-android.apk" data-zh="↓ 下载 APK" data-en="↓ Download APK">↓ Download APK</a>
       <a class="btn-ghost" href="pwa/" data-zh="网页版 (PWA)" data-en="Web app (PWA)">Web app (PWA)</a>
+      <button type="button" class="btn-ghost" data-tier="lite" data-zh="镜像下载 / 其他版本" data-en="Mirrors / versions">Mirrors / versions</button>
       <a class="btn-ghost" href="https://github.com/haonL-7/biotriage-assistant-app" target="_blank" rel="noopener">GitHub</a>
       <a class="btn-ghost" href="https://github.com/haonL-7/bioTriage-data" target="_blank" rel="noopener" data-zh="数据仓" data-en="Data repo">Data repo</a>
     </div>
@@ -272,7 +273,7 @@ footer a:hover{color:var(--ink)}
       <ul class="req">
         <li><b data-zh="内容" data-en="Includes">Includes</b><span data-zh="文献记忆、星图、文库、记忆导入、抽取式问答。" data-en="Literature memory, star map, library, note import, extractive Q&amp;A.">Literature memory, star map, library, note import, extractive Q&amp;A.</span></li>
         <li><b data-zh="内存" data-en="RAM">RAM</b><span data-zh="2 GB 及以上" data-en="2 GB+">2 GB+</span></li>
-        <li><b data-zh="存储" data-en="Storage">Storage</b><span data-zh="约 160 MB（APK 约 120 MB）" data-en="~160 MB (APK ~120 MB)">~160 MB (APK ~120 MB)</span></li>
+        <li><b data-zh="存储" data-en="Storage">Storage</b><span data-zh="约 170 MB（APK 约 130 MB）" data-en="~170 MB (APK ~130 MB)">~170 MB (APK ~130 MB)</span></li>
         <li><b data-zh="系统" data-en="OS">OS</b><span data-zh="Android 8+ · arm64" data-en="Android 8+, arm64">Android 8+, arm64</span></li>
       </ul>
       <div class="go" data-zh="下载 APK →" data-en="Download APK →">Download APK →</div>
@@ -388,19 +389,19 @@ footer a:hover{color:var(--ink)}
   var M = {
     lite: {
       zh: { title: '拜文 轻量版', sub: '不装模型 · Android APK', links: [
-        { t: '下载 APK（约 120 MB）', h: APK },
+        { t: '下载 APK（约 130 MB）', h: APK },
         { t: '镜像 1（ghfast.top）', h: M1 + APK },
         { t: '镜像 2（gh-proxy.com）', h: M2 + APK } ],
-        note: '装好即用：文献记忆、星图、文库、抽取式问答。直连慢时用镜像（第三方加速）。' },
+        note: '装好即用：文献记忆、星图、文库、抽取式问答。直连慢时用镜像（第三方加速）。\n下载完成后点通知栏或「文件」里的 APK 即可安装（首次需允许浏览器「安装未知应用」）。' },
       en: { title: 'Baiwen Lite', sub: 'No models · Android APK', links: [
-        { t: 'Download APK (~120 MB)', h: APK },
+        { t: 'Download APK (~130 MB)', h: APK },
         { t: 'Mirror 1 (ghfast.top)', h: M1 + APK },
         { t: 'Mirror 2 (gh-proxy.com)', h: M2 + APK } ],
-        note: 'Works out of the box: literature memory, star map, library, extractive Q&A. Use a mirror (third-party proxy) if GitHub is slow.' }
+        note: 'Works out of the box: literature memory, star map, library, extractive Q&A. Use a mirror (third-party proxy) if GitHub is slow.\nWhen the download finishes, tap the APK in the notification bar or Files to install (allow “Install unknown apps” for the browser the first time).' }
     },
     full: {
       zh: { title: '拜文 完整版', sub: 'APK + 端侧模型', links: [
-        { t: '下载 APK（约 120 MB）', h: APK },
+        { t: '下载 APK（约 130 MB）', h: APK },
         { t: 'APK 镜像 1（ghfast.top）', h: M1 + APK },
         { t: 'APK 镜像 2（gh-proxy.com）', h: M2 + APK },
         { t: 'Qwen3 0.6B GGUF（378 MB）', h: 'https://huggingface.co/unsloth/Qwen3-0.6B-GGUF/resolve/main/Qwen3-0.6B-Q4_K_M.gguf' },
@@ -408,9 +409,9 @@ footer a:hover{color:var(--ink)}
         { t: 'STATE SE-100M ONNX（460 MB）', h: SE },
         { t: 'SE-100M 镜像 1（ghfast.top）', h: M1 + SE },
         { t: 'SE-100M 镜像 2（gh-proxy.com）', h: M2 + SE } ],
-        note: '先装 APK；模型在「端侧模型」「细胞」里按需下载，或传到手机导入。直连慢时用镜像（第三方加速）。' },
+        note: '先装 APK；模型在「端侧模型」「细胞」里按需下载，或传到手机导入。直连慢时用镜像（第三方加速）。\n下载完成后点通知栏或「文件」里的 APK 即可安装（首次需允许浏览器「安装未知应用」）。' },
       en: { title: 'Baiwen Full', sub: 'APK + on-device models', links: [
-        { t: 'Download APK (~120 MB)', h: APK },
+        { t: 'Download APK (~130 MB)', h: APK },
         { t: 'APK Mirror 1 (ghfast.top)', h: M1 + APK },
         { t: 'APK Mirror 2 (gh-proxy.com)', h: M2 + APK },
         { t: 'Qwen3 0.6B GGUF (378 MB)', h: 'https://huggingface.co/unsloth/Qwen3-0.6B-GGUF/resolve/main/Qwen3-0.6B-Q4_K_M.gguf' },
@@ -418,7 +419,7 @@ footer a:hover{color:var(--ink)}
         { t: 'STATE SE-100M ONNX (460 MB)', h: SE },
         { t: 'SE-100M Mirror 1 (ghfast.top)', h: M1 + SE },
         { t: 'SE-100M Mirror 2 (gh-proxy.com)', h: M2 + SE } ],
-        note: 'Install the APK first; download models on demand in the on-device model / cell screens, or side-load them. Use a mirror (third-party proxy) if GitHub is slow.' }
+        note: 'Install the APK first; download models on demand in the on-device model / cell screens, or side-load them. Use a mirror (third-party proxy) if GitHub is slow.\nWhen the download finishes, tap the APK in the notification bar or Files to install (allow “Install unknown apps” for the browser the first time).' }
     },
     desktop: {
       zh: { title: '拜文 桌面版', sub: 'SE-600M · 电脑', links: [
@@ -451,7 +452,7 @@ footer a:hover{color:var(--ink)}
     var box = document.getElementById('tm-links'); box.innerHTML = '';
     x.links.forEach(function (k) {
       var a = document.createElement('a');
-      a.className = 'tm-link'; a.href = k.h; if (k.dl) { a.setAttribute('download', ''); } else { a.target = '_blank'; a.rel = 'noopener'; }
+      a.className = 'tm-link'; a.href = k.h; var isDl = k.dl || /\.apk(\?|$)/i.test(k.h); if (isDl) { a.setAttribute('download', ''); } else { a.target = '_blank'; a.rel = 'noopener'; }
       a.textContent = k.t; box.appendChild(a);
     });
   }
