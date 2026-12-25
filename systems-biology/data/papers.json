@@ -1,7 +1,7 @@
 {
   "channel": "systems-biology",
-  "generated_at": "2026-12-24T23:20:00.900648",
-  "count": 35,
+  "generated_at": "2026-12-25T23:15:20.549264",
+  "count": 30,
   "papers": [
     {
       "id": "97715965e60e",
@@ -26,12 +26,14 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/43233797/"
         }
       ],
-      "summary": "This study integrates bulk transcriptomics, single-cell RNA sequencing, proteomics, clinical outcome data, and structure-based computational modeling to systematically prioritize prognostic and druggable chaperone candidates in hepatocellular carcinoma. The analysis identifies CCT3 and CCT7, members of the chaperonin family, as prognostically relevant targets in HCC.",
+      "summary": "This study integrates bulk transcriptomics, single-cell RNA sequencing, proteomics, clinical outcome data, and structure-based computational modeling to systematically prioritize prognostic and druggable chaperone targets in hepatocellular carcinoma. The analysis identifies CCT3 and CCT7 as prognostically relevant chaperonin targets in HCC.",
       "significance": "Medium",
       "tags": [
         "transcriptomics",
         "proteomics",
-        "cancer"
+        "single-cell",
+        "cancer",
+        "drug-discovery"
       ],
       "confidence": "L1a",
       "confidence_cue": "computational"
@@ -59,12 +61,12 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/43221849/"
         }
       ],
-      "summary": "The paper introduces MechaGRN, a mechanism-guided directional graph network designed to infer gene regulatory networks while explicitly modeling the directional nature of regulatory interactions and capturing local structural motifs. This addresses limitations in existing GRN inference methods that overlook directionality and struggle with local motif structure in complex cellular contexts.",
+      "summary": "MechaGRN is a mechanism-guided directional graph network designed to infer gene regulatory networks while explicitly modeling the directional nature of regulatory interactions and capturing local structural motifs. The authors argue that existing GRN inference methods overlook directionality and local motif structure, limiting performance in complex cellular contexts.",
       "significance": "Medium",
       "tags": [
-        "genomics",
         "network-analysis",
-        "machine-learning"
+        "machine-learning",
+        "transcriptomics"
       ],
       "confidence": "unknown",
       "confidence_cue": ""
@@ -97,77 +99,11 @@
       "tags": [
         "single-cell",
         "transcriptomics",
-        "deep-learning"
+        "deep-learning",
+        "methodology"
       ],
       "confidence": "L1a",
       "confidence_cue": "deep learning"
-    },
-    {
-      "id": "6d173c8931bf",
-      "title": "Contextualizing models: deriving a kinetic model of cancer metabolism including growth via stoichiometric reduction.",
-      "abstract": "Genome-scale metabolic models (GEMs) offer unprecedented possibilities to study human metabolism, including alterations in cancers. Yet, analyses of GEMs still entail several disadvantages. In particular, constraint-based methods, such as flux balance analysis, are typically restricted to steady-state properties of flux distributions. In contrast, kinetic models based on ordinary differential equations allow to assess regulatory properties and dynamics. While there are increasing efforts to construct large-scale kinetic models, these approaches still remain limited by the availability of kinet",
-      "journal": "NPJ systems biology and applications",
-      "doi": "10.1038/s41540-026-00835-8",
-      "pmid": "43216909",
-      "first_author": "Komkova D",
-      "pub_date": "2026-12-19",
-      "source": "PubMed",
-      "url": "https://doi.org/10.1038%2Fs41540-026-00835-8",
-      "links": [
-        {
-          "type": "doi",
-          "label": "DOI",
-          "url": "https://doi.org/10.1038%2Fs41540-026-00835-8"
-        },
-        {
-          "type": "pubmed",
-          "label": "PubMed",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/43216909/"
-        }
-      ],
-      "summary": "The authors present an approach to derive a kinetic model of cancer metabolism from genome-scale metabolic models by using stoichiometric reduction, incorporating growth into the model. This addresses a key limitation of constraint-based methods like flux balance analysis, which are restricted to steady-state flux distributions, by enabling assessment of regulatory properties and dynamics via ordinary differential equations.",
-      "significance": "Medium",
-      "tags": [
-        "systems-biology",
-        "cancer",
-        "metabolomics",
-        "methodology"
-      ],
-      "confidence": "unknown",
-      "confidence_cue": ""
-    },
-    {
-      "id": "b97c1b636eee",
-      "title": "Protocol for thermodynamic analysis of genome-scale metabolic models using dGbyG and ThermoInfer.",
-      "abstract": "Accurate thermodynamic information can be used to improve the quality of genome-scale metabolic models (GEMs). Here, we present a computational protocol that integrates the dGbyG and ThermoInfer algorithms for thermodynamic analysis of GEMs. We describe steps for setting up the computational environment, implementing a workflow for predicting standard Gibbs free energy changes using dGbyG, and performing thermodynamic flux balance analysis with ThermoInfer to identify thermodynamically inconsistent reactions. We illustrate the workflow using the Yeast9-GEM model as an example. For complete det",
-      "journal": "STAR protocols",
-      "doi": "10.1016/j.xpro.2026.104977",
-      "pmid": "43063002",
-      "first_author": "Zhong J",
-      "pub_date": "2026-12-18",
-      "source": "PubMed",
-      "url": "https://doi.org/10.1016%2Fj.xpro.2026.104977",
-      "links": [
-        {
-          "type": "doi",
-          "label": "DOI",
-          "url": "https://doi.org/10.1016%2Fj.xpro.2026.104977"
-        },
-        {
-          "type": "pubmed",
-          "label": "PubMed",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/43063002/"
-        }
-      ],
-      "summary": "This protocol describes a computational workflow combining the dGbyG and ThermoInfer algorithms to add thermodynamic information to genome-scale metabolic models. It covers environment setup, prediction of standard Gibbs free energy changes with dGbyG, and thermodynamic flux balance analysis with ThermoInfer to flag thermodynamically inconsistent reactions, demonstrated on the Yeast9-GEM model.",
-      "significance": "Medium",
-      "tags": [
-        "metabolomics",
-        "systems-biology",
-        "methodology"
-      ],
-      "confidence": "L1a",
-      "confidence_cue": "computational"
     },
     {
       "id": "93a273aeaace",
@@ -192,12 +128,12 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/43107122/"
         }
       ],
-      "summary": "This study uses a systems biology approach combining multi-omics data from three independent adult T-cell leukemia (ATL) patient cohorts with in vitro functional validation to identify the nuclear export protein XPO1 as a critical driver of ATL proliferation and a promising therapeutic target. The analysis found XPO1 expression is significantly elevated and differentially spliced in acute ATL and is central to a pro-proliferative gene module, linking NFκB activity, tumor clonality, and long-term survival.",
+      "summary": "This study uses a systems biology approach combining multi-omics data from three independent adult T-cell leukemia (ATL) patient cohorts with in vitro functional validation to identify the nuclear export protein XPO1 as a key driver of ATL proliferation and a promising therapeutic target. The analysis found XPO1 expression is significantly elevated and differentially spliced in acute ATL, and is central to a pro-proliferative gene module linked to NFκB activity, tumor clonality, and long-term survival.",
       "significance": "Medium",
       "tags": [
         "systems-biology",
         "cancer",
-        "drug-discovery"
+        "multi-omics"
       ],
       "confidence": "L1b",
       "confidence_cue": "cohort"
@@ -225,11 +161,11 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/43198529/"
         }
       ],
-      "summary": "CellProphet is a framework that reconstructs dynamic gene regulatory networks from single-cell transcriptomic data by framing the task as an inverse forecasting problem. A Transformer model learns directed transcription factor-target gene coefficients using temporal and TF-source masks, predicting expression in a forecasting window from a watching window of pseudotime-ordered cells. Applied across successive windows, it generates time-resolved GRNs and enables in silico perturbation analysis.",
+      "summary": "The authors present CellProphet, a Transformer-based framework that reconstructs dynamic gene regulatory networks from pseudotime-ordered single-cell transcriptomic data by framing the task as an inverse forecasting problem. It learns directed transcription factor-target gene coefficients using temporal and TF-source masks, and generates time-resolved GRNs across successive windows while enabling in silico perturbation analysis.",
       "significance": "Medium",
       "tags": [
-        "transcriptomics",
         "single-cell",
+        "transcriptomics",
         "network-analysis",
         "machine-learning"
       ],
@@ -259,7 +195,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/43197662/"
         }
       ],
-      "summary": "This study reanalyzed existing islet single-cell RNA-seq data from cadaveric donors with type 1 diabetes, at-risk autoantibody-positive donors, and non-diabetic controls using a gene regulatory network inference-based clustering approach. The analysis identified a subpopulation of beta cells that persists in patients with established T1D, offering a window into how these surviving cells may escape autoimmune destruction.",
+      "summary": "This study reanalyzed existing islet single-cell RNA-seq data from donors with type 1 diabetes, at-risk autoantibody-positive donors, and non-diabetic controls using a gene regulatory network inference-based clustering approach. The analysis identified a subpopulation of beta cells that persists in patients with established T1D, offering a characterization of the cells that survive autoimmune destruction.",
       "significance": "Medium",
       "tags": [
         "single-cell",
@@ -304,39 +240,6 @@
       "confidence_cue": "simulat"
     },
     {
-      "id": "7a853cb3a42d",
-      "title": "Metabolic network modeling of heterotrophic bacteria for ocean biogeochemistry.",
-      "abstract": "Marine heterotrophic bacteria are hidden architects of Earth's biogeochemical cycles. Through their metabolic networks, they route organic carbon toward growth, respiration, or exudation, regenerate nutrients, and regulate oxygen and carbon dioxide concentrations. Yet Earth system models insufficiently represent bacterial metabolism to quantify these effects. We propose a multiscale framework centered on a bidirectional metabolic translator that maps biogeochemical states, dissolved organic matter supply, and environmental conditions to genome-scale metabolic model constraints, then converts p",
-      "journal": "Proceedings of the National Academy of Sciences of the United States of America",
-      "doi": "10.1073/pnas.2600085123",
-      "pmid": "43138007",
-      "first_author": "Kim HH",
-      "pub_date": "2026-12-15",
-      "source": "PubMed",
-      "url": "https://doi.org/10.1073%2Fpnas.2600085123",
-      "links": [
-        {
-          "type": "doi",
-          "label": "DOI",
-          "url": "https://doi.org/10.1073%2Fpnas.2600085123"
-        },
-        {
-          "type": "pubmed",
-          "label": "PubMed",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/43138007/"
-        }
-      ],
-      "summary": "This paper proposes a multiscale modeling framework that links ocean biogeochemical conditions and dissolved organic matter supply to genome-scale metabolic models of marine heterotrophic bacteria via a bidirectional metabolic translator. The approach aims to better represent bacterial metabolism in Earth system models, capturing how bacteria route organic carbon toward growth, respiration, or exudation and thereby influence nutrient regeneration and oxygen and carbon dioxide concentrations.",
-      "significance": "Medium",
-      "tags": [
-        "systems-biology",
-        "metagenomics",
-        "microbiome"
-      ],
-      "confidence": "unknown",
-      "confidence_cue": ""
-    },
-    {
       "id": "131a94aff730",
       "title": "External biological validation of foundation-model gene regulatory networks: perturbation bridging, ChIP-Seq binding support, and essential-gene agreement.",
       "abstract": "Gene regulatory network (GRN) inference from single-cell foundation models produces dense attention-derived edge rankings, yet evaluation typically relies on a single reference database whose biases are poorly characterized. No systematic framework exists for testing these edges against multiple independent sources of biological evidence.",
@@ -359,12 +262,12 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/43193895/"
         }
       ],
-      "summary": "This paper addresses the lack of systematic frameworks for validating gene regulatory network edges inferred from single-cell foundation models, which are typically evaluated against only one biased reference database. The authors propose an external biological validation approach using perturbation bridging, ChIP-Seq binding support, and essential-gene agreement to test these attention-derived edge rankings against multiple independent evidence sources.",
+      "summary": "This paper proposes a framework for validating gene regulatory network edges inferred from single-cell foundation models against multiple independent biological evidence sources, including perturbation bridging, ChIP-Seq binding support, and essential-gene agreement. The authors argue that current evaluation relies on a single reference database with poorly characterized biases and that no systematic multi-source validation framework previously existed.",
       "significance": "Medium",
       "tags": [
         "single-cell",
         "network-analysis",
-        "machine-learning"
+        "methodology"
       ],
       "confidence": "unknown",
       "confidence_cue": ""
@@ -392,12 +295,12 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/43162079/"
         }
       ],
-      "summary": "The abstract is not provided, so the key finding cannot be summarized from the available information. The title indicates the paper presents eQTLnet, an eQTL-informed method for reconstructing gene regulatory networks in plants.",
+      "summary": "The abstract is not provided, so the key finding cannot be summarized from the title alone. The title indicates a method called eQTLnet that uses expression quantitative trait loci (eQTL) information to improve gene regulatory network reconstruction in plants.",
       "significance": "Low",
       "tags": [
+        "transcriptomics",
         "genomics",
-        "network-analysis",
-        "plants"
+        "network-analysis"
       ],
       "confidence": "unknown",
       "confidence_cue": ""
@@ -425,13 +328,11 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/43152411/"
         }
       ],
-      "summary": "This review systematically surveys recent computational approaches, including machine and deep learning methods, for reconstructing gene regulatory networks from plant transcriptomics data at various spatio-temporal resolutions. It focuses on the quality of inferred networks and how transcriptomics can be combined with other omics readouts to prioritize regulatory interactions for experimental validation.",
+      "summary": "This systematic review surveys recent machine-learning and deep-learning approaches for inferring gene regulatory networks from plant transcriptomics data, including integration with other omics readouts. It focuses on the quality of inferred networks and how regulatory interactions are prioritized for experimental validation across spatio-temporal resolutions.",
       "significance": "Medium",
       "tags": [
         "transcriptomics",
         "network-analysis",
-        "machine-learning",
-        "plants",
         "review"
       ],
       "confidence": "unknown",
@@ -460,7 +361,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/43150683/"
         }
       ],
-      "summary": "This study builds a spatially resolved multiomic atlas of tomato shoot apical meristem development, combining single-nucleus RNA sequencing of 117,867 nuclei across six developmental phases with high-definition spatial transcriptomics. The authors identify 21 distinct cell populations, reconstruct developmental trajectories, and find that the central zone and parenchyma act as core coordinators of the vegetative-to-reproductive transition.",
+      "summary": "This study builds a spatially resolved multiomic atlas of the tomato shoot apical meristem, combining single-nucleus RNA sequencing of 117,867 nuclei across six developmental phases with high-definition spatial transcriptomics. The authors identify 21 distinct cell populations, reconstruct developmental trajectories, and find that the central zone and parenchyma act as core coordinators of the vegetative-to-reproductive transition.",
       "significance": "Medium",
       "tags": [
         "single-cell",
@@ -495,7 +396,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/43150354/"
         }
       ],
-      "summary": "This paper discusses how rare disease research faces major obstacles—molecular heterogeneity, small cohorts, and geographically dispersed patients—that limit data-driven multi-omics analysis and therapeutic development, leaving over 95% of rare disease patients without effective treatments. It notes that while next-generation sequencing has improved variant discovery and genetic diagnosis, fewer than 40% of cases receive a definitive diagnosis, and genomic data alone is insufficient. The authors argue for innovative data integration frameworks to overcome these challenges.",
+      "summary": "This paper discusses how rare disease research faces challenges from molecular heterogeneity, small cohort sizes, and geographically dispersed patient populations, which hinder data-driven multi-omics research and therapeutic development. While next-generation sequencing has improved variant identification, fewer than 40% of cases receive a definitive diagnosis, and over 95% of rare disease patients lack effective treatments. The authors argue for innovative data integration frameworks to address these limitations.",
       "significance": "Medium",
       "tags": [
         "genomics",
@@ -528,7 +429,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/43176385/"
         }
       ],
-      "summary": "This review surveys how AI and machine learning are being applied to multi-omics data—genomics, epigenomics, transcriptomics, proteomics, metabolomics, phenomics, and environmental datasets—to study plant resilience to biotic and abiotic stress. It argues that high-throughput data now outpace conventional statistical methods, and that while AI/ML can improve prediction, predictive accuracy alone does not establish biological mechanisms. The authors emphasize the need to connect predictive models to mechanistic understanding and practical crop improvement.",
+      "summary": "This review surveys how AI and machine learning are being applied to multi-omics data—genomics, epigenomics, transcriptomics, proteomics, metabolomics, phenomics, and environmental datasets—to study plant resilience to biotic and abiotic stress. It argues that while these methods help handle data at a scale beyond conventional statistics, predictive accuracy alone does not establish biological mechanisms, and it emphasizes the need to connect predictions to mechanistic understanding and crop improvement.",
       "significance": "Medium",
       "tags": [
         "machine-learning",
@@ -561,7 +462,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/42845656/"
         }
       ],
-      "summary": "This paper introduces CellLand, a framework for systematically comparing Boolean network and diffusion-based models of cellular dynamics on an energy landscape, focusing on how each approach identifies attractor states under in silico gene perturbations. The authors highlight that although the energy landscape offers a unifying conceptual framework, Boolean network-based models face specific challenges in this comparison.",
+      "summary": "This paper introduces CellLand, a framework for systematically comparing Boolean network and diffusion-based models of cellular dynamics on an energy landscape, focusing on how each approach identifies attractor states under simulated gene perturbations. The authors show that the two model classes operate on different state spaces and exhibit distinct dynamic behaviors, and they discuss specific challenges faced by Boolean network-based models despite the unifying energy landscape concept.",
       "significance": "Medium",
       "tags": [
         "systems-biology",
@@ -570,107 +471,6 @@
       ],
       "confidence": "L1a",
       "confidence_cue": "in silico"
-    },
-    {
-      "id": "af0d07d25063",
-      "title": "Flux sampling and sensitivity rewiring identify Δpta-associated production-vulnerability candidates in an engineered Escherichia coli isobutanol model.",
-      "abstract": "Microbial production of highly reduced biochemicals such as isobutanol requires coordinated regulation of carbon flux, redox balance, and energy metabolism, all of which are strongly affected by oxygen availability. Here, we applied an in silico systems-level framework based on the Escherichia coli genome-scale model iJO1366 to investigate production-state robustness in engineered isobutanol-producing strains. Flux balance analysis constrained by experimentally estimated glucose uptake rates established an idealized low-growth, isobutanol-producing baseline with flux routed through the Entner-",
-      "journal": "Metabolic engineering communications",
-      "doi": "10.1016/j.mec.2026.e00288",
-      "pmid": "43182579",
-      "first_author": "Noda S",
-      "pub_date": "2026-12-01",
-      "source": "PubMed",
-      "url": "https://doi.org/10.1016%2Fj.mec.2026.e00288",
-      "links": [
-        {
-          "type": "doi",
-          "label": "DOI",
-          "url": "https://doi.org/10.1016%2Fj.mec.2026.e00288"
-        },
-        {
-          "type": "pubmed",
-          "label": "PubMed",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/43182579/"
-        }
-      ],
-      "summary": "The authors used the E. coli genome-scale metabolic model iJO1366 with flux balance analysis and flux sampling to characterize an idealized low-growth, isobutanol-producing state, then applied sensitivity rewiring to identify candidate genes whose perturbation makes production vulnerable, focusing on Δpta-associated effects. The framework links redox, energy, and carbon flux coordination under varying oxygen availability to robustness of isobutanol production.",
-      "significance": "Medium",
-      "tags": [
-        "systems-biology",
-        "metabolomics",
-        "methodology",
-        "synthetic-biology"
-      ],
-      "confidence": "L1a",
-      "confidence_cue": "biochemical"
-    },
-    {
-      "id": "cad8664f2f14",
-      "title": "Constraint-based metabolic modeling of Nannochloropsis oceanica under light acclimation conditions.",
-      "abstract": "Oleaginous microalgae, such as Nannochloropsis oceanica, hold strong promise for sustainable lipid bioproduction, but fully realizing this potential requires systems-level insight into their complex metabolism. One of the central challenges in optimizing lipid productivity is the resolution of the highly heterogeneous and incompletely annotated metabolic networks, which respond dynamically to strain-specific traits and cultivation conditions. Here we present iSO1949_N.oceanica, the first genome-scale constraint-based metabolic model (GEM) for this species. Constructed through an orthology-base",
-      "journal": "The Plant journal : for cell and molecular biology",
-      "doi": "10.1111/tpj.71275",
-      "pmid": "43168303",
-      "first_author": "van Oossanen S",
-      "pub_date": "2026-12-01",
-      "source": "PubMed",
-      "url": "https://doi.org/10.1111%2Ftpj.71275",
-      "links": [
-        {
-          "type": "doi",
-          "label": "DOI",
-          "url": "https://doi.org/10.1111%2Ftpj.71275"
-        },
-        {
-          "type": "pubmed",
-          "label": "PubMed",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/43168303/"
-        }
-      ],
-      "summary": "This paper presents iSO1949_N.oceanica, the first genome-scale constraint-based metabolic model for the oleaginous microalga Nannochloropsis oceanica, built using an orthology-based approach. The model aims to provide systems-level insight into the species' metabolism, particularly its dynamic responses to light acclimation conditions relevant to lipid bioproduction. It addresses the challenge of heterogeneous and incompletely annotated metabolic networks in this strain.",
-      "significance": "Medium",
-      "tags": [
-        "metabolomics",
-        "systems-biology",
-        "plants"
-      ],
-      "confidence": "unknown",
-      "confidence_cue": ""
-    },
-    {
-      "id": "b55514f143ed",
-      "title": "Thermodynamic metabolic modeling of growth and bioproduction potential of the acetogen Acetobacterium woodii with and without redox cofactor swaps.",
-      "abstract": "Acetogenic bacteria such as Acetobacterium woodii use the Wood-Ljungdahl pathway to convert H2/CO2 and other C1 substrates into acetate and couple it via chemiosmotic energy conservation with ATP synthesis. To coordinate the associated electron flows under tight thermodynamic constraints, acetogens use not only NAD(H) and NAD(P)H but also ferredoxin as a third major redox cofactor. In this work, we systematically explore how cofactor specificity in redox reactions, including potential cofactor swaps, may influence growth and bioproduction. We initially reconstructed and validated a large-scale",
-      "journal": "Synthetic and systems biotechnology",
-      "doi": "10.1016/j.synbio.2026.05.007",
-      "pmid": "42325660",
-      "first_author": "Bauer J",
-      "pub_date": "2026-12-01",
-      "source": "PubMed",
-      "url": "https://doi.org/10.1016%2Fj.synbio.2026.05.007",
-      "links": [
-        {
-          "type": "doi",
-          "label": "DOI",
-          "url": "https://doi.org/10.1016%2Fj.synbio.2026.05.007"
-        },
-        {
-          "type": "pubmed",
-          "label": "PubMed",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/42325660/"
-        }
-      ],
-      "summary": "This study reconstructs and validates a large-scale thermodynamic metabolic model of the acetogen Acetobacterium woodii, which fixes H2/CO2 and other C1 substrates via the Wood-Ljungdahl pathway while using NAD(H), NAD(P)H, and ferredoxin as redox cofactors. The authors systematically explore how altering cofactor specificity in redox reactions—including hypothetical cofactor swaps—affects predicted growth and bioproduction potential under thermodynamic constraints.",
-      "significance": "Medium",
-      "tags": [
-        "systems-biology",
-        "metabolomics",
-        "synthetic-biology",
-        "microbiology"
-      ],
-      "confidence": "unknown",
-      "confidence_cue": ""
     },
     {
       "id": "ade884e1d5ac",
@@ -695,7 +495,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/43095134/"
         }
       ],
-      "summary": "The authors generalize their earlier 'pharmacobiome' framework—which uses drug mechanisms to quantify how microbiome factors affect the host—into a Microbiome Pharmacology Foundation Model (MPFM). The model is proposed as an organizing principle for mechanism-informed design of microbiome-based therapeutics, with application to vaginal microbiome and reproductive health. The abstract describes the framework conceptually without reporting specific validation results.",
+      "summary": "The authors generalize their previously developed 'pharmacobiome' framework—which uses drug mechanisms to quantify how microbiome factors affect the host—into a Microbiome Pharmacology Foundation Model (MPFM). The model is proposed as an organizing principle for mechanism-informed design of microbiome-based therapeutics, with application to reproductive health insights.",
       "significance": "Medium",
       "tags": [
         "microbiome",
@@ -728,12 +528,12 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/43025898/"
         }
       ],
-      "summary": "This study applies an integrative systems-biology framework to peripheral blood transcriptomic data to characterize systemic signatures and identify candidate hub genes associated with lung squamous cell carcinoma. The abstract describes the aim of decoding transcriptomic signatures and systemic interactome networks to nominate candidate targets, but no specific findings are reported in the available text.",
+      "summary": "This study applies an integrative systems-biology framework to peripheral blood transcriptomic data to characterize systemic signatures and identify candidate hub genes associated with lung squamous cell carcinoma. The abstract reports only the study's objective, without presenting specific findings or results.",
       "significance": "Low",
       "tags": [
         "transcriptomics",
         "systems-biology",
-        "network-analysis"
+        "cancer"
       ],
       "confidence": "unknown",
       "confidence_cue": ""
@@ -761,14 +561,14 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/43020533/"
         }
       ],
-      "summary": "This review examines how systems pharmacology and network-based approaches are being applied to understand herbal therapeutics for schizophrenia, a heterogeneous disorder involving neurotransmission, neuroinflammation, oxidative stress, and synaptic dysfunction. It highlights that current antipsychotics mainly target dopaminergic signaling and are limited for negative symptoms, cognitive deficits, and treatment-resistant cases, while polyherbal formulations offer polypharmacological profiles. The paper discusses mechanistic advances, network-based methods, and future directions for translating herbal therapeutics into SCZ treatment.",
+      "summary": "This review examines how systems pharmacology and network-based approaches can be applied to understand herbal therapeutics for schizophrenia, a heterogeneous disorder involving neurotransmission, neuroinflammation, oxidative stress, and synaptic dysfunction. It highlights the polypharmacological profiles of herbal and polyherbal formulations as potential complements to current antipsychotics, which mainly target dopaminergic signaling and are limited in treating negative symptoms, cognitive deficits, and treatment-resistant cases. The paper outlines mechanistic advances, network-based methodologies, and future research directions for translating herbal therapeutics into schizophrenia treatment.",
       "significance": "Low",
       "tags": [
         "systems-biology",
         "network-analysis",
         "drug-discovery",
-        "review",
-        "neuroscience"
+        "neuroscience",
+        "review"
       ],
       "confidence": "unknown",
       "confidence_cue": ""
@@ -797,10 +597,10 @@
         }
       ],
       "summary": "This review argues that the traditional division between primary and secondary metabolism in plants is conceptually outdated, since pathways share precursors, cofactors, regulation, transport, and recycling, and metabolites can serve growth, signaling, defense, or stress roles depending on context. The authors trace the historical origins of this dichotomy and advocate for a unified metabolic perspective.",
-      "significance": "Low",
+      "significance": "Medium",
       "tags": [
-        "plants",
         "metabolomics",
+        "plants",
         "review"
       ],
       "confidence": "unknown",
@@ -829,7 +629,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/43014623/"
         }
       ],
-      "summary": "This paper proposes \"Longevitomics\" as an integrative systems-science framework for studying healthy longevity, arguing that its determinants are currently fragmented across separate molecular layers, mechanisms, and biomarkers. It defines the \"Longevitome\" as the dynamic architecture underlying long life, drawing on genomics, epigenomics, transcriptomics, proteomics, metabolomics, microbiome science, digital phenotyping, and AI. The abstract is truncated, so specific findings or applications beyond the conceptual framework are not reported.",
+      "summary": "This paper proposes \"Longevitomics\" as an integrative systems framework for studying healthy longevity, arguing that its determinants are currently fragmented across separate molecular layers, mechanisms, and biomarkers. It defines the \"Longevitome\" as the dynamic architecture underlying long life, drawing on genomics, epigenomics, transcriptomics, proteomics, metabolomics, microbiome science, digital phenotyping, and AI.",
       "significance": "Low",
       "tags": [
         "aging",
@@ -862,7 +662,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/42933641/"
         }
       ],
-      "summary": "This study uses two complementary mouse models of cisplatin-induced kidney injury—a single high-dose model and a repeated low-dose model—to capture acute versus progressive renal damage. Integrated transcriptomic and proteomic profiling across time reveals dynamic regulatory transitions during injury and regeneration, and identifies candidate renoprotective factors.",
+      "summary": "This study uses two complementary mouse models of cisplatin-induced kidney injury—a single high-dose model and a repeated low-dose model—to capture acute versus progressive renal damage. Integrated transcriptomic and proteomic profiling across time reveals dynamic regulatory transitions and identifies candidate renoprotective factors. The work provides a temporal multi-omics resource for understanding the molecular mechanisms of cisplatin nephrotoxicity and kidney regeneration.",
       "significance": "Medium",
       "tags": [
         "transcriptomics",
@@ -895,7 +695,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/42927190/"
         }
       ],
-      "summary": "This study used quantitative plasma proteomics combined with computational network analysis to characterize molecular changes during 120 days of high-altitude exposure at 14,500 ft. The findings provide insights into the suppression of inflammation during prolonged hypoxia acclimatization, addressing a gap left by prior research focused mainly on acute responses.",
+      "summary": "This study used quantitative plasma proteomics combined with computational network analysis to characterize molecular changes during 120 days of high-altitude exposure at 14,500 ft. The findings highlight suppression of inflammatory pathways during prolonged acclimatization, contrasting with the acute inflammatory responses typically reported in shorter-term hypoxia studies.",
       "significance": "Medium",
       "tags": [
         "proteomics",
@@ -928,14 +728,12 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/42867929/"
         }
       ],
-      "summary": "This study integrates multi-omics data, compound perturbation profiles, and pharmacological bioactivity data to build molecular networks of Alzheimer's disease that explicitly incorporate circadian rhythm regulators. The goal is to prioritize drug repurposing candidates for AD by leveraging the interaction between circadian disruption and pathogenic pathways. The abstract is truncated, so specific candidate drugs and validation results are not reported.",
+      "summary": "This study integrates Alzheimer's disease molecular network data with circadian rhythm regulators and compound perturbation/pharmacological bioactivity resources to prioritize drug repurposing candidates for AD. The authors explicitly incorporate circadian rhythm disruption as a factor interacting with AD pathogenic pathways, addressing a gap in integrative repurposing approaches. The abstract is truncated, so specific candidate drugs and validation results are not reported here.",
       "significance": "Medium",
       "tags": [
-        "systems-biology",
-        "network-analysis",
         "drug-discovery",
-        "transcriptomics",
-        "neuroscience"
+        "network-analysis",
+        "systems-biology"
       ],
       "confidence": "unknown",
       "confidence_cue": ""
@@ -963,14 +761,46 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/42750316/"
         }
       ],
-      "summary": "MAPA is a semantic network framework that integrates multi-omics data with large language model-based annotation to discover and interpret functional modules. It aims to overcome limitations of existing module discovery methods (poor biological interpretability) and pathway-based approaches (redundant results) by producing coherent, phenotype-informed functional insights from high-dimensional molecular signatures.",
+      "summary": "MAPA is a semantic network framework that combines module discovery with large language model-based annotation to make multi-omics functional modules more biologically interpretable. It aims to address the limitations of existing module discovery methods (which lack direct biological interpretability) and pathway-based approaches (which often produce redundant results).",
       "significance": "Medium",
       "tags": [
         "multi-omics",
         "network-analysis",
-        "LLM",
-        "methodology",
-        "tool"
+        "LLM"
+      ],
+      "confidence": "unknown",
+      "confidence_cue": ""
+    },
+    {
+      "id": "b55514f143ed",
+      "title": "Thermodynamic metabolic modeling of growth and bioproduction potential of the acetogen Acetobacterium woodii with and without redox cofactor swaps.",
+      "abstract": "Acetogenic bacteria such as Acetobacterium woodii use the Wood-Ljungdahl pathway to convert H2/CO2 and other C1 substrates into acetate and couple it via chemiosmotic energy conservation with ATP synthesis. To coordinate the associated electron flows under tight thermodynamic constraints, acetogens use not only NAD(H) and NAD(P)H but also ferredoxin as a third major redox cofactor. In this work, we systematically explore how cofactor specificity in redox reactions, including potential cofactor swaps, may influence growth and bioproduction. We initially reconstructed and validated a large-scale",
+      "journal": "Synthetic and systems biotechnology",
+      "doi": "10.1016/j.synbio.2026.05.007",
+      "pmid": "42325660",
+      "first_author": "Bauer J",
+      "pub_date": "2026-12-01",
+      "source": "PubMed",
+      "url": "https://doi.org/10.1016%2Fj.synbio.2026.05.007",
+      "links": [
+        {
+          "type": "doi",
+          "label": "DOI",
+          "url": "https://doi.org/10.1016%2Fj.synbio.2026.05.007"
+        },
+        {
+          "type": "pubmed",
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42325660/"
+        }
+      ],
+      "summary": "This study presents a large-scale thermodynamic metabolic model of the acetogenic bacterium Acetobacterium woodii, which fixes CO2 using H2 via the Wood-Ljungdahl pathway. The authors systematically explore how the specificity of redox cofactors—NAD(H), NAD(P)H, and ferredoxin—including hypothetical cofactor swaps, affects predicted growth and bioproduction potential under thermodynamic constraints. The work provides a modeling framework for assessing how redox cofactor engineering could influence acetogen-based bioproduction.",
+      "significance": "Medium",
+      "tags": [
+        "systems-biology",
+        "metabolomics",
+        "synthetic-biology",
+        "microbiology"
       ],
       "confidence": "unknown",
       "confidence_cue": ""
@@ -998,7 +828,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/43108441/"
         }
       ],
-      "summary": "ASCEND introduces a scalable two-tier causal discovery approach that exploits the hierarchical, upstream-to-downstream organization of biological systems to infer causal relationships in high-dimensional multi-omics data. The method addresses the infeasibility of conditioning on all upstream variables by structuring inference around the tiered organization rather than ignoring it.",
+      "summary": "ASCEND is a scalable two-tier causal discovery method designed for high-dimensional multi-omics data that exploits the hierarchical, directed structure of biological systems (upstream regulators to downstream effects). It addresses the infeasibility of conditioning on all upstream variables by using a tiered approach to causal inference and regulatory network inference.",
       "significance": "Medium",
       "tags": [
         "methodology",
@@ -1031,13 +861,13 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/43076031/"
         }
       ],
-      "summary": "This paper proposes a method that combines graph-based and pairwise-based approaches to infer gene regulatory networks from single-cell RNA-seq data, aiming to overcome the limitations of each approach alone. Graph-based methods tend to overfit by relying on a single training graph, while pairwise-based methods decompose the network into individual transcription factor-target pairs. The hybrid approach leverages the complementary strengths of both paradigms.",
+      "summary": "This paper proposes a method that combines graph-based and pairwise-based approaches to infer gene regulatory networks from single-cell RNA-seq data, aiming to overcome the limitations of each approach alone. Graph-based methods tend to overfit by relying on a single training graph, while pairwise-based methods decompose the network into individual transcription factor-target pairs.",
       "significance": "Medium",
       "tags": [
         "transcriptomics",
         "single-cell",
         "network-analysis",
-        "machine-learning"
+        "methodology"
       ],
       "confidence": "unknown",
       "confidence_cue": ""
@@ -1065,7 +895,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/43084765/"
         }
       ],
-      "summary": "The authors present GRNTWAS, a framework that incorporates hierarchical gene regulatory networks to constrain the search space for trans-regulatory effects in transcriptome-wide association studies. By using biologically informed network structure rather than searching the entire genome, the method aims to improve gene prioritization from GWAS signals, which most existing TWAS models handle only through local cis-regulation.",
+      "summary": "The authors introduce GRNTWAS, a transcriptome-wide association study framework that incorporates hierarchical gene regulatory networks to constrain the search space for distal trans-regulatory effects, which are typically omitted from TWAS models due to their large genomic search space. By using biologically informed network structure, the method aims to improve gene prioritization from GWAS signals.",
       "significance": "Medium",
       "tags": [
         "genomics",
@@ -1098,7 +928,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/43098910/"
         }
       ],
-      "summary": "This review surveys progress and challenges in biomanufacturing using non-food feedstocks, covering lignocellulose, C1 compounds, and organic wastes. It highlights technological breakthroughs and economic bottlenecks in areas such as pretreatment, enzymatic hydrolysis, mixed-sugar co-utilization, lignin valorization, and consolidated bioprocessing for lignocellulose.",
+      "summary": "This review summarizes research progress and key challenges in biomanufacturing using three categories of non-food feedstocks: lignocellulose, C1 compounds, and organic wastes. For lignocellulose, it covers technological breakthroughs and economic bottlenecks in pretreatment, enzymatic hydrolysis, mixed-sugar co-utilization, lignin valorization, and consolidated bioprocessing.",
       "significance": "Medium",
       "tags": [
         "synthetic-biology",
@@ -1131,12 +961,12 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/43213748/"
         }
       ],
-      "summary": "The paper addresses limitations in reconstructing gene regulatory networks from single-cell RNA sequencing data, specifically technical noise, transcriptional sparsity, and the inability of existing methods to combine global topological properties with system-level stability and perturbation responsiveness. It proposes a stability-entropy-driven approach for single-cell regulatory network inference aimed at identifying perturbation-responsive genes.",
-      "significance": "Low",
+      "summary": "The paper addresses the challenge of reconstructing gene regulatory networks from single-cell RNA sequencing data, which is limited by technical noise, transcriptional sparsity, and the inability of existing methods to combine global topological properties with system-level stability and perturbation responsiveness. It proposes a stability-entropy-driven approach for single-cell regulatory network inference aimed at identifying perturbation-responsive genes.",
+      "significance": "Medium",
       "tags": [
         "single-cell",
-        "network-analysis",
-        "transcriptomics"
+        "transcriptomics",
+        "network-analysis"
       ],
       "confidence": "unknown",
       "confidence_cue": ""
@@ -1164,7 +994,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/43202029/"
         }
       ],
-      "summary": "This is a correction notice for a previously published article on a dual-task graph attention learning method for inferring stress-responsive gene regulatory networks in Panax notoginseng. The abstract provides no new scientific findings beyond the correction itself.",
+      "summary": "This is a correction notice for a previously published article on dual-task graph attention learning for inferring stress-responsive gene regulatory networks in Panax notoginseng. The abstract provides no new findings beyond referencing the corrected article's DOI.",
       "significance": "Low",
       "tags": [
         "plants",
